@@ -37,7 +37,11 @@ A keyboard or a game controller. The full list is under **Controls** in the game
 
 ## Credits
 
-A love letter to Raleigh. The people in it are made up, and so is what its businesses do in the game. Place names are real and used only as place names. Nobody named here endorses this driving, and no school, business or city is involved.
+A love letter to Raleigh. This is a work of fiction: the characters, their missions and what businesses do in the game are made up, and any likeness to a real person is a coincidence.
+
+Oak City Joyride is an independent, free fan project. It is not affiliated with, sponsored by or endorsed by the City of Raleigh, Wake County, the State of North Carolina, NC State University or any other school, team, business or organization shown in it. Names and trademarks belong to their owners and appear only to identify real places.
+
+The map is a cartoon, so do not use it to find your way. The game is provided as is, without a warranty of any kind.
 
 - Streets, places, parks and paths: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), Open Database License. Extract by Geofabrik.
 - Buildings: Overture Maps Foundation, including OpenStreetMap contributors and Microsoft building footprints (ODbL).
@@ -45,6 +49,7 @@ A love letter to Raleigh. The people in it are made up, and so is what its busin
 - Tree and roof heights: 2015 statewide lidar, North Carolina Floodplain Mapping Program, via NOAA Digital Coast.
 - Tree canopy: Meta and World Resources Institute, High Resolution Canopy Height Maps (CC BY 4.0).
 - Lane counts, widths and traffic volumes: North Carolina Department of Transportation. Building details: Wake County real estate records.
+- Surface textures: adapted from Poly Haven (CC0).
 - Software: three.js (MIT), Earcut (ISC), Electron (MIT). Lettering on Windows: Nunito (SIL Open Font License).
 
 The map data built into the game is adapted from OpenStreetMap and Overture data and is available under the [Open Database License](https://opendatacommons.org/licenses/odbl/1-0/).
