@@ -45,6 +45,6 @@ A love letter to Raleigh. The people in it are made up, and so is what its busin
 - Tree and roof heights: 2015 statewide lidar, North Carolina Floodplain Mapping Program, via NOAA Digital Coast.
 - Tree canopy: Meta and World Resources Institute, High Resolution Canopy Height Maps (CC BY 4.0).
 - Lane counts, widths and traffic volumes: North Carolina Department of Transportation. Building details: Wake County real estate records.
-- Software: three.js (MIT), Earcut (ISC), Electron (MIT).
+- Software: three.js (MIT), Earcut (ISC), Electron (MIT). Lettering on Windows: Nunito (SIL Open Font License).
 
 The map data built into the game is adapted from OpenStreetMap and Overture data and is available under the [Open Database License](https://opendatacommons.org/licenses/odbl/1-0/).
