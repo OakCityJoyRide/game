@@ -1,0 +1,16 @@
+{
+  "name": "oak-city-joyride",
+  "version": "0.1.1",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "main": "mac/main.cjs",
+  "scripts": {
+    "build": "node build.mjs",
+    "start": "node build.mjs && esbuild --servedir=game --serve=127.0.0.1:8123"
+  },
+  "dependencies": {
+    "esbuild": "0.28.2",
+    "three": "0.188.0"
+  }
+}

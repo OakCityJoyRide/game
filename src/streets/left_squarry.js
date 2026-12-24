@@ -1,0 +1,43 @@
+// Quarry Street, its row of matching 1954 front-gable houses, and the end of Page Street. Homes with a street photo are matched to it; the rest follow the city's record of year, size and wall. No names, no house numbers.
+import { home, street } from './house_parts.js';
+import { door2, doors, patio } from './left_sparts.js';
+export const { CFG, SPOTS, ROWS, EXTRAS } = street('Quarry Street', [0,1], [1960,2450], [
+  home([1527,1989], [1523, 1989, -3.13, 6.7], { s: 'cape', c: 'w', rc: 'k', d: '', n: 3, sh: 0, p: { a: -.24, b: .24, post: 'sq', g: [0, 1, 1.1, 0] }, ch: '', dc: 0xd8a83a, gc: 'y', pitch: .5 }),
+  home([1528,2004], [1523, 2004, -3.12, 7.7], { s: 'cape', c: 'Spb', rc: 'g', d: '', n: 3, sh: 0, e: 'hood', ch: '', pitch: .5, yd: 0 }),
+  home([1530,2017], [1523, 2017, -3.1, 7.2], { s: 'cft', fl: 2, c: 'Swb', rc: 'd', t: 0x2b2e33, orn: 0, n: 2, pr: 0, p: { a: -.5, b: .5, post: 'sq', rail: 0 }, ch: '', pitch: .9, dc: 0x8a5a34, sb: 1, sun: 0 }),
+  home([1529,2029], [1522, 2029, -3.12, 6.8, 2028.7, 1], { s: 'bun', c: 'gs', rc: 'g', d: 'g1', p: { eng: 1, post: 'brick', pb: 'rb' }, ch: 'C.2', y: 's' }),
+  home([1529,2041], [1520, 2041, -3.11, 5.6], { s: 'ran', c: 'ob', rc: 'k', n: 3, sh: 0, e: 'hood', ch: 'C.2' }),
+  home([1529,2054], [1522, 2054, -3.11, 7.7], { s: 'cft', c: 'cr', rc: 'm', orn: 0, n: 2, pr: 0, p: { a: -.5, b: .5, post: 'tn' }, ch: 'C.1', x: door2(.36, 0x4f7f5a, { porch: 1 }), dr: -.2, pitch: .5 }),
+  home([1538,2068], [1521, 2067, -3.07, 7.1], { s: 'sq', c: 'rb', rc: 'k', n: 3, pr: 0, p: { a: -.5, b: .5, post: 'brick' }, d: '', ch: 'C.2' }),
+  home([1526,2082], [1522, 2081, -3.09, 8.6], { s: 'cape', c: 'gg', rc: 'k', d: '', n: 3, sh: 0, e: 'flat', bl: 0, ch: '', pitch: .5 }),
+  home([1534,2097], [1518, 2096, -3.11, 4.7], { s: 'ran', r: 'side', c: 'Spk', rc: 'g', n: 4, e: 'hood', ch: 'R', pitch: .5 }),
+  home([1528,2112], [1518, 2112, -3.11, 5.3], { s: 'ran', c: 'tb', rc: 'b', n: 4, sh: 0, e: 'none', ch: 'C.2' }),
+  home([1527,2127], [1521, 2126, -3.12, 9.3], { s: 'ran', r: 'side', c: 'rb', rc: 'k', n: 3, p: { a: -.5, b: .1, post: 'tn' }, ch: '', pitch: .5 }),
+  home([1526,2142], [1518, 2144, -3.1, 7.3], { s: 'cape', c: 'w', rc: 'b', d: '', n: 3, sh: 0x35506a, p: { a: -.25, b: .25, post: 'sq', g: [0, 1, .9, 0] }, ch: '', pitch: .5 }),
+  home([1515,2229], [1507, 2229, -3.09, 2.4], { s: 'cft', c: 'Ste', rc: 'g', orn: 0, n: 2, pr: 0, p: { a: -.5, b: .5, post: 'sq', g: [0, 1, 1.1, 0] }, ch: '', pitch: .8 }),
+  home([1515,2242], [1506, 2241, -3.09, 2.2], { s: 'cape', c: 'cr', rc: 'm', d: '', n: 4, sh: 0, e: 'none', ch: 'C.2', x: patio(-.5, .5, 2.4, 0xf4f3ee, 4) }),
+  home([1514,2254], [1507, 2254, -3.08, 3.2, 2253.5, 0.97], { s: 'cft', c: 'Ssg', rc: 'Sbr', orn: 'oval', n: 2, p: { a: -.5, b: .5, post: 'sq' }, ch: '', y: 'h', yw: 12, pitch: .5 }),
+  home([1515,2270], [1508, 2270, -3.1, 5], { s: 'ran', r: 'side', c: 'rb', rc: 'k', n: 4, sh: 0, aw: 0xf3f2ea, e: 'ped', ch: 'R', pitch: .5 }),
+  home([1510,2284], [1505, 2284, -3.13, 3], { s: 'cape', c: 'Spp', rc: 'g', d: '', n: 3, sh: 0, e: 'hood', ch: '', pitch: .5 }),
+  home([1516,2300], [1509, 2300, 3.13, 7], { s: 'cft', c: 'w', rc: 'k', orn: 0, n: 2, pr: 0, p: { a: -.5, b: .5, post: 'tn' }, ch: 'C.1', pitch: .8 }),
+  home([1487,1988], [1492, 1986, 0.06, 8.3], { s: 'ran', c: 'db', rc: 'k', n: 3, sh: 0, e: 'flat', bl: 0, ch: 'C.2' }),
+  home([1483,2003], [1491, 2003, 0.05, 9.6], { s: 'ran', r: 'side', c: 'rb', rc: 'g', n: 4, e: 'hood', ch: 'R', pitch: .5 }),
+  home([1483,2018], [1490, 2018, 0.04, 10], { s: 'cape', c: 'y', rc: 'b', d: '', n: 3, sh: 0x4a5a48, e: 'flat', bl: 0, ch: 'L', pitch: .5 }),
+  home([1486,2032], [1490, 2032, 0.01, 9.7], { s: 'col', c: 'g', rc: 'k', n: 3, sh: 0x5a2c30, e: 'hood', ch: '', pitch: .55, x: door2(-.36, 0x5a2c30) }),
+  home([1482,2048], [1489, 2048, 0.05, 10.4], { s: 'col', c: 'Ssg', c2: 'cr', rc: 'k', n: 3, sh: 0, g: [[-.24, .42, 'pair', .5]], p: { a: 0, b: .5, post: 'sq', rail: 0 }, ch: '' }),
+  home([1482,2062], [1490, 2063, 0.05, 8.8], { s: 'ran', r: 'side', c: 'ob', rc: 'k', n: 3, sh: 0, e: 'hood', ch: '', x: door2(.36, 0x2b2f33), pitch: .5 }),
+  home([1484,2078], [1489, 2078, 0.03, 9.5], { s: 'geo', c: 'tb', rc: 'b', n: 3, sh: 0, e: 'hood', ch: '', pitch: .5, x: door2(-.36, 0x4a3a30), yd: 0 }),
+  home([1482,2102], [1488, 2102, 0.04, 9.4], { s: 'ran', r: 'side', c: 'rb', rc: 'k', n: 6, sh: 0, e: 'none', ch: 'C.1', x: doors([-.3, .34], [0xf0eee6, 0x7a3028]), dr: .02, pitch: .5 }),
+  home([1480,2125], [1486, 2123, 0.02, 9.9], { s: 'col', fl: 2, c: 'tb', c2: 'w', rc: 'g', n: 3, e: 'hood', ch: '', pitch: .5 }),
+  home([1479,2230], [1484, 2230, 0.01, 4.7], { s: 'col', c: 'Smy', rc: 'k', n: 2, pr: 1, sh: 0, p: { a: -.5, b: .5, post: 'sq', rail: 0, rise: .5 }, ch: '', pitch: .7 }),
+  home([1473,2246], [1484, 2246, 0.04, 4.1], { s: 'cft', c: 'w', rc: 'Sbr', orn: 'oval', n: 2, pr: 0, p: { a: -.3, b: .3, post: 'sq', g: [0, 1, 1, 0] }, ch: '', pitch: .5 }),
+  home([1473,2260], [1484, 2261, 0.04, 3.9], { s: 'cft', c: 'Sop', gc: 'y', rc: 'g', orn: 'oval', n: 2, pr: 0, p: 0, e: 'flat', bl: 0, ch: 'C.2', cc: 'wb', pitch: .5 }),
+  home([1473,2276], [1484, 2276, 0.03, 3.6], { s: 'cft', c: 'Sor', gc: 'cr', rc: 'Sbr', orn: 'oval', n: 2, pr: 0, p: 0, e: 'flat', bl: 0, ch: '', pitch: .5, dc: 0xf0eee6 }),
+  home([1476,2290], [1483, 2291, 0.06, 3.7, 2291.5, 1], { s: 'cft', c: 'Sbp', gc: 'w', rc: 'k', orn: 'oval', n: 2, pr: 0, p: 0, e: 'flat', bl: 0, ch: '', pitch: .5, y: 's' }),
+  home([1468,2381], [1475, 2381, 0.05, 7.4], { s: 'cape', c: 'Sbg', rc: 'k', d: '', n: 4, sh: 0, p: { a: -.2, b: .3, post: 'sq' }, ch: '', fy: .9, pitch: .5 }),
+  home([1469,2396], [1475, 2394, 0.03, 7.5, 2396.8, 1], { s: 'cft', c: 'rb', gc: 'w', rc: 'g', orn: 0, n: 2, p: 0, e: 'hood', ch: '', pitch: .5, y: 'k' }),
+  home([1466,2429], [1472, 2430, 0.04, 8.7], { s: 'col', c: 'Syb', c2: 'Spb', rc: 'g', n: 4, sh: 0, e: 'none', ch: '', pitch: .5, ov: .5, dc: 0x33445c }),
+]);
+export const PAGE = street('Page Street', [1,0], [1480,1530], [
+  home([1509,2407], [1508, 2411, 1.65, 1.1], { s: 'cft', c: 'Scp', rc: 'Sbr', orn: 0, n: 2, pr: 0, p: 0, e: 'hood', ch: '', pitch: .5 }),
+]);

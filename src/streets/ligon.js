@@ -1,0 +1,81 @@
+// Ligon Middle School on East Lenoir Street, South Haywood Street, Church Street and Tipton Street: the long 1950s classroom wing with ribbon windows, the blue-edged Lenoir entrance, the orange brick front with its steel canopy on Haywood, the gym at the end of Tipton, courts and ball field. Modelled by eye from street photographs, 2019-2025; courtyards and backs the photos do not show are guesses. Also the kit for buildings made of several wings of different heights (Hunter Elementary uses it).
+import { M, W, w, ward, free, finish, seq, wins, put, monument, flagUS, hedge, chain, fence, drum, FE, FS, FW, FN, CONC, LIME, BLK, GRY } from './southeast_parts.js';
+export const CFG = { name: 'South Haywood Street', ax: [0, 1], sides: ['E'], x0: 1950, x1: 2300, cov: 0, bare: [1187, 1939, 1284, 2300] };
+const Q = Math.PI / 2;
+// O = { x, z, a }: a school's own square grid. mass: flat-roofed wings [u0, u1, v0, v1, bottom, top, color, cap color, cap height, overhang]
+export const mass = (k, O, L) => { k.at(O.x, O.z, O.a); for (const [a, b, c, d, y0, y1, col, cap = 0x4a4d50, ch = .3, ov = .1, roof = 0x8f9294] of L) { k.box(a, b, y0, y1, c, d, col, M.brick); k.box(a - ov, b + ov, y1, y1 + ch, c - ov, d + ov, cap, 0, roof); } };
+// draw on one wall of a wing: F the way it faces, its middle u, v on the grid, length, floor and roof heights
+export const side = (k, E, O, F, u, v, L, y, top, fn) => { const f = F + O.a, c = Math.cos(O.a), s = Math.sin(O.a), x = O.x + u * c - v * s, z = O.z + u * s + v * c, nx = Math.cos(f), nz = Math.sin(f); k.at(x, z, f - Q); fn(k, { L, u: 0, y, base: y, top, h: top - y, g: (t, o = 1.2) => E.terrain(x + nz * t + nx * o, z - nx * t + nz * o) }); };
+// ribbon window from u0 to u1: n white-framed bays, one bar across
+export const rib = (k, u0, u1, y, h, n, o = {}) => { const c = o.c ?? W, s = (u1 - u0) / n; k.box(u0 - .12, u1 + .12, y - .12, y + h + .12, 0, .08, c); k.glass(u0, u1, y, y + h, .1, 'win', y); k.box(u0, u1, y + h * .6, y + h * .6 + .06, .1, .16, c); for (let i = 0; i <= n; i++) { const u = u0 + s * i, e = o.p ?? .13; k.box(u - e, u + e, y, y + h, .1, .22, c); if (i < n && o.m !== 0) for (const t of [.34, .67]) k.box(u + s * t - .03, u + s * t + .03, y, y + h, .1, .15, c); } };
+const LG = { x: 1213, z: 2077, a: .0398 }, OLD = 0x8f4838, ORG = 0xb8633e, SPN = 0xb06a44, MAR = 0x7c3a33, GRN = 0x6f8f86, SIL = 0xc4c9cb, STL = 0x9aa1a5;
+const lite = (k, u, y, wd, h) => { k.box(u - wd / 2 - .1, u + wd / 2 + .1, y - .1, y + h + .1, 0, .07, GRN); k.glass(u - wd / 2, u + wd / 2, y, y + h, .09, 'win', y); const n = Math.max(2, Math.round(wd / 1.1)), m = Math.max(2, Math.round(h / 1)); for (let i = 1; i < n; i++) k.box(u - wd / 2 + wd * i / n - .035, u - wd / 2 + wd * i / n + .035, y, y + h, .09, .15, GRN); for (let j = 1; j < m; j++) k.box(u - wd / 2, u + wd / 2, y + h * j / m - .03, y + h * j / m + .03, .09, .14, GRN); }; // big green-framed window
+const doors = (k, a, b, y, h, z = .1) => { k.glass(a, b, y, y + h, z, 'lobby', y); const n = Math.round((b - a) / 1.05); for (let i = 0; i <= n; i++) { const u = a + (b - a) * i / n; k.box(u - .06, u + .06, y, y + h, z, z + .1, SIL); } k.box(a, b, y + 2.25, y + 2.4, z, z + .1, SIL); k.box(a, b, y, y + .12, z, z + .08, SIL); };
+const sq = (k, u, y) => k.win(u, y, .9, .9, { nx: 1, ny: 1, f: GRN });
+const school = (k, e) => {
+  const E = e.W, S = (F, u, v, L, y, t, fn) => side(k, E, LG, F, u, v, L, y, t, fn);
+  mass(k, LG, [
+    [13.6, 64.1, -108.8, -89.4, 146, 158, OLD, 0x4b5054, .35, .55], // two-story classroom wing on Lenoir
+    [-12.6, 13.7, -116, -77, 146, 154, OLD], [3.5, 12.2, -118.3, -116, 147, 153.4, OLD],
+    [-41.5, -12.5, -109.3, -70, 146, 153.6, OLD], [-65.6, -41.4, -108.4, -96.9, 145, 154.7, OLD], [-70, -41.4, -97, -61.7, 145, 154, OLD], [-51, -21.6, -77, -58, 146, 154, OLD], [-22, -3, -80, -74.1, 146, 154, OLD],
+    [-3.1, 15.9, -77.5, 17, 143, 155.1, OLD], // the long spine
+    [15.8, 51.8, -45.5, -41, 144, 152.8, OLD], [25, 51.8, -75, -45, 144, 152.8, OLD], [15.8, 24.7, -34, -5, 143, 150.6, OLD], [23, 55.9, -19.7, 2.4, 141, 149.8, OLD], [23, 45.6, -26.4, 10.6, 141, 149.8, OLD],
+    [-10.7, 5.9, 27.2, 81.7, 138, 154.2, ORG], [-3, 16, 16.4, 58.6, 138, 154.2, ORG], [14.5, 40, 23.4, 56, 137, 152, ORG], [34.6, 63.2, 14.4, 79.3, 134, 152, ORG], // the new building
+    [-2.6, 13.3, 81, 89, 138, 150.4, ORG], [-10.2, 21.6, 88.4, 118.9, 136, 149.6, ORG, 0xd2d6d6, .35, .8], // gym
+  ]);
+  // Lenoir Street: two ribbons of white windows with an orange brick band and the school's name between them
+  S(FN, 40.6, -108.8, 47, 149.9, 158, (k, q) => { k.box(-23.2, 20, q.y - 3, q.y + .95, 0, .1, 0x7a3a30, M.brick); k.box(-19.4, 19.9, q.y + 3.2, q.y + 5.1, 0, .1, SPN, M.brick); for (const y of [1, 5.2]) rib(k, -19.4, 19.9, q.y + y, 2.1, 11, { p: .17 }); const t = (s, y) => k.sign(-7.6, y, s.length * .4, .62, { t: s, fg: '#2c2624', font: 'sans' }, .13); t('LIGON GIFTED & TALENTED / AIG BASICS', q.y + 4.55); t('MAGNET MIDDLE SCHOOL', q.y + 3.78); });
+  S(FE, 64.1, -99, 19, 149.4, 158, (k, q) => { k.box(-3.4, -.4, q.y - .4, q.y + 2.6, 0, .08, 0x4b4038); k.box(-4, .2, q.y + 2.7, q.y + 2.95, 0, 1.6, SIL); });
+  // the entrance: blue-edged hood on a pale stone pier, white doors, then the long low window
+  S(FN, 7.9, -118.3, 8.7, 150, 153.4, (k, q) => { k.box(-4.5, 4.7, q.y + 3.05, q.y + 3.75, -.2, 2.3, 0x35639a); k.box(-4.5, 4.7, q.y + 2.9, q.y + 3.05, -.2, 2.3, 0xdedbd0); k.box(-4.3, -2.9, q.y - 1, q.y + 2.9, 0, 1.9, 0xd9d2c2, M.stone); k.box(-2.7, 2.7, q.y - .1, q.y + 2.8, 0, .06, 0x3a3230); doors(k, -2.4, 2.5, q.y, 2.7); k.box(-4.6, 4.8, q.y - 1, q.y - .02, 0, 3, CONC, M.concrete); });
+  S(FN, -4.5, -116, 16, 150, 154, (k, q) => { k.box(-7.9, 7.9, q.y - 2, q.y + .9, 0, .12, 0xb08468, M.brick); rib(k, -6.6, 7, q.y + 1, 2, 5, { c: 0xe6e8e2 }); });
+  S(FN, -27, -109.3, 28.8, 149.8, 153.6, (k, q) => { rib(k, -13.6, -4.6, q.y + .5, 2.5, 3, { p: .3 }); for (const u of [-1.5, 3.2, 8.4]) k.win(u, q.y + 1.1, 2.4, 1.4, { nx: 3, ny: 1 }); });
+  S(FN, -53.5, -108.4, 24, 149.5, 154.7, (k, q) => { lite(k, -8.4, q.y + .6, 2.8, 2.6); lite(k, 1.6, q.y + .6, 5.2, 2.6); });
+  S(FW, -70, -87, 20, 147.6, 154, (k, q) => { for (const u of [-6, 0, 6]) k.win(u, q.y + 1.6, 2.4, 1.5, { nx: 3, ny: 1 }); });
+  S(FS, -36.4, -58, 29, 150.2, 154, (k, q) => rib(k, -13, 13, q.y + 1, 1.9, 6));
+  for (const [F, u] of [[FW, -3.1], [FE, 15.9]]) S(F, u, F === FW ? -29 : 12, F === FW ? 88 : 9, 146.9, 155.1, (k, q) => { const a = q.L / 2 - 1.6; k.box(-a, a, q.y + 3, q.y + 4.7, 0, .09, SPN, M.brick); for (const y of [.8, 4.8]) rib(k, -a, a, q.y + y, 2.1, Math.round(a / 2.3), { m: 0 }); });
+  // Church Street: low classroom wings, then the tall new brick front with a deep porch and big gridded windows
+  S(FE, 51.8, -58, 34, 148.6, 152.8, (k, q) => { rib(k, -14.6, -8.6, q.y + 1, 1.8, 2); rib(k, 7, 15.4, q.y + 1, 1.8, 3); });
+  S(FE, 55.9, -8, 20, 145.4, 149.8, (k, q) => { k.box(-2.1, .1, q.y - .2, q.y + 2.4, 0, .1, W); k.box(-1.02, -.98, q.y, q.y + 2.3, .1, .13, GRY); for (const u of [3.4, 6.4]) k.box(u - .6, u + .6, q.y + 1.9, q.y + 2.5, 0, .08, 0xcfd2d0); k.box(-8.6, -4.4, q.y + 1.1, q.y + 2.5, 0, .06, W); k.glass(-8.4, -4.6, q.y + 1.2, q.y + 2.4, .08, 'win', q.y); });
+  S(FN, 51.5, 14.4, 23, 143.4, 152, (k, q) => { lite(k, -7.2, q.y + 3.6, 5, 3.4); lite(k, 4, q.y + 1, 7, 2); lite(k, 4, q.y + 5, 7, 2); });
+  S(FE, 63.2, 46.8, 65, 142.2, 152, (k, q) => { k.box(-32.4, 32.4, q.y + 4.1, q.y + 4.26, 0, .07, 0xa45535); lite(k, 24.6, q.y + 4.2, 6.6, 4); lite(k, 24.6, q.y + .8, 6.6, 1.6); // north bay
+    k.box(9.4, 17.6, q.y - 2, q.y + 5.2, 0, .05, 0x5c3a30); k.box(9.2, 17.8, q.y + 5.2, q.y + 5.6, 0, 1.6, 0xdad6cc); for (const u of [9.6, 17.4]) k.box(u - .35, u + .35, q.y - 4, q.y + 5.2, 0, 1.4, ORG, M.brick); k.box(9.4, 17.6, q.y - 4, q.y + .9, 0, 1.4, ORG, M.brick); k.rail(10, 17, q.y + .95, 1.2, 1.3, { h: 1, s: .5, c: 0xe8e8e4 }); k.box(14.5, 15.8, q.y + 1, q.y + 3.3, .05, .1, 0xd8dad6); k.win(12, q.y + 1.9, 1.2, 1.4, { nx: 1, ny: 1, z: .05, f: GRN });
+    for (const u of [0, 2.7, 5.4]) sq(k, u, q.y + 5.4); lite(k, -7.6, q.y + 3, 7, 4.6); k.box(-19.6, -14.8, q.y - 6, q.top + .2, 0, .3, 0xe2dac4, M.stucco);
+    k.win(-25.5, q.y + 4.4, 2, 1.5, { nx: 2, ny: 1, f: GRN }); const g = q.g(-25.5, 1.8); k.box(-26.9, -24.1, g - .4, g + 3.1, 0, .06, 0x3b302c); for (let i = 0; i < 9; i++) k.box(-26.8 + i * .33, -26.68 + i * .33, g + .1, g + 2.8, .06, .12, 0xe8e8e4); });
+  S(FS, 49, 79.3, 28, 138.6, 152, (k, q) => { k.box(-13.9, 13.9, q.y + 5, q.y + 5.18, 0, .07, 0xa45535); sq(k, 9.6, q.y + 9); k.win(3.4, q.y + 9, 1.8, 1.2, { nx: 2, ny: 1, f: GRN }); });
+  // Haywood Street front door: glass lobby behind concrete posts, silver fascia, a long flat steel canopy carrying the name
+  side(k, E, LG, Math.atan2(-8.2, -10.8), -7.2, 21.8, 13.6, 145.7, 154.2, (k, q) => { k.box(-6.7, 6.7, q.y - 4, q.y + 7.2, -.6, .05, 0x565c60); k.box(-6.8, 6.8, q.y + 7.2, q.y + 8.75, -.6, .7, SIL, M.seam); doors(k, -5.9, 5.9, q.y, 3.6, .08); k.glass(-6.2, 6.2, q.y + 4.4, q.y + 7, .08, 'win', q.y); for (let i = 0; i <= 8; i++) k.box(-6.25 + i * 1.55, -6.13 + i * 1.55, q.y + 4.4, q.y + 7, .08, .2, STL); for (const u of [-5.2, 0, 5.2]) k.box(u - .28, u + .28, q.y - 2, q.y + 7.2, .7, 1.26, 0xc6c2b6, M.concrete); });
+  k.at(LG.x, LG.z, LG.a); { const Y = 149.5; k.box(-20, -11, Y, Y + .28, 15.4, 41, SIL); for (const v of [16.4, 20.4, 24.4, 28.4, 32.4, 36.4, 40]) k.box(-20.4, -10.8, Y + .28, Y + .5, v - .1, v + .1, STL); k.box(-20.2, -20, Y - .1, Y + .5, 15.4, 41, STL); for (const v of [17.4, 26.6, 37]) k.box(-17.9, -17.4, 142, Y, v - .25, v + .25, 0xc6c2b6, M.concrete); }
+  S(FW, -20.2, 29.6, 20, 149.9, 151, (k, q) => k.sign(0, q.y + .72, 19, .95, { t: 'LIGON GT MAGNET MIDDLE SCHOOL', fg: '#f7f7f2', font: 'sans', lit: .5 }, .06));
+  S(FW, -10.7, 54.4, 54.5, 144.9, 154.2, (k, q) => { for (const u of [-14.2, -3.4, 7.6, 18.4]) k.box(u - 1, u + 1, q.y - 6, q.top - .4, 0, .5, 0xad5b38, M.brick); for (const u of [-21, -9, 2, 13]) { k.box(u - 1.8, u + 1.8, q.y + .7, q.y + 1.9, 0, .06, W); k.glass(u - 1.7, u + 1.7, q.y + .8, q.y + 1.8, .08, 'win', q.y); for (const t of [-.57, .57]) k.box(u + t - .04, u + t + .04, q.y + .8, q.y + 1.8, .08, .14, W); } for (const u of [-21, -9, 2, 13]) lite(k, u, q.y + 5.1, 3, 1.9); k.box(21.2, 24.4, q.y - 3, q.top + .3, 0, .35, STL, M.seam); k.glass(21.5, 24.1, q.y + .8, q.top - .5, .38, 'win', q.y); for (let i = 1; i < 6; i++) k.box(21.5, 24.1, q.y + .8 + i * 1.3, q.y + .87 + i * 1.3, .38, .44, STL); });
+  // gym: brick piers with a strip of high windows; dark red band toward Tipton Street
+  const gym = (F, u, v, L) => S(F, u, v, L, 140.2, 149.6, (k, q) => { const n = Math.round(L / 5), s = L / n, red = F !== FW; if (red) k.box(-L / 2, L / 2, q.y + 2.4, q.y + 6.6, 0, .08, MAR, M.brick); for (let i = 0; i < n; i++) { const c = -L / 2 + s * (i + .5); k.box(c - s / 2 + .5, c + s / 2 - .5, q.y + 7, q.y + 8.9, 0, .06, W); k.glass(c - s / 2 + .6, c + s / 2 - .6, q.y + 7.1, q.y + 8.8, .08, 'win', q.y); for (const t of [-.6, .6]) k.box(c + t - .04, c + t + .04, q.y + 7.1, q.y + 8.8, .08, .13, W); } for (let i = 0; i <= n; i++) k.box(-L / 2 + s * i - .3, -L / 2 + s * i + .3, q.y - 4, q.top, 0, .32, red ? MAR : OLD, M.brick); if (F === FE) for (let i = 0; i < 17; i++) for (const y of [.9, 1.5]) k.box(-L / 2 + 1.3 + i * 1.7, -L / 2 + 1.75 + i * 1.7, q.y + y, q.y + y + .28, 0, .04, 0x6b3a2c); });
+  gym(FE, 21.6, 103.6, 30); gym(FW, -10.2, 103.6, 30); gym(FS, 5.7, 118.9, 31.6);
+  S(FE, 13.3, 85, 7.4, 140, 150.4, (k, q) => { doors(k, -1.4, 1.4, q.y, 2.5); k.box(-2, 2, q.y + 2.8, q.y + 3, 0, 1.6, SIL); lite(k, 0, q.y + 5.4, 4.6, 3); });
+  k.at(e.w.x, e.w.z, e.w.a);
+};
+const hut = (at, front, c) => ward(at, c, 3.2, { st: 0, m: M.block, par: .15, rc: 0x9a9c98 }, [[front, (k, q) => { k.box(-.6, .6, q.y, q.y + 2.2, 0, .07, 0x4b5a55); k.box(1.4, 3, q.y + 1.2, q.y + 2, 0, .06, 0x8b9296); }]]);
+export const SPOTS = [
+  free([1220, 2050], [1253.3, 1969.8, FN], 'Ligon Middle School', school),
+  // small brick classroom block on Church Street, and the equipment sheds by the courts
+  ward([1271.5, 2023.4], 0x8f4838, 4.2, { st: 0, m: M.brick, par: .2, rc: 0x8f9294 }, [[1268.1, 2023.3, -3.1], [1271.8, 2015.6, -1.54], [1274.9, 2023.5, 0.04], [1271.2, 2031.2, 1.6]].map((a) => [a, wins({ n: 3, s: 3.6, w: 2, h: 1.3, y: 1.2 })])),
+  hut([1205.9, 2209.8], [1205.8, 2213.9, FS], 0xc9b48f), hut([1220, 2210], [1220, 2214.1, FS], 0xa85a44), hut([1219.7, 2221.9], [1219.5, 2225.8, FS], 0xb9a98c), hut([1235.7, 2189.7], [1238.2, 2189.8, FE], 0x9a5242),
+];
+finish(SPOTS);
+export const ROWS = [];
+const bus = (k, y) => { const c = 0xf0b21c; k.box(-4.6, 3.6, y + .55, y + 2.95, -1.2, 1.2, c); k.box(3.6, 5, y + .55, y + 1.65, -1, 1, c); k.box(-4.5, 3.5, y + 2.95, y + 3.1, -1.05, 1.05, 0xf4e9c8); for (const s of [-1, 1]) { k.box(-4.62, 3.62, y + 1.2, y + 1.3, s * 1.2 - .03, s * 1.2 + .03, BLK); k.box(-4.62, 3.62, y + .85, y + .93, s * 1.2 - .03, s * 1.2 + .03, BLK); for (let i = 0; i < 8; i++) k.box(-4.3 + i * .97, -3.5 + i * .97, y + 1.75, y + 2.5, s * 1.2 - .04, s * 1.2 + .04, 0x2f3a42); for (const u of [-2.9, 3.9]) k.box(u - .46, u + .46, y, y + .92, s * 1.05 - .14, s * 1.05 + .14, 0x25272a); } k.box(3.56, 3.64, y + 1.75, y + 2.7, -1, 1, 0x2f3a42); k.box(-4.64, -4.58, y + 1.7, y + 2.6, -.5, .5, 0x2f3a42); for (const s of [-.7, .7]) { k.box(5, 5.05, y + .8, y + 1.1, s - .16, s + .16, 0xfff3cf); k.box(-4.66, -4.6, y + 1.3, y + 1.55, s - .15, s + .15, 0xc22a22); } };
+const hoop = (k, y) => { k.cyl(0, y - .4, 0, .09, .08, 3.6, STL, 7); k.bar([0, y + 3.1, 0], [0, y + 3.2, 1.1], .05, STL); k.box(-.9, .9, y + 2.75, y + 3.85, 1.1, 1.16, W); k.box(-.3, .3, y + 2.95, y + 3.4, 1.16, 1.18, 0xd0572c); for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4, b = a + Math.PI / 4; k.bar([Math.cos(a) * .24, y + 3, 1.45 + Math.sin(a) * .24], [Math.cos(b) * .24, y + 3, 1.45 + Math.sin(b) * .24], .02, 0xd0572c); } };
+const net = (k, y) => { for (const u of [-5.6, 5.6]) k.cyl(u, y - .2, 0, .05, .05, 1.35, BLK, 6); k.quad(-5.6, 5.6, y + .1, y + 1, 0, 0x3a4048); k.poly([[5.6, y + .1, 0], [-5.6, y + .1, 0], [-5.6, y + 1, 0], [5.6, y + 1, 0]], 0x3a4048); k.box(-5.6, 5.6, y + .96, y + 1.06, -.03, .03, W); };
+const SCR = 0x4f6658, wire = (P, h) => chain(P, { h });
+export const EXTRAS = [
+  // cream stone sign on the lawn, blue letters both ways along Lenoir
+  put(1246.5, 1942.2, FE, (k, y) => { k.box(-1.9, 1.9, y - .8, y + 1.35, -.24, .24, 0xe6dfcc, M.stone); k.box(-2, 2, y + 1.35, y + 1.72, -.3, .3, 0xddd4bd, M.stone); for (const s of [1, -1]) { const t = (t, a, h, wd) => k.flat([[-s * wd / 2, y + a, s * .27], [s * wd / 2, y + a, s * .27], [s * wd / 2, y + a + h, s * .27], [-s * wd / 2, y + a + h, s * .27]], w(t, { fg: '#2f55a0', font: 'sans' }), wd, h); t('LIGON', .72, .5, 1.9); t('MIDDLE SCHOOL', .3, .36, 3.2); } }, [[-1.9, 1.9, 0]]),
+  flagUS(1236.5, 1956.5, 10),
+  ...[[1163, 1171], [1176, 1186], [1198, 1204], [1209, 1217], [1223, 1229]].flatMap(([a, b]) => hedge([[a, 1940.4 + (a - 1163) * .035], [b, 1940.4 + (b - 1163) * .035]], 1.3, 1.5)), ...hedge([[1166, 1952.6], [1192, 1953.4]], .8, 1.4), ...hedge([[1277, 1944.5], [1285, 1945]], .7, 2),
+  put(1104, 1949.4, FS, bus, [[-4.6, 5, 0]]),
+  // green-screened fence down Haywood Street beside the courts, wire round the courts and behind the field
+  ...chain([[1187.6, 2212], [1186.8, 2240], [1186.2, 2296]], { h: 2, b: SCR }), ...fence([[1190.5, 2121], [1191, 2150]], { h: 1.1, c: STL, s: .5, solid: 1 }),
+  ...wire([[1193, 2266], [1193, 2293.5], [1222.5, 2293.5], [1223, 2270]], 3), ...wire([[1193, 2266], [1204, 2266]], 3), ...wire([[1211, 2266], [1223, 2266]], 3), put(1200.6, 2279.4, FS, net, [[-5.4, 5.4, 0]]), put(1215, 2279.8, FS, net, [[-5.4, 5.4, 0]]),
+  put(1212.8, 2229, FS, hoop, .3), put(1213.6, 2257, FN, hoop, .3),
+];
+export const CLEAR = [[1235, 1998, 4.5], [1239.5, 2011.2, 2], [1231, 1990, 3], [1207, 1945, 13], [1228, 1949, 14], [1246, 1950, 9], [1238, 1966, 7], [1268, 1964, 9], [1212, 1957, 9], [1200, 1963, 7], [1195, 2084, 17], [1207, 2092, 10], [1196, 2098, 14], [1207, 2057, 8], [1192, 2058, 8], [1278, 2122, 12], [1280, 2138, 8], [1282, 2106, 5], [1196, 2119, 6], [1251, 1998, 6], [1267.5, 2002, 3], [1239, 2007.5, 3], [1243, 2001.4, 3], [1275, 1999, 3]];

@@ -1,0 +1,4 @@
+.DS_Store
+node_modules/
+game/game.js
+game/worker.js

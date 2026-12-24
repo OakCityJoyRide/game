@@ -1,0 +1,26 @@
+// Garner Road out to the Beltline and past it: the teal gas station and the long black-trimmed shopping row, then the blue and white station and the low brick apartments beyond the bridge.
+import { M, W, K, bld, put, pan, fascia, glassy, wins, rw, cano, says, dr, feather, pylon, monument, E, S, WW, N } from './dtx_parts.js';
+import { fuel } from './corridor_parts.js';
+export const CFG = { name: 'Garner Road', ax: [0, 1], sides: ['E', 'W'], x0: 3640, x1: 4425, cov: 10 };
+const B = M.brick, BR = 0x9c5442, BL = 0x2458a8, TL = 0x1f8fa8;
+// low brick apartment house: gray shingles, cream gable ends, dark doors in pairs under a narrow porch roof
+const apts = (at, a, L, axis) => bld(at, 2.9, BR, { a, m: B, st: 0, r: { c: 0x75777a, rise: 2, axis, over: .6, m: M.shingle, wc: 0xe6dcc4 }, all: [(k, q) => { if (q.L < 6) return; const n = Math.max(1, Math.round(q.L / 3.4)); for (let i = 0; i < n; i++) { const u = -q.L / 2 + q.L * (i + .5) / n, y = q.base; if (q.L > 14 && i % 3 === 1) { for (const s of [-.62, .62]) k.box(u + s - .48, u + s + .48, y, y + 2.1, .02, .09, 0x4a2f2a); k.box(u - 1.7, u + 1.7, y + 2.45, y + 2.6, 0, 1.4, 0xe6dcc4); for (const s of [-1.5, 1.5]) k.box(u + s - .06, u + s + .06, y - .5, y + 2.45, 1.2, 1.32, W); } else if (q.L > 12 || i === (n >> 1)) k.win(u, y + 1, 1.5, 1.2, { z: 0 }); } }] }, {});
+export const SPOTS = [
+  // the long row, painted white under a deep black band
+  bld([829.4, 3677.7], 4.2, 0xe9e7df, { a: WW, m: M.block, st: 0, par: .3, name: 'Shopping row' }, { F: [fascia(1.25, 0x26292d, { up: .5, d: 1.9 }), ...[0, 1, 2, 3, 4, 5].map((i) => glassy(.02 + i * .163, .15 + i * .163, 4, { h: 2.6, y: .5, door: [i % 2 ? 0 : 3], k: 'retail' })), (k, q) => { for (let i = 0; i <= 12; i++) { const u = -q.L / 2 + .3 + (q.L - .6) * i / 12; k.box(u - .07, u + .07, q.base - .6, q.top - 1.2, 1.65, 1.79, 0x26292d); } }] }),
+  fuel([804.8, 3729.8], { h: 4.6, t: 1.1, c: 0xf2f3ef, name: 'Valero', stripes: [[.36, 1.02, TL], [.24, .36, 0xe8c23a]], sign: ['VALERO', '#fff', 4, { font: 'sans' }], pump: 0x2a86b8, pc: 0x2a86b8 }),
+  bld([813.4, 3730.3], 3.9, 0xefefe9, { a: WW, m: M.block, st: 0, par: .3 }, { F: [fascia(.9, 0xf4f4ef, { d: .3 }), pan(0, 1, 2.7, 2.95, TL, { d: .34 }), glassy(.08, .62, 4, { h: 2.4, y: .7, door: [3], k: 'market' }), wins(1, .7, .95, { y: 1.1, w: 1.6, h: 1.1 }), says('FOOD MART', .4, 3.4, 4.6, .6, { fg: '#1f5f8a', bg: '#f4f4ef' })], L: [wins(2, .1, .7, { y: 1.3, w: 1.1, h: 1, f: 0x5a4030 }), dr(.85, 0x5a5f64)], R: [dr(.3, 0x5a5f64)] }),
+  // blue and white station by the bridge
+  bld([836, 4239.6], 4, 0xe4e4de, { a: WW, m: M.block, st: 0, par: .3 }, { F: [fascia(1.2, BL, { d: .4, up: .4 }), glassy(.06, .94, 6, { h: 2.6, y: .5, door: [2, 3], k: 'market' }), says('FOOD MARKET', .5, 3.45, 5.5, .7, { fg: '#fff', bg: '#2458a8' })], L: [fascia(1.2, BL, { d: .4, up: .4 })], R: [fascia(1.2, BL, { d: .4, up: .4 })] }),
+  apts([824.7, 4321], WW, 0, 0), apts([829.2, 4346.6], 2.62, 0, 0), apts([853, 4358], S, 0, 0), apts([836, 4399], S, 0, 0), apts([815.4, 4409.2], WW, 0, 0), apts([881.5, 4328.4], S, 0, 0), apts([895.6, 4361.8], S, 0, 0), apts([818.6, 4391.7], WW, 0, 0), apts([906.2, 4313.2], S, 0, 0),
+  bld([758.8, 4367.9], 3.4, 0xf0f1ee, { a: E, m: M.block, st: 0, par: .25 }, { F: [wins(3, .06, .6, { y: 1.1, w: 1.5, h: 1.1 }), dr(.72, 0x3a4048), cano(.66, .8, 2.5, 1.1, 0x5a5f64, { t: .14, n: 0 })], L: [wins(1, .2, .8, { y: 1.1, w: 1.6, h: 1.1 })], R: [wins(1, .2, .8, { y: 1.1, w: 1.6, h: 1.1 })] }),
+];
+// pump canopy: white slab with a blue band, red-trimmed pumps
+const pumps = (k, y0, T) => { const y = Math.max(y0, T(-8, 0), T(8, 0)); k.box(-9, 9, y + 4.7, y + 5.8, -4.2, 4.2, 0xf4f4f0); k.box(-9.05, 9.05, y + 5.05, y + 5.6, -4.25, 4.25, BL); for (const s of [1, -1]) k.flat([[-s * 6.4, y + 4.8, s * 4.3], [-s * 3.2, y + 4.8, s * 4.3], [-s * 3.2, y + 5.7, s * 4.3], [-s * 6.4, y + 5.7, s * 4.3]], { t: 'MOBIL', fg: '#2458a8', bg: '#f4f4f0', font: 'sans' }, 3.2, .9); for (const u of [-5.4, 0, 5.4]) { const g = T(u, 0); k.box(u - .2, u + .2, g - 1, y + 4.7, -.2, .2, 0xe6e6e0); k.box(u - .7, u + .7, g - .5, g + .16, -2.2, 2.2, 0xc9c4b8, M.concrete); for (const v of [-1.4, 1.4]) { k.box(u - .4, u + .4, g, g + 1.8, v - .3, v + .3, 0xf0f0ea); k.box(u - .41, u + .41, g + 1.35, g + 1.8, v - .31, v + .31, 0xc83a2c); k.box(u - .42, u + .42, g + .9, g + 1.3, v - .32, v + .32, 0x30343c); } k.glow(u, y + 4.66, 1.8, 1, .05, 1, 0xfff4d8); } };
+export const EXTRAS = [
+  put(817, 4241, WW, pumps, [[-6.2, -4.6, 0], [-.8, .8, 0], [4.6, 6.2, 0]]),
+  put(806.5, 4262, S, pylon(4.2, 2.6, [['MOBIL', '#f4f4f0', '#2458a8', 1.1, { font: 'sans' }], ['REGULAR', '#2458a8', '#fff', .7, {}], ['DIESEL', '#c83a2c', '#fff', .7, {}]], { posts: 2, c: 0xe6e6e0 }), 1), put(806.4, 4222, S, feather(0xc83a2c, 'OPEN'), .3), put(807, 4205, S, monument('SOUTHLIGHT', '#1f7f86', '#fff', { w: 3.4, h: 1.2, base: .5 }), [[-1.7, 1.7, 0]]),
+  put(806.6, 3752, S, pylon(5.4, 2.2, [['VALERO', '#2a86b8', '#fff', 1.7, { font: 'sans' }], ['REGULAR', '#24272c', '#f0a030', .8, {}], ['DIESEL', '#24272c', '#f0a030', .8, {}]], { posts: 2, c: 0xe6e6e0 }), 1),
+];
+export const ROWS = [];
+export const CLEAR = [[812, 3660, 7], [812, 3684, 7], [812, 3702, 7], [804, 3730, 12], [807, 3752, 5], [817, 4241, 13], [808, 4262, 5], [828, 4238, 6], [808, 4207, 5], [812, 4316, 6]];

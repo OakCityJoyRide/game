@@ -1,0 +1,17 @@
+// Beryl Road between Method Road and the Hillsborough Street bend: the Mediterranean bakery and cafe, the brick work-loft building, the scenery shop, and the low brick studios by the tracks.
+import { M, W, K, bld, pan, fascia, glassy, rw, roll, awn, cano, says, dr } from './capital_parts.js';
+import { apt } from './hbw_parts.js';
+export const CFG = { name: 'Beryl Road', ax: [1, 0], sides: ['N', 'S'], x0: -4830, x1: -4500, cov: 13, q: [-440, -230] };
+const BR = 0x94553f, TN = 0xd9c39c, LG = 0xc9c6bc, OL = 0x4d5a3c;
+export const SPOTS = [
+  bld([-4535, -356], 5.2, TN, { a: -1.51, m: M.stucco, rc: 0xdcd9d0, all: [fascia(.4, 0x8a4a34, { d: .25 }), pan(0, 1, null, .9, 0xa8805c, { d: .08, m: M.stone })] }, { F: [glassy(.08, .92, 8, { y: .9, h: 2.8, f: K, k: 'cafe' }), awn(.06, .94, 3, 1.4, OL), says('NEOMONDE', .5, -1, 6.4, .95, { fg: '#5a2f22', font: 'serif' })], L: [glassy(.15, .85, 4, { y: .9, h: 2.8, f: K, door: 1, k: 'cafe' }), awn(.12, .88, 3, 1.4, OL), says('NEOMONDE', .5, -1, 5, .8, { fg: '#5a2f22', font: 'serif' })], R: [glassy(.2, .8, 3, { y: .9, h: 2.8, f: K, k: 'cafe' })], B: [roll(1, .2, .4), dr(.7)] }),
+  bld([-4535, -320], 6.6, BR, { a: -1.53, rc: 0xdcd9d0, all: [rw(5, { w: 2.2, h: 1.4, y: 1 }), rw(5, { w: 2.2, h: 1.4, y: -2 })] }),
+  bld([-4699, -380], 7.4, BR, { a: -1.22, rc: 0xe2e0da, wide: 110, all: [(k, q) => { if (q.L < 12) return; const n = Math.round(q.L / 6); for (let i = 0; i < n; i++) { const a = q.X((i + .16) / n), b = q.X((i + .84) / n), g = q.g((a + b) / 2); if (g < q.base - 2.4) { k.box(a, b, g, Math.min(g + 3, q.base - .2), .01, .08, i % 3 ? 0x33383c : 0xb8b4a8, i % 3 ? undefined : M.roll); k.box(a - .2, b + .2, Math.min(g + 3, q.base - .2), Math.min(g + 3.2, q.base), 0, .5, 0x3a3f42); } k.box(a - .12, b + .12, q.base + .7, q.base + 5.4, .01, .05, 0x2a2d30); k.glass(a, b, q.base + .8, q.base + 5.3, .07, 'office', q.base); for (const f of [.25, .5, .75]) k.box(a + (b - a) * f - .04, a + (b - a) * f + .04, q.base + .8, q.base + 5.3, .07, .12, 0x2a2d30); for (const h of [2.3, 3.8]) k.box(a, b, q.base + h, q.base + h + .07, .07, .12, 0x2a2d30); } if (q.L > 38) k.sign(0, q.top - .95, 12, 1, { t: 'THE LOADING DOCK', fg: '#f2efe6', font: 'cond' }, .12); }, fascia(.35, 0x3a3f42, { d: .15 })] }),
+  bld([-4622, -357], 7.6, LG, { a: -1.2, m: M.seam, rc: 0xe6e6e2, wide: 70, all: [pan(0, 1, null, 1.1, 0x8a8478, { d: .07, m: M.block }), (k, q) => { if (q.L < 14) return; const n = Math.max(1, Math.round(q.L / 11)); for (let i = 0; i < n; i++) { const u = q.X((i + .5) / n), g = q.g(u); i % 2 ? k.box(u - 1.9, u + 1.9, g, g + 4, .08, .14, 0xe9e9e4, M.roll) : k.win(u, q.base + 1.4, 3, 1.4, { f: K, k: 'office', z: .08 }); } }] }),
+  bld([-4771, -414], 5.2, BR, { a: -1.22, rc: 0xd6d4cc, wide: 38, all: [fascia(.4, 0xe4e0d4, { d: .2 })] }, { F: [glassy(.1, .3, 3, { h: 2.6, f: W, k: 'lobby' }), glassy(.4, .6, 3, { h: 2.6, f: W, door: 1, k: 'lobby' }), glassy(.7, .9, 3, { h: 2.6, f: W, k: 'lobby' }), cano(.36, .64, 2.8, 2, 0xe4e0d4, { n: 2, t: .3 }), says('SCHOOL OF BALLET', .5, -1, 6.6, .7, { fg: '#f2efe6', font: 'serif' })], R: [rw(5, { w: 1.8, h: 1.3 })], L: [rw(5, { w: 1.8, h: 1.3 })], B: [rw(6, { w: 1.8, h: 1.3 }), dr(.5)] }),
+  ...[[-4611, -272], [-4683, -307], [-4581, -302], [-4783, -240]].map((p) => apt(p, 5.7, 0x9a6650, { p: 'wdwbw', r: { hip: 1, c: 0x6f6a64, rise: 2, over: .6, m: M.shingle }, f: { fl: 2, dc: [0x2f4a5a, 0x5a3a30] } })),
+];
+export const CLEAR = [];
+export const NOPARK = [];
+export const ROWS = [];
+export const EXTRAS = [];

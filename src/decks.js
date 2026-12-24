@@ -1,0 +1,30 @@
+// Parking decks whose top level you can drive on, and the ground graded to meet them. The map's elevation data is older than these sites.
+const seg = (x, z, a, b) => { const dx = b[0] - a[0], dz = b[1] - a[1], f = Math.max(0, Math.min(1, ((x - a[0]) * dx + (z - a[1]) * dz) / (dx * dx + dz * dz || 1e-6))); return [Math.hypot(x - a[0] - dx * f, z - a[1] - dz * f), f]; };
+const inP = (P, x, z) => { let r = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++) if ((P[i][1] > z) !== (P[j][1] > z) && x < (P[j][0] - P[i][0]) * (z - P[i][1]) / (P[j][1] - P[i][1]) + P[i][0]) r = !r; return r; };
+const edge = (P, x, z) => { let m = 1e9; for (let i = 0; i < P.length; i++) m = Math.min(m, seg(x, z, P[i], P[(i + 1) % P.length])[0]); return m; };
+const WY = 121, WD = [[1795.2, -3538.9], [1728.4, -3565.5], [1672.2, -3427.2], [1738, -3400.4]];
+export const DECKS = [{ // Wegmans, Wake Towne Drive: the store's parking lot is the roof of a lower level that opens to the west
+  id: [1733, -3483], y: WY, P: WD, rails: [[WD[0], WD[1]], [WD[1], WD[2]], [WD[2], WD[3]], [[1743.5, -3437.6], [1752.8, -3433.9]], [[1752.8, -3433.9], [1760, -3452.5]], [[1760, -3452.5], [1750.5, -3456.4]], [[1750.5, -3456.4], [1743.5, -3437.6]]],
+  roads: [[[1881, -3336, 120.3], [1857, -3345, 119.6], [1800, -3368.6, 119.5], [1741, -3393, 118.8], [1690, -3413.4, 114.4], [1652, -3428.5, 110.4]], [[1754.5, -3424.5, WY - .06], [1741, -3393, 118.8]]], half: 5, blend: 7,
+  flat: [[[1808, -3547], [1792, -3541], [1735, -3401], [1743, -3398], [1759, -3388], [1790, -3398], [1816, -3505]]], fy: WY - .06, clear: [[1700, -3496, 44], [1735, -3480, 50], [1760, -3510, 40], [1715, -3440, 40], [1768, -3470, 22], [1784, -3508, 24], [1756, -3436, 18], [1748, -3412, 12], [1800, -3524, 15], [1816, -3532, 15], [1834, -3522, 12]], young: [[1690, -3590, 20], [1712, -3582, 20], [1735, -3574, 20], [1758, -3566, 18], [1782, -3558, 18], [1806, -3552, 16], [1830, -3543, 16], [1700, -3612, 14], [1730, -3602, 14], [1760, -3590, 14], [1790, -3578, 14], [1820, -3566, 14]] }];
+export const deckYoung = DECKS.flatMap((d) => d.young || []); /* street trees planted with the site, still small */
+export const nearDeck = (x, z) => DECKS.some((d) => [d.P, ...d.flat].some((P) => inP(P, x, z) || edge(P, x, z) < 6));
+export const deckEdge = (x, z) => Math.min(...DECKS.map((d) => edge(d.P, x, z)));
+export const deckClear = DECKS.flatMap((d) => d.clear);
+// before anything is measured against the ground
+export function gradeDecks(W) {
+  const t = W.t, T = W.D.terr; for (const d of DECKS) {
+    const pts = [...d.P, ...d.roads.flat(), ...d.flat.flat()]; let a = 1e9, b = 1e9, c = -1e9, e = -1e9; for (const p of pts) { a = Math.min(a, p[0]); b = Math.min(b, p[1]); c = Math.max(c, p[0]); e = Math.max(e, p[1]); }
+    const R = d.half + d.blend + 1; for (let j = Math.floor((b - R - t.z0) / t.cell); j <= (e + R - t.z0) / t.cell; j++) for (let i = Math.floor((a - R - t.x0) / t.cell); i <= (c + R - t.x0) / t.cell; i++) { if (i < 0 || j < 0 || i >= t.w || j >= t.h) continue; const x = t.x0 + i * t.cell, z = t.z0 + j * t.cell, k = j * t.w + i; let y = T[k] * t.q;
+      if (inP(d.P, x, z) && edge(d.P, x, z) > 5) { T[k] = Math.floor(Math.min(y, d.y - 3) / t.q); continue; }
+      let bw = 0, by = 0; for (const L of d.roads) { let m = 1e9, my = 0; for (let q = 0; q < L.length - 1; q++) { const [s, f] = seg(x, z, L[q], L[q + 1]); if (s < m) { m = s; my = L[q][2] + (L[q + 1][2] - L[q][2]) * f; } } const w = Math.max(0, Math.min(1, 1 - (m - d.half) / d.blend)); if (w > bw) { bw = w; by = my; } }
+      let w = 0; for (const P of d.flat) w = Math.max(w, inP(P, x, z) ? 1 : Math.max(0, 1 - edge(P, x, z) / 5)); if (w >= 1) y = d.fy; else { if (bw > 0) y += (by - y) * bw; if (w > 0 && !bw) y += (d.fy - y) * w; }
+      T[k] = Math.round(y / t.q); } }
+}
+// the decks' own footprints: found once the buildings are read in
+export function setDecks(W) { W.decks = []; for (const d of DECKS) { let i = -1; W.buildingsNear(d.id[0], d.id[1], (j) => { if (i < 0 && W.inside(j, d.id[0], d.id[1])) i = j; }); if (i < 0) continue; const b = 9; W.D.bh[i] = b * 10; W.by[i] = d.y - b; W.decks.push({ ...d, i, bb: [Math.min(...d.P.map((p) => p[0])), Math.min(...d.P.map((p) => p[1])), Math.max(...d.P.map((p) => p[0])), Math.max(...d.P.map((p) => p[1]))] }); } }
+export function deckAt(W, x, z) { for (const d of W.decks || []) if (x > d.bb[0] && z > d.bb[1] && x < d.bb[2] && z < d.bb[3] && inP(d.P, x, z)) return d.y; return null; }
+export function deckCollide(W, P, ev) { for (const d of W.decks || []) { if (P.x < d.bb[0] - 9 || P.z < d.bb[1] - 9 || P.x > d.bb[2] + 9 || P.z > d.bb[3] + 9 || P.y < d.y - .6 || P.y > d.y + 1) continue; const R = P.Wd * .98 + .35; for (const c of P.circles()) for (const [a, b] of d.rails) { const [s, f] = seg(c[0], c[1], a, b); if (s >= R || s < 1e-5) continue; P._push(c, (c[0] - a[0] - (b[0] - a[0]) * f) / s, (c[1] - a[1] - (b[1] - a[1]) * f) / s, R - s, ev, 'wall'); } } }
+// the driving surface, drawn with the ground so its stripes come from the same painting
+export function deckMesh(W, c, V) { const X = W.x0 + (c % W.ncx) * W.ch, Z = W.z0 + ((c / W.ncx) | 0) * W.ch, S = W.ch; for (const d of W.decks || []) { if (d.bb[2] < X || d.bb[3] < Z || d.bb[0] > X + S || d.bb[1] > Z + S) continue; let P = d.P; for (const [ax, lim, sg] of [[0, X, 1], [0, X + S, -1], [1, Z, 1], [1, Z + S, -1]]) { const o = []; P.forEach((p, i) => { const q = P[(i + 1) % P.length], a = (p[ax] - lim) * sg, b = (q[ax] - lim) * sg; if (a >= 0) o.push(p); if (a * b < 0) { const f = a / (a - b); o.push([p[0] + (q[0] - p[0]) * f, p[1] + (q[1] - p[1]) * f]); } }); P = o; if (P.length < 3) break; } if (P.length < 3) continue;
+  const k = V.P.length / 3; let A = 0; P.forEach((p, i) => { const q = P[(i + 1) % P.length]; A += p[0] * q[1] - q[0] * p[1]; V.P.push(p[0] - X, d.y, p[1] - Z); V.N.push(0, 1, 0); V.U.push((p[0] - X) / S, (p[1] - Z) / S); }); for (let i = 1; i < P.length - 1; i++) A > 0 ? V.I.push(k, k + i + 1, k + i) : V.I.push(k, k + i, k + i + 1); } }

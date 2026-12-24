@@ -1,0 +1,31 @@
+// Blue Ridge Road leftovers: state labs, two office blocks and their parking deck, the garage by the arena lots, the motor pool, the old discount store.
+import { M, W, K, bld, glassy, wins, roll, dr, says, side, band, only, skirt, flat, xz, OFF, joints, cano, ribbon, pan, park, pil, flats, docks, low, rails } from './nx3_parts.js';
+export const CFG = OFF('Blue Ridge Road (3)');
+const OB = 0xb0684a, RB = 0x8f4a3c, CR = 0xd9d2bf;
+const low1 = (at, h, c, o = {}, D = {}) => bld(at, h, c, { m: M.brick, rc: 0xe6e7e3, par: .4, hvac: 5, all: [skirt(o.f ?? 0x7d4a3a), band(-.15, .5, o.t ?? W, .16), only(8, o.w ?? ribbon(.05, .95, 1.2, 1.4, { f: 0x4a4d50 }))], ...o.x }, D);
+// deck with open levels, slim posts and a stair tower with a glass slot at one end
+const tower = (f, c) => (k, q) => { const u = q.X(f), g = low(q) - .6; k.box(u - 2.6, u + 2.6, g, q.top + 3.2, .3, 1.6, c, M.concrete); k.glass(u - 1.1, u + 1.1, q.base + .3, q.top + 2.4, 1.62, 'win', q.base); for (let y = q.base + 3.1; y < q.top + 2; y += 3.1) k.box(u - 1.1, u + 1.1, y, y + .3, 1.62, 1.7, c); };
+export const SPOTS = [
+  low1([-5994, -2554], 6.6, RB, { w: flat(3.2, 2, { st: 3.4, w: 2, h: 1.5, f: 0x3a3d42 }) }),
+  low1([-6021, -2493], 9, 0x86443a, { w: (k, q) => { for (const j of [0, 1, 2]) ribbon(.06, .94, .9 + j * 2.9, 1.5, { f: 0x3a3d42 })(k, q); } }, [[side(-6008.3, -2491.8, 31, .11), (k, q) => { for (const y of [3, 5.9]) { k.box(q.X(.62), q.X(.96), q.base + y - .2, q.base + y, 0, 2, W); k.box(q.X(.62), q.X(.96), q.base + y + .9, q.base + y + 1, 1.9, 2, W); } }]]),
+  low1([-5988, -2483], 4.8, 0xc2b59c, { t: 0x4a4d50, x: { rc: 0x8f9294 } }, [[side(-5975.5, -2481.1, 27, .12), glassy(.38, .62, 5, { h: 3, door: [2], k: 'lobby' }), says('AAA CAROLINAS', .82, 3.5, 7, .7, { fg: '#23364f' })]]),
+  low1([-6046, -2428], 5.4, OB, { w: ribbon(.03, .97, -1.7, 1, { f: 0x2b2e33 }) }), low1([-6008, -2392], 5.2, 0xc9c1ae, { x: { hvac: 9 } }),
+  low1([-5994, -2279], 5.6, RB, { t: CR, w: (k, q) => { const n = Math.max(1, Math.round(q.L / 4)); for (let i = 0; i <= n; i++) k.box(q.X(i / n) - .22, q.X(i / n) + .22, low(q) - .5, q.top + .3, 0, .4, CR); for (let i = 0; i < n; i++) { const u = q.X((i + .5) / n); k.glass(u - 1.1, u + 1.1, q.base + 3, q.base + 4.4, .06, 'win', q.base); } } }, [[side(-5976.4, -2287.1, 50, -.18), glassy(.46, .54, 3, { h: 2.7, door: [1], k: 'lobby' })]]),
+  low1([-6036, -1990], 5, 0x94503f, { x: { rc: 0xb9bbb8 } }), low1([-6081, -1893], 5, 0x94503f, { x: { rc: 0xb9bbb8 } }, { F: [glassy(.42, .58, 4, { h: 2.7, door: [1, 2], k: 'lobby' })] }),
+  bld([-6162, -1384], 15, 0xe9e8e2, { m: M.concrete, rc: 0xf4f4f1, par: .9, hvac: 9, all: [skirt(0xcfccc2, M.concrete), ...[0, 1, 2, 3].map((j) => only(4, ribbon(.03, .97, 1 + j * 3.7, 1.9, { f: 0x2b3238 })))], extra: (k, e) => { for (const [x, z] of [[-6145, -1378], [-6186, -1386]]) { k.at(x, z, 0); k.cyl(0, e.base - 1, 0, 5.2, 5.2, e.top - e.base + 2.2, 0x4f6d78, 14); for (let y = e.base + 3.4; y < e.top + 1; y += 3.7) k.cyl(0, y, 0, 5.32, 5.32, .5, 0xe9e8e2, 14); k.cyl(0, e.top + 1.2, 0, 5.5, 5.5, .6, 0xe9e8e2, 14); } } }),
+  low1([-6003, -1350], 6, 0xe3e1d8, { t: 0x5a6a74, f: 0xb9b5a8, x: { m: M.stucco, hvac: 8 } }, [[side(-6002.6, -1373.2, 55, -1.54), glassy(.42, .58, 6, { h: 3, door: [2, 3], k: 'lobby' }), cano(.4, .6, 3.3, 2.6, 0x5a6a74, { n: 3 })]]),
+  flats([-6009, -1246], undefined, 3, 0xb9b3a4, { rc: 0x3c3f43 }),
+  bld([-6143, -1264], 18.4, 0xd6d3c9, { m: M.concrete, rc: 0xf4f4f1, par: 1, hvac: 9, all: [skirt(0xb9b5a8, M.concrete), joints(4.5, 0xbab6aa), ...[0, 1, 2, 3, 4].map((j) => only(3, ribbon(.04, .96, 1 + j * 3.65, 1.8, { f: 0x3a4a52 }))), only(18, (k, q) => { k.box(q.X(.4), q.X(.6), q.base, q.top + 1.4, 0, .5, 0x4a5a63); k.glass(q.X(.41), q.X(.59), q.base + .3, q.top + 1, .52, 'win', q.base); })] }),
+  bld([-6209, -1269], 11, CR, { m: M.concrete, all: [only(10, park(3.3, { c: 0xddd8ca, bay: 9, w: .6 }))] }, [[side(-6171.2, -1267.5, 71, .03), tower(.5, 0xcfcabb)], [side(-6205.1, -1304.1, 70, -1.54), tower(.92, 0xcfcabb), (k, q) => { k.quad(q.X(.44), q.X(.58), q.g(0), q.g(0) + 2.7, .36, 0x1d1f22); }]]),
+  bld([-6067, -991], 4, 0xe3e0d5, { m: M.block, rc: 0xf1f1ed, par: .4, hvac: 3, all: [skirt(0xb9b5a8, M.block), band(-.2, .4, 0x4a5f73, .1), only(12, wins(4, .08, .92, { w: 1.5, h: 1.1, y: 1.4, f: 0x3a3d42 }))] }),
+  bld([-6033, -893], 6, 0xe3e0d5, { m: M.block, rc: 0xf1f1ed, par: .4, hvac: 6, all: [skirt(0xb9b5a8, M.block), band(-.2, .4, 0x4a5f73, .1), only(18, roll(5, .04, .96, { c: 0xc3c7c6, w: 1.9, h: 3.8 }))] }),
+  bld([-6014, -831], 10.2, 0xe0d8c3, { m: M.concrete, all: [only(9, park(3.2, { c: 0xe4dcc8, bay: 8.4, w: .5 }))] }, [[side(-5994.4, -856.7, 76, -1.46), tower(.05, 0xd3cab2)], [side(-6000.2, -801, 74, 1.68), tower(.95, 0xd3cab2), (k, q) => k.quad(q.X(.1), q.X(.22), q.g(q.X(.16)), q.g(q.X(.16)) + 2.7, .36, 0x1d1f22)], [side(-6034.1, -830.2, 51, -3.03), tower(.9, 0xd3cab2)]]),
+  bld([-5910, -645], 8.6, 0x9f5f4a, { m: M.brick, rc: 0xe4e5e1, par: .7, hvac: 8, all: [skirt(0xd3c7b0, M.concrete, .3), band(-.4, .9, 0xc9b99c, .3), band(4, .3, 0xc9b99c, .12), only(12, (k, q) => { const n = Math.round(q.L / 8); for (let i = 0; i < n; i++) { const u = q.X((i + .5) / n), y = q.base + .8; k.box(u - 2.4, u + 2.4, y - .1, y + 6.4, 0, .1, 0xe6e8e8); k.glass(u - 2.25, u + 2.25, y, y + 6.3, .12, 'lobby', y); for (const v of [-.75, .75]) k.box(u + v - .06, u + v + .06, y, y + 6.3, .12, .2, 0xe6e8e8); k.box(u - 2.25, u + 2.25, y + 3, y + 3.3, .12, .2, 0xe6e8e8); } })] }),
+  flats([-5605, 171], undefined, 3, 0xcdbd9f, { up: 2.7 }),
+  bld([-5593, 402], 6.5, 0xd3cec2, { m: M.block, rc: 0xf1f1ed, par: .7, hvac: 14, all: [skirt(0xb9b3a5, M.block, .4), joints(9, 0xb9b3a5)] }, [
+    [side(-5548, 446.3, 120, 1.59), glassy(.44, .58, 9, { h: 3.2, door: [2, 6], k: 'show' }), cano(.12, .9, 3.8, 3.4, 0xd9b7a6, { n: 16, pc: 0xd3cec2, t: .9 })], [side(-5607.8, 427.3, 36, -3.12), roll(4, .06, .7, { c: 0xe3e0d8, w: 2, h: 3.4, gl: 1 }), glassy(.78, .94, 3, { h: 2.7, door: [1], k: 'shop' })], [side(-5549, 381.9, 126, -1.55), docks(4, .1, .3), dr(.5), dr(.8)]]),
+];
+export const NOPARK = [];
+export const CLEAR = [[-6112, -1286, 8], [-6112, -1258, 8], [-6112, -1238, 7], [-6052, -826, 8], [-6048, -846, 8], [-5964, -2292, 7]];
+export const ROWS = [];
+export const EXTRAS = [];

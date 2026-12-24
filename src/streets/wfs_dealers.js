@@ -1,0 +1,34 @@
+// Wake Forest Road from the used-car lots over Crabtree Creek to the Southern States dealers: glass showrooms under deep charcoal brows, rows of cars and double-headed lot lights.
+import { M, W, K, bld, pan, fascia, glassy, wins, roll, says, mans, dr, ribbon, pyl, guide, wires, GRY } from './capital_parts.js';
+import { xz, cars, strip, lamp, street, hedge, show } from './wfs_parts.js';
+const CH = 0x383b3f, BK = 0x26282b, H = Math.PI / 2;
+export const CFG = { name: 'Wake Forest Road', ax: [0, 1], sides: ['E', 'W'], x0: -3078, x1: -2692, cov: 9 };
+const pent = (dep, h) => (k, q) => k.box(q.X(.12), q.X(.95), q.top, q.top + h, -dep, -4, 0xd9d3c4, M.concrete);
+export const SPOTS = [
+  bld([1340, -2924], 4, 0x5a5d61, { a: -2.75, hvac: 0, par: 0, rc: 0x3a3d42, all: [mans(1.5, BK, { d: .9, dn: 1, m: M.shingle })] }, { F: [pan(0, 1, null, null, BK, { d: 1, up: 1.4 }), glassy(.55, .95, 3, { door: 1, h: 2.5 }), says('SOUTHERN STATES', .5, 4.5, 8.6, .8, { fg: '#f4f4f0', z: 1.06 }), says('PRE-OWNED', .5, 3.5, 6, .75, { fg: '#f4f4f0', z: 1.06 })], L: [roll(5, .03, .5, { c: 0xf0f0ec, h: 2.6 }), glassy(.54, .96, 7, { door: 3, h: 2.5 })], R: [wins(6, .08, .92, { f: K, w: 1.7 })], B: roll(2, .1, .9, { c: 0xf0f0ec, h: 2.6 }) }),
+  // Hyundai: two glass faces meeting at a corner under one long brow
+  bld([1267, -2998], 6.4, 0x55585c, { a: .38, wide: 34, rc: 0xe6e6e2 }, [[.38, ...show(12, 2.5, CH, { door: [3, 8], t: [['HYUNDAI', .2, 7, 1.2], ['SOUTHERN STATES', .7, 9.4, .9]] }), pent(14, 1.5)], [-.39, ...show(7, 2.5, CH, { t: [['HYUNDAI', .5, 7, 1.2]] })], [1.14, ...show(2, 2.5, CH)], [1.95, ...show(9, 2.5, CH, { t: [['HYUNDAI', .7, 6.4, 1.1]] })], [-1.2, fascia(2.5, CH, { d: .5 }), glassy(.55, .97, 8, { h: 3.4, y: .2 }), roll(2, .1, .4, { c: 0x5a6066 }), says('HYUNDAI', .78, -.9, 7, 1.2, { fg: '#dfe4e8', z: .56 })], [-2.78, fascia(1.6, CH, { d: .3 }), wins(6, .05, .95, { f: K })]]),
+  bld([1226, -3018], 4.4, 0xb9b8b2, { a: -1.2, m: M.block, rc: 0xd6d6d2, band: [[-.6, .8, .12, CH]] }, { F: [roll(7, .03, .8, { c: 0x5a6066 }), glassy(.85, .97, 3, { door: 1 }), says('HYUNDAI SERVICE', .45, -.2, 9, .6, { fg: '#f4f4f0' })], R: [roll(3, .1, .7, { c: 0x5a6066 }), says('SERVICE', .5, -.2, 5, .6, { fg: '#f4f4f0' })], L: wins(5, .1, .9, { f: K }), B: wins(8, .05, .95, { f: K }) }),
+  bld([1249, -3056], 6, 0x55585c, { a: .38, wide: 30, rc: 0xe6e6e2 }, { F: [...show(10, 2.3, BK, { door: 5, d: 1.3, t: [['MAZDA', .3, 6.4, 1.2], ['SOUTHERN STATES', .74, 7, .75]] }), pent(12, 1.2)], R: [fascia(2.3, BK, { d: .6 }), glassy(.4, .95, 5, { h: 3.2, y: .3 }), says('MAZDA', .5, -1, 6, 1.1, { fg: '#dfe4e8', z: .66 })], L: [fascia(2.3, BK, { d: .6 }), glassy(.45, .97, 8, { h: 3.2, y: .3 }), says('MAZDA', .65, -1, 6, 1.1, { fg: '#dfe4e8', z: .66 })], B: [fascia(1.4, BK, { d: .3 }), wins(4, .1, .9, { f: K })] }),
+];
+const N = -.26, F1 = [[1207.5, -2729], [1217.5, -2771]], F2 = [[1218, -2777], [1224.5, -2806]], F3 = [[1235, -2832], [1245.5, -2857]], P1 = [[1318, -2936], [1337, -2970]], HY = [[1281, -2941], [1303.5, -2991]], MZ = [[1313, -3018], [1338, -3076]], MZ2 = [[1297, -3024], [1317, -3072]], U1 = [[1200, -2700], [1205, -2716]];
+export const NOPARK = [F1, F2, F3, P1, HY, MZ, MZ2, U1].flatMap((P) => strip(P, 5.5));
+export const CLEAR = [[1239, -2703, 3], [1232, -2707, 3], [1240, -2711, 4], [1246, -2709, 4], [1244, -2730, 3], [1239, -2749, 3], [1243, -2753, 5], [1211, -2754, 3], [1221, -2763, 4], [1243, -2766, 3], [1222, -2804, 3], [1256, -2809, 3], [1262, -2819, 3], [1245, -2855, 4], ...strip([[1312, -2932], [1338, -2986]], 6), [1346, -3006, 3], [1318, -3027, 3.5], [1330, -3066, 4], [1286, -2953, 3], [1274, -2959, 3], [1292, -3049, 3]];
+export const ROWS = [];
+// steel transmission pole with a triangle of arms on one side
+const steel = (x, z, a, n) => xz(x, z, a, (k, y, T) => { const h = 24; k.cyl(0, y - 1, 0, .42, .2, h + 1, 0xa7adb0, 10); for (const v of [0, 2.4, 4.8]) { k.bar([0, y + h - .6 - v, 0], [0, y + h - 1.3 - v, 1.9], .06, 0x4a4e52); k.bar([0, y + h - 2 - v, 0], [0, y + h - 1.3 - v, 1.9], .06, 0x4a4e52); if (n) { const L = Math.hypot(n[0] - x, n[1] - z), y1 = T(L, 0); let p = [0, y + h - 1.3 - v, 1.9]; for (let j = 1; j <= 6; j++) { const f = j / 6, r = [L * f, y + h - 1.3 - v + (y1 - y) * f - 8 * f * (1 - f), 1.9]; k.bar(p, r, .03, 0x2a2c2f); p = r; } } } }, .6);
+const ST = [[1196, -2625], [1205, -2727], [1238.5, -2845.5], [1293, -2943]], tower = ST.map((p, i) => { const q = ST[i + 1] || p, b = ST[i + 1] ? p : ST[i - 1]; return steel(...p, Math.atan2(q[1] - b[1], q[0] - b[0]), ST[i + 1]); });
+// maker's gate sign: a black slab on two legs
+const gate = (x, z, a, t, t2) => xz(x, z, a - H, (k, y) => { for (const s of [-1, 1]) k.box(s * 1.35 - .35, s * 1.35 + .35, y - .6, y + 3.6, -.3, .3, BK); k.box(-1.72, 1.72, y + 3.4, y + 6.2, -.32, .32, BK); for (const s of [1, -1]) { k.flat([[-s * 1.5, y + 3.7, s * .35], [s * 1.5, y + 3.7, s * .35], [s * 1.5, y + 5.9, s * .35], [-s * 1.5, y + 5.9, s * .35]], { t: t2 ? [t, t2] : t, fg: '#e6eaec', font: 'sans', lit: .8, rows: t2 ? [1.5, .8] : undefined }, 3, 2.2); } }, .9);
+export const EXTRAS = [
+  ...cars(F1, N), ...cars(F2, N), ...cars(F3, N - .05), ...cars(U1, N), ...cars(P1, .4 + Math.PI, { gap: .06 }), ...cars(HY, .4, { gap: .06 }), ...cars(MZ, .4, { gap: .04 }), ...cars(MZ2, .4 + Math.PI, { gap: .08 }),
+  lamp(1210.5, -2726, 1.3, { c: 0xe4e4e0, h: 7.5 }), lamp(1216.5, -2752, 1.3, { c: 0xe4e4e0, h: 7.5 }), lamp(1222.5, -2790, 1.3, { c: 0xe4e4e0, h: 7.5 }), lamp(1238.5, -2829.5, 1.2, { c: 0xe4e4e0, h: 7.5 }), lamp(1246.8, -2850, 1.2, { c: 0xe4e4e0, h: 7.5 }),
+  lamp(1317.5, -2931.5, 1.1), lamp(1326.5, -2948.5, 1.1), lamp(1335.5, -2965.5, 1.1), lamp(1284.8, -2943.5, 1.2), lamp(1294.5, -2965.5, 1.2), lamp(1304.5, -2987, 1.2), lamp(1316.5, -3018, 1.2), lamp(1325.8, -3039, 1.2), lamp(1335, -3061, 1.2), lamp(1300, -3040, 1.2), lamp(1309, -3061, 1.2),
+  xz(1206, -2706, 1.35, pyl(5.4, 3.2, [[['USED CARS', 'TRUCKS & VANS'], '#1f56a8', '#fff', 1.7, { font: 'fat' }]], { posts: 1 }), .4),
+  gate(1299, -2969.5, 1.2, 'HYUNDAI'), gate(1323.6, -3048, 1.2, 'MAZDA', 'SOUTHERN STATES'),
+  ...hedge([[1303, -2995], [1296, -3003], [1291, -3008]], .55, [0x4f8a3a, 0x7a2f3a, 0x457c34]), ...hedge([[1312, -3013], [1317, -3014.5]], .5, [0x4f8a3a, 0xd8d0c0]), ...hedge([[1205, -2723.5], [1190, -2727]], .6),
+  // creek crossing: name board at each end, and poles along the east side
+  xz(1253.5, -2866, 1.15, guide('CRABTREE CREEK', 2.4, .6)), xz(1304, -2921, 1.15 + Math.PI, guide('CRABTREE CREEK', 2.4, .6)),
+  ...wires([[1230, -2700], [1236, -2735], [1241.5, -2766], [1253, -2789], [1259.5, -2824], [1279, -2861], [1304.5, -2926], [1321, -2956], [1338, -2985], [1344, -3012], [1357, -3040], [1367, -3064]]), ...tower,
+  ...[-2745, -2795, -2850, -2935, -3040].map((z) => ({ side: 'W', x: z, off: 1.2, draw: (k, y) => street(0, 0, 0).draw(k, y), solid: .3 })),
+];

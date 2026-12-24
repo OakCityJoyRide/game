@@ -1,0 +1,24 @@
+// The edges of the fairgrounds: twelve numbered gates, their booths, the iron fence on Hillsborough Street, lot lights, and the market's second row by Dorton Arena.
+import { M, W, K, w, sg, IRON, CREAM, whole, sub, hall, side, booth, gateSign, ironFence, flood, pointer, stall, person, two, hex, rect } from './fair_parts.js';
+export const CFG = { name: 'Gates', ax: [1, 0], sides: ['A', 'B'], x0: 1e6, x1: 1e6, cov: 0 };
+const H = (P) => P.map(([a, b]) => [-6420 + a / 4.6, -540 + b / 4.6]), Y = (P) => P.map(([a, b]) => [-7020 + a / 3.3, -740 + b / 3.3]), N = (P) => P.map(([a, b]) => [-7060 + a / 2, -1010 + b / 2]);
+export const SPOTS = [whole([-6430, -826], [-6430.6, -826, 0], (k, y, q) => { hall(k, y, 12, 5.4, 3, { c: CREAM, m: M.concrete, r: 'hip', rise: 2.4, rc: 0x3f6f5c, over: .8, base: [.8, 0xd8cba8] }); if (q.far) return; for (const s of [0, 2]) side(k, 12, 5.4, s, () => { for (const u of [-4, -1.4, 1.4, 4]) { k.box(u - .75, u + .75, y + 1.1, y + 2.1, .02, .08, W); k.box(u - .65, u + .65, y + 1.18, y + 2.02, .08, .11, 0x2b333a); k.box(u - .8, u + .8, y + 1, y + 1.08, .02, .3, W); } }); side(k, 12, 5.4, 1, () => k.box(-.5, .5, y, y + 2.1, .02, .1, 0x3f6f5c)); })], ROWS = [];
+const G = [[1, -6172.2, -417.8, 2.64], [2, -6251.5, -380, 2.62], [3, -6373, -309.6, 2.62], [4, -6754.8, -360.6, -2.3], [5, -6861, -478.8, -2.3], [6, -6933.6, -549.7, -2.3], [7, -7018.6, -705, 1.57], [8, -6971, -879, -1.57], [9, -6401, -926, .06], [10, -6224, -812.5, 0], [11, -6169.6, -803, .4], [12, -6087.4, -463.5, 2.66]];
+const BO = [[-6170, -424.5, 2.64, 1], [-6377, -315.5, 2.62, 3], [-6749, -362, -.4, 4], [-6855, -478, -.3, 5]];
+const D = 2.1;
+export const EXTRAS = [
+  ...G.map(([n, x, z, a]) => ({ xz: [x, z, a], draw: gateSign(n), solid: .35 })), ...BO.map(([x, z, a, n]) => ({ xz: [x, z, a], draw: (k, y) => booth(k, y, { n }), solid: 1.4 })),
+  ...ironFence(H([[875, 726], [1088, 610]])), ...ironFence(H([[1158, 571], [1452, 411]])), ...ironFence(H([[1535, 366], [1786, 228]])), ...ironFence(H([[290, 1068], [778, 791]])), ...ironFence(H([[222, 1107], [10, 1228]])),
+  // lot lights: tall wood poles with a bar of floodlights
+  ...N([[520, 129], [680, 132], [840, 137], [1000, 144], [1160, 152], [1400, 175], [1540, 189], [1690, 206], [1840, 221], [1345, 375], [1500, 388], [1800, 412], [900, 312], [1060, 318]]).map(([x, z], i) => ({ xz: [x, z, i * .4], draw: flood(17, 3), solid: .35 })), ...[[-6650, -536], [-6700, -505], [-6640, -470], [-6590, -320]].map(([x, z], i) => ({ xz: [x, z, i], draw: flood(17, 3), solid: .35 })),
+  // the round white water tank behind the Graham Building
+  { xz: [-6467, -300, 0], draw: (k, y) => { k.cyl(0, y - 1, 0, 4, 4, 7.4, 0xeef0ed, 24); k.B.lathe(0, y + 6.4, 0, [[4.15, 0], [4, .25], [2.4, .8], [.01, 1.1]], hex(0xf6f7f4), 24); for (const s of [-.25, .25]) k.bar([s, y, 4.12], [s, y + 6.5, 4.12], .035, 0x9aa1a6); for (let i = 0; i < 16; i++) k.box(-.25, .25, y + .3 + i * .39, y + .34 + i * .39, 4.09, 4.13, 0x9aa1a6); }, solid: 4 },
+  // the sunburst banner on the Youth Center Drive fence
+  { xz: [-6924.8, -546.4, .83], draw: (k, y, T) => { const g = T(0, 0), wd = 5, h = 2.2, C = [0xd9372c, 0xf0c12e, 0x2f8a5a, 0xe8772a, 0x7a3a8a]; for (const s of [-1, 1]) k.box(s * wd / 2 - .06, s * wd / 2 + .06, g - .5, g + .7 + h, -.06, .06, IRON); k.box(-wd / 2, wd / 2, g + .6, g + .6 + h, -.05, .05, 0xf4e2b4); for (const s of [1, -1]) { const E = [[wd / 2, 0], [wd / 2, h * .5], [wd / 2, h], [wd * .25, h], [0, h], [-wd * .25, h], [-wd / 2, h], [-wd / 2, h * .5], [-wd / 2, 0]]; for (let i = 0; i < 8; i++) k.poly([[0, g + .6 + h * .2, s * .09], [E[i][0] * s, g + .6 + E[i][1], s * .09], [E[i + 1][0] * s, g + .6 + E[i + 1][1], s * .09]], C[i % 5]); k.flat([[-s * 1.5, g + 1.1, s * .13], [s * 1.5, g + 1.1, s * .13], [s * 1.5, g + 1.9, s * .13], [-s * 1.5, g + 1.9, s * .13]], sg(['N.C. STATE', 'FAIRGROUNDS'], '#7a3a8a', '#fff6df', { font: 'fat' }), 3, .8); } }, solid: [[-2.5, 2.5, 0]] },
+  { xz: [-6275.4, -435.6, -1.67], draw(k, y, T) { for (let j = 0; j < 6; j++) { const u = -9 + j * 3.6; stall(k, u, T(u, 0) + .03, 0, 90 + j); if (j % 2) person(k, u + .5, T(u + .5, 0), .2, 60 + j, { a: 0 }); person(k, u - .7, T(u - .7, D + 1), D + 1 + (j % 3) * .5, 140 + j, { a: j % 2 ? Math.PI : undefined }); } }, solid: [[-10.6, 10.6, -.9], [-10.6, 10.6, .5]] },
+  { xz: [-6231, -794.6, .1], draw: pointer(['▲ KERR SCOTT BLDG', '◄ GRANDSTAND'], { w: 3.6 }), solid: [[-1.8, 1.8, 0]] }, { xz: [-6850, -470, -.3], draw: pointer(['▲ HERITAGE CIRCLE', 'EXPO CENTER ►'], { w: 3.6 }), solid: [[-1.8, 1.8, 0]] },
+];
+export const PAINT = [];
+export const CLEAR = [...G.map(([, x, z]) => [x, z, 5]), ...BO.map(([x, z]) => [x, z, 4]), [-6467, -300, 7], [-6924.8, -546.4, 5]];
+export const OPEN = [];
+export const NOPARK = [[-6275, -436, 13], ...G.map(([, x, z]) => [x, z, 4]), ...BO.map(([x, z]) => [x, z, 4])];

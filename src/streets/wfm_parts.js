@@ -1,0 +1,13 @@
+// Small parts shared by the wfm_ street files (Wake Forest Road, Six Forks Road to the Beltline).
+import { M, pan, fascia, foot } from './capital_parts.js';
+export const E = .38, WW = -2.77, NN = -1.19, SS = 1.95, BK = 0x24272c;
+// a lamp on a gooseneck, a raised corner of wall with its own cap
+export const lamps = (n, a, b, y, c = BK) => (k, q) => { for (let i = 0; i < n; i++) { const u = q.X(a + (b - a) * (i + .5) / n), v = y < 0 ? q.top + y : q.g(u) + y; k.bar([u, v, 0], [u, v + .3, .5], .035, c); k.box(u - .16, u + .16, v + .05, v + .22, .42, .74, c); } };
+export const tower = (a, b, up, c, o = {}) => (k, q) => { pan(a, b, null, null, c, { d: o.d ?? .4, up, m: o.m })(k, q); k.box(q.X(a) - .12, q.X(b) + .12, q.top + up, q.top + up + .22, -.4, (o.d ?? .4) + .14, o.cap ?? BK); if (o.back !== 0) k.box(q.X(a), q.X(b), q.top - .3, q.top + up, -2.4, 0, c, o.m || 0); };
+export const redRoof = (S, y) => ({ ...S, add(k, e) { S.add(k, e); const [a, b, c, d] = foot(e.W, e.w); k.hip((a + b) / 2, Math.max(e.base, e.W.by ? e.base : 0) + y, (c + d) / 2, b - a, d - c, 2.1, .5, 0x9c3f34, M.seam); } });
+export const cap = (c, h = .35) => fascia(h, c, { d: .22 });
+// (o.line and o.a: run it straight between two points instead of along the curb)
+// roadside wall that follows the ground, its top at hf(station) above it, joints every bay, iron pickets along the top
+export const bank = (side, x0, x1, off, hf, o = {}) => { const S = 7.8, n = Math.max(1, Math.round((x1 - x0) / S)), st = (x1 - x0) / n, w = st / .93 / 2, s = side === 'W' ? -1 : 1; return Array.from({ length: n }, (_, i) => { const m = x0 + st * (i + .5); const f = (i + .5) / n, P = o.line; return { ...(P ? { xz: [P[0][0] + (P[1][0] - P[0][0]) * f, P[0][1] + (P[1][1] - P[0][1]) * f, o.a] } : { side, x: m, off }), solid: [[-w, w, 0]], draw(k, y, T) { const a = -w - .12, b = w + .12, ga = T(a, 0), gb = T(b, 0), ya = ga + hf(m + s * a), yb = gb + hf(m + s * b), c = o.c ?? 0x5d666e, mt = o.m ?? M.concrete, lo = Math.min(ga, gb, T(a, .8), T(b, .8)) - .8;
+  for (const q of [1, -1]) { const p = [[a, lo, .2 * q], [b, lo, .2 * q], [b, yb, .2 * q], [a, ya, .2 * q]]; k.poly(q > 0 ? p : p.reverse(), c, mt); } k.poly([[a, ya, .24], [b, yb, .24], [b, yb, -.24], [a, ya, -.24]], o.cap ?? c, mt); k.box(-.03, .03, lo, (ya + yb) / 2 - .06, .19, .22, 0x40474d);
+  const H = o.fence ?? 1.15; if (H) { const I = 0x1f2225, Y = (u) => ya + (yb - ya) * (u - a) / (b - a); for (let j = 0; j <= 18; j++) { const u = a + (b - a) * j / 18, r = j % 6 ? .017 : .045; k.box(u - r, u + r, Y(u) - .05, Y(u) + H, -r, r, I); } for (const e of [.14, H - .12]) k.bar([a, ya + e, 0], [b, yb + e, 0], .028, I); } } }; }); };

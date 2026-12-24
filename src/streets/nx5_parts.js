@@ -1,0 +1,26 @@
+// Pieces shared by the fourth north-side pass (nx5_*): garden flats with balconies, townhouse rows, church windows, shop rows, dormers and roof crosses.
+import { M, W, K, SL, bld, flat, skirt, only, band, low, balc, glassy, awn, says } from './nx3_parts.js';
+export * from './nx3_parts.js';
+// three-story garden flats: siding, hip or gable roof, balconies stacked in the middle of the end walls
+export const gard = (at, n, c, rc = SL, o = {}) => bld(at, n * 2.9, c, { m: o.m ?? M.lap, r: { c: rc, rise: o.rise ?? 2.8, hip: o.hip ?? 1, m: M.shingle, over: .6, wc: c }, ...(o.a !== undefined && { a: o.a }), all: [skirt(o.f ?? 0x8b7a6a, M.brick, o.up ?? .1), only(3.5, flat(2.9, n, { st: 3.6, w: 1.2, h: 1.4, f: o.wf ?? W }), 11.5), only(11.5, flat(2.9, n, { st: o.st ?? 4.3, w: 1.2, h: 1.4, f: o.wf ?? W, skip: [1, 4, 7, 10, 13, 16] })), only(11.5, (k, q) => { const st = o.st ?? 4.3, b = Math.max(1, Math.round(q.L / st)); for (let i = 1; i < b; i += 3) balc((i + .5) / b, 3, .02, n, 2.88, { c: o.rail ?? W, out: 1.1, z: .05, dark: 0x3b4046 })(k, q); })] });
+// a row of joined houses on every wall longer than 18: one door and window bay every st meters; gar: angle of the garage side
+export const town = (at, n, c, rc, o = {}) => bld(at, n * 2.95, c, { m: o.m ?? M.lap, r: { c: rc, rise: o.rise ?? 2.6, hip: o.hip ?? 0, m: M.shingle, over: .4, wc: c }, all: [skirt(o.f ?? 0x8b7a6a, M.brick), only(5, flat(2.95, n, { st: 4.4, w: 1.2, h: 1.5, f: o.wf ?? W }), 18), only(18, (k, q) => {
+  const st = o.st ?? 6, m = Math.max(2, Math.round(q.L / st)), h = q.L / m / 2, back = o.gar !== undefined && -k.B.s * Math.cos(o.gar) + k.B.c * Math.sin(o.gar) > .8, C = o.cs || [c];
+  for (let i = 0; i < m; i++) { const u = q.X((i + .5) / m), y = q.base; if (C.length > 1) k.box(u - h, u + h, Math.min(y, q.g(u)) - 1, q.top + .1, 0, .08, C[i % C.length], o.m ?? M.lap); if (i) k.box(u - h - .08, u - h + .08, y - 1, q.top, 0, .12, o.wf ?? W);
+    if (back) { const g = Math.min(y, q.g(u) + .05); k.box(u - 1.6, u + 1.6, g, g + 2.5, .08, .14, W); k.box(u - 1.4, u + 1.4, g, g + 2.3, .14, .17, 0xe4e2da, M.corrugated); }
+    else { const g = Math.min(y + .05, q.g(u) + .3); k.box(u - h * .55 - .6, u - h * .55 + .6, g - 1, g + 2.35, .08, .13, W); k.box(u - h * .55 - .48, u - h * .55 + .48, g, g + 2.2, .13, .16, [0x7a2f28, 0x2f3b34, 0x36405a][i % 3]); k.box(u - h * .55 - .95, u - h * .55 + .95, g + 2.55, g + 2.75, 0, 1.1, o.wf ?? W); k.box(u + .1, u + 1.7, y + .7, y + 2.35, .08, .14, o.wf ?? W); k.glass(u + .2, u + 1.6, y + .8, y + 2.25, .16, 'win', y - .2); }
+    for (let j = 1; j < n; j++) for (const d of [-h * .5, h * .5]) { const v = y + .75 + j * 2.95; k.box(u + d - .62, u + d + .62, v - .08, v + 1.55, .08, .14, o.wf ?? W); k.glass(u + d - .52, u + d + .52, v, v + 1.45, .16, 'win', v - .8); } }
+  if (o.gab) for (let i = 0; i < m; i += 2) k.gable(q.X((i + .5) / m), q.top - .1, h * 1.8, 3.4, 1.9, .25, rc, C[i % C.length], { over: .25 });
+})] });
+// round-headed church windows
+export const arches = (st, w, h, y = 1.2, f = 0xe9e2cf) => (k, q) => { const n = Math.max(1, Math.round(q.L * .9 / st)); for (let i = 0; i < n; i++) k.arch(q.X(.05 + .9 * (i + .5) / n), q.base + y, w, h, { z: .06, f }); };
+// tall narrow panes with pale side strips
+export const slots = (st, w, h, y = 1, f = 0xe9e2cf) => (k, q) => { const n = Math.max(1, Math.round(q.L * .92 / st)); for (let i = 0; i < n; i++) { const u = q.X(.04 + .92 * (i + .5) / n); k.box(u - w / 2 - .22, u + w / 2 + .22, q.base + y - .2, q.base + y + h + .2, 0, .1, f); k.glass(u - w / 2, u + w / 2, q.base + y, q.base + y + h, .12, 'win', q.base); k.box(u - w / 2, u + w / 2, q.base + y + h * .45, q.base + y + h * .45 + .1, .12, .15, f); } };
+// small white cross flat on a wall
+export const cross = (f, y, s = 1, c = W) => (k, q) => { const u = q.X(f), v = (y < 0 ? q.top : q.base) + y; k.box(u - .09 * s, u + .09 * s, v, v + 2 * s, .05, .16, c); k.box(u - .6 * s, u + .6 * s, v + 1.2 * s, v + 1.38 * s, .05, .16, c); };
+// gabled dormers sitting on the roof edge behind a wall
+export const dormf = (n, c, rc, o = {}) => (k, q) => { for (let i = 0; i < n; i++) { const u = q.X((i + .5) / n), y = q.top + (o.y ?? .35), z = o.z ?? -.6; k.box(u - .85, u + .85, y - .3, y + 1.5, z - 5.2, z, c, M.lap); k.box(u - .6, u + .6, y, y + 1.35, z, z + .05, W); k.glass(u - .5, u + .5, y + .1, y + 1.25, z + .07, 'win', y - .5); k.gable(u, y + 1.5, 2, 5.4, .9, z + .1, rc, c, { over: .15 }); } };
+// rows of shopfronts along a wall: each entry [name, awning color, letter color]
+export const shops = (L, o = {}) => (k, q) => { const n = L.length; L.forEach(([t, c, fg], i) => { const a = i / n + .02, b = (i + 1) / n - .02; glassy(a, b, Math.max(3, Math.round(q.L / n / 2.4)), { door: [1], h: o.h ?? 2.8, k: o.k ?? 'retail' })(k, q); if (c) awn(a, b, (o.h ?? 2.8) + .15, c, { h: .9 })(k, q); if (t) says(t, (a + b) / 2, o.y ?? -.7, Math.min(q.L / n * .8, t.length * .42 + .6), o.s ?? .75, { fg: fg ?? '#fff8ea' })(k, q); }); };
+// covered shop walk: flat roof on posts along a wall
+export const walkway = (y, d, c, st, pc = W) => (k, q) => { const v = q.base + y, n = Math.max(2, Math.round(q.L / st)); k.box(q.X(0), q.X(1), v, v + .7, 0, d, c); for (let i = 0; i <= n; i++) { const u = q.X(.01 + .98 * i / n); k.box(u - .14, u + .14, q.g(u, d) - .6, v, d - .5, d - .22, pc); } };

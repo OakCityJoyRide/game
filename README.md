@@ -35,6 +35,17 @@ A keyboard or a game controller. The full list is under **Controls** in the game
 | ![Dorton Arena, with a ramp somebody left there](pictures/dorton.jpg) | ![The acorn car](pictures/acorn.jpg) |
 | ![The Pullen Park carousel](pictures/carousel.jpg) | ![Being followed by the police](pictures/police.jpg) |
 
+## Source code
+
+Everything the game is made of is in this repository: the code in `src`, the map and textures in `game`, and the thin shells for the desktop apps and the website in `mac` and `web`. To run it yourself you need [Node.js](https://nodejs.org):
+
+    npm install
+    npm start
+
+Then open http://127.0.0.1:8123 in your browser.
+
+The code is open source under the [MIT License](LICENSE). A few things in here have their own terms: the map file (`game/data/raleigh.bin`) is under the Open Database License, the lettering is Nunito under the SIL Open Font License, and the surface textures come from Poly Haven (CC0). The names of real places and businesses belong to their owners.
+
 ## Credits
 
 A love letter to Raleigh. This is a work of fiction: the characters, their missions and what businesses do in the game are made up, and any likeness to a real person is a coincidence.

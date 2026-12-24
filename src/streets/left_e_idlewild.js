@@ -1,0 +1,36 @@
+// Idlewild Avenue.
+// Homes seen in a street photo are matched to it; the rest are picked from the kit by age, size and wall. No names, no house numbers.
+import { oak, oaks } from './oakwood_parts.js';
+import { gar } from './left_e_parts.js';
+export const { CFG, SPOTS, ROWS, EXTRAS } = oaks('Idlewild Avenue', [0,1], [600,1010], [
+  oak([1320,619], [1317, 619, -3.11, 0.6], { s: 'cape', c: 'tp', rc: 'g', d: '', sh: 0, ch: '', e: 'none', n: 2, dr: .36, x: gar(-.14, 3.6, { nd: 1 }), yd: 0 }),
+  oak([1328,649], [1322, 649, -3.11, 7], { s: 'ran', c: 'rb', rc: 'h', pitch: .45, sh: 0, n: 4, e: 'none', t: 0xeadfc0, ch: '', g: [[.25, .34, 'vent', 0]] }),
+  oak([1328,666], [1320, 664, -3.09, 5.9], { s: 'cft', c: 'lb', rc: 'k', orn: 'oval', p: { a: -.5, b: .08, post: 'sq', g: [0, .95, 1.4, 'oval'] }, gc: 'wv', dr: -.2, ch: '' }),
+  oak([1329,682], [1320, 680, -3.09, 6.2], { s: 'cft', c: 'tn', rc: 'b', orn: 'vent', gc: 'ts', p: { a: -.5, b: .08, post: 'brick', g: [0, .95, 1.4, 'vent'] }, dr: -.2, ch: '' }),
+  oak([1325,697], [1317, 697, -3.13, 3.6], { s: 'ell', c: 'cr', rc: 'br2', t: 0x7a3f30, p: { post: 'sq', br: 0 }, cc: 'rb' }),
+  oak([1322,751], [1315, 751, -3.08, 4.4], { s: 'col', c: 'tp', rc: 'tq', n: 3, sh: 0, p: { a: -.5, b: .5, post: 'sq' }, x2: 0, ch: '' }),
+  oak([1324,763], [1316, 762, -3.1, 5], { s: 'pyr', c: 'w', rc: 'k', d: '', p: { a: -.35, b: .35, post: 'sq', g: [0, .95, 1.4, 'vent'] }, ch: '' }),
+  oak([1324,782], [1316, 782, -3.12, 6, 781.6, 1], { s: 'ran', c: 'rb', rc: 'n', pitch: .5, sh: 1, n: 4, e: 'hood', y: 'h' }),
+  oak([1323,798], [1315, 797, -3.11, 6.1], { s: 'cft', c: 'sl', rc: 'k', fl: 1.5, orn: 'vent', gc: 'wv', p: { post: 'brick' }, ch: '' }),
+  oak([1322,813], [1314, 813, -3.09, 5.8], { s: 'cft', c: 'bf2', rc: 'b', fl: 1.5, orn: 'dia', gc: 'tp', p: { a: -.5, b: .5, post: 'sq' }, ch: '' }),
+  oak([1318,828], [1312, 828, -3.1, 3.9], { s: 'sq', c: 'gy', rc: 'b', d: 'h1', p: { a: -.5, b: .5, post: 'sq' }, t: 0xf0e6cb }),
+  oak([1321,845], [1314, 847, -3.11, 6.7, 844.4, 1], { s: 'ran', c: 'w', rc: 'br2', r: 'side', pitch: .55, sh: 0, n: 3, p: { a: -.5, b: .2, post: 'sq' }, y: 'h' }),
+  oak([1317,915], [1309, 915, -3.1, 4.9], { s: 'cft', c: 'cr', rc: 'g', orn: 'vent', gc: 'ps', p: { post: 'sq', g: [-.2, .5, 1.2, 'vent'] }, ch: '' }),
+  oak([1316,932], [1309, 932, -3.13, 5.5], { s: 'bun', c: 'g', rc: 'k', d: 'g1', dg: 'nv', dw: 3, p: { eng: 1, post: 'sq' }, ch: '' }),
+  oak([1315,946], [1308, 946, -3.13, 5.5, 945.6, 1], { s: 'cft', c: 'bf2', rc: 'k', orn: 'truss', p: { a: -.5, b: .5, post: 'sq' }, ch: '', y: 'r' }),
+  oak([1318,961], [1313, 961, -3.1, 11.4, 960.2, 1], { s: 'cape', c: 'yg', e: 'hood', d: 'g2', n: 4, sh: 0, rc: 'l', ch: 'R', y: 'h' }),
+  oak([1315,976], [1307, 973, -3.11, 5.3, 974.5, 1], { s: 'pyr', c: 'gg', rc: 'o', d: '', g: [], p: { a: -.5, b: .5, post: 'sq', g: [.1, .35, 1.2, 'fan'] }, cc: 'rb', y: 'r' }),
+  oak([1314,991], [1308, 990, -3.1, 7.3], { s: 'gf2', c: 'wv', rc: 'k', fl: 3, t: 0x24272b, orn: 0, p: { post: 'sq', br: 0 }, ch: '' }),
+  oak([1288,628], [1296, 628, 0.03, 4.5], { s: 'ell', c: 'tp', rc: 'g', g: [[-.3, .3, 'vent', 1], [.33, .24, 'vent', 0]], p: { a: -.12, b: .5, post: 'sq', br: 0 }, t: 0xf4f1e8, ch: '' }),
+  oak([1287,648], [1295, 647, 0.03, 4.6], { s: 'cft', c: 'g', rc: 'g', pitch: .95, orn: 'vent', p: { a: -.5, b: .5, post: 'sq' }, ch: '' }),
+  oak([1276,665], [1288, 664, 0.02, 11], { s: 'gf2', c: 'bw', rc: 'tq', n: 4, orn: 'pair', p: { a: -.5, b: .5, post: 'sq', d: 2.8, br: 0 }, t: 0xeadfc0, ch: '' }),
+  oak([1274,791], [1278, 791, 0.04, 15.6, 794.4, 1], { s: 'bun', c: 'pl', rc: 'k', d: '', g: [[.2, .42, 'vent', 0, 3]], p: { eng: 1, post: 'sq' }, y: 'i' }),
+  oak([1273,810], [1279, 810, 0.04, 14.4], { s: 'cape', c: 'bw', rc: 'b', fl: 2, d: '', n: 3, sh: 0, e: 'hood', ch: '' }),
+  oak([1275,827], [1283, 828, 0.02, 9.4], { s: 'cft', c: 'bf2', rc: 'h', orn: 'truss', p: { a: -.05, b: .5, post: 'brick', g: [0, .9, 1.4, 'truss'] }, dr: .2, x: gar(-.3, 3.2, { rc: "b" }), ch: '' }),
+  oak([1280,857], [1285, 857, 0.04, 5.7], { s: 'cape', c: 'pe', rc: 'g', d: '', sh: 0, n: 4, e: 'hood', dc: 0xf1f0ea, ch: '' }),
+  oak([1279,904], [1287, 904, 0.06, 2.5, 904.5, 1], { s: 'bun', c: 'ch', rc: 'k', d: 'g1', p: { eng: 1, post: 'sq' }, y: 'i' }),
+  oak([1273,914], [1279, 915, 0.04, 9.4], { s: 'gf2', c: 'tp', rc: 'k', orn: 'vent', p: { post: 'sq', br: 0 }, ch: '' }),
+  oak([1273,924], [1279, 924, 0.02, 9.5], { s: 'gf2', c: 'mt', rc: 'g', orn: 'dia', p: { post: 'sq', br: 0 }, p2: 1, ch: '' }),
+  oak([1272,954], [1281, 956, 0.06, 5.9], { s: 'gf', c: 'cr', rc: 'g', fl: 1.5, orn: 'vent', p: { a: -.5, b: .5, post: 'brick', pb: 'st', br: 0 }, yd: 0 }),
+  oak([1276,982], [1283, 982, 0.03, 2.9, 982.7, 1], { s: 'bun', c: 'nv', rc: 'k', d: '', t: 0xeadfc0, p: { eng: 1, post: 'sq' }, cc: 'rb', y: 's' }),
+]);
