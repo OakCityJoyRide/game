@@ -241,7 +241,7 @@ export class ChunkBuilder {
     for (const p of this.poi[c]) if (p[5] && ['restaurant', 'fast_food', 'cafe', 'bar', 'pub', 'ice_cream', 'nightclub'].includes(p[1]) && hash(p[2] * 10 | 0) > .55 && !this.st.covers(p[2], p[3])) { const x = p[2] - Math.cos(p[4]) * 3, z = p[3] - Math.sin(p[4]) * 3, i = W.buildingAt(x, z); if (i >= 0 && W.D.bh[i] < 160 && !W.D.br[i] && !this.st.at(i)?.own) { B.frame(x, 0, z, p[4] - Math.PI / 2); roofMascot(B, p[1], p[0], W.top(i), 0); B.frame(0, 0, 0); } }
     const r = this.roads.build(c, B); const t = this.terrain(c), pr = this.props(c), bitmap = this.painter.paint(c, res);
     const build = B.lod(settle(B.done())), cut = build.cut; delete build.cut; delete build.lifted;
-    return { c, terrain: t, verge: r.verge, road: r.road, cross: r.cross, build, cut, trees: this.trees(c, B.trees), bitmap, decals: packDecals(dec), solid: pl_, tall, ...pr, poi: this.poi[c].map((p) => own(p) ? [...p.slice(0, 5), 0, p[6]] : p) };
+    return { c, terrain: t, verge: r.verge, road: r.road, cross: r.cross, build, cut, trees: this.trees(c, B.trees), bitmap, decals: packDecals(dec, this.small ? .5 : 1), solid: pl_, tall, ...pr, poi: this.poi[c].map((p) => own(p) ? [...p.slice(0, 5), 0, p[6]] : p) };
   }
   // distant scenery: coarse ground lumped up under tree cover, plus every tall building as a box
   far() {

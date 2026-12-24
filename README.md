@@ -28,7 +28,7 @@ This is a homemade game, so your computer has not heard of it and will ask if yo
 
 ## Controls
 
-A keyboard or a game controller. The full list is under **Controls** in the game.
+A keyboard or a game controller, and touch on an iPhone or iPad in the browser version. The full list is under **Controls** in the game.
 
 | | |
 |---|---|

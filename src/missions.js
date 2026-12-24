@@ -1,5 +1,5 @@
 // Story missions and time trials. Forgiving on purpose: generous clocks, instant retries, and a skip after three tries.
-import * as THREE from 'three'; import { Car, Driver, lanePath, collidePair } from './car.js'; import { carBody } from './models.js'; import { carMat, facadeMat } from './materials.js'; import { Beacon, bigAcorn } from './extras.js'; import { hash } from './world.js'; import { RACES } from './content.js'; import { line } from './trails.js'; import { thing, balloon } from './things.js'; import { medalOf } from './stunts.js';
+import { PHONE } from './phone.js'; import * as THREE from 'three'; import { Car, Driver, lanePath, collidePair } from './car.js'; import { carBody } from './models.js'; import { carMat, facadeMat } from './materials.js'; import { Beacon, bigAcorn } from './extras.js'; import { hash } from './world.js'; import { RACES } from './content.js'; import { line } from './trails.js'; import { thing, balloon } from './things.js'; import { medalOf } from './stunts.js';
 const o = {};
 export const snap = (W, p) => W.nearestStreet(p[0], p[1], 7, 900);
 function cands(W, p) { // a few different streets near a waypoint, so one-way pairs and divided roads can be entered on the right side
@@ -26,7 +26,7 @@ export class Mission {
   _npc(type, paint, p, yaw, acorn) { const G = this.G, c = new Car(G.W, type, p[0], p[1], yaw); c.place(p[0], p[1], yaw, p[3] + 1); const m = new THREE.Mesh(carBody(type, paint, { wheels: 1 }), carMat); m.castShadow = true; G.scene.add(m); if (acorn) { const a = bigAcorn(1.35); a.position.set(0, 2.5, .9); a.rotation.x = .5; a.castShadow = true; m.add(a); c.acorn = a; } const q = { c, m, d: null, cd: 0 }; this.npc.push(q); return q; }
   next() {
     const G = this.G, W = G.W; this.i++; this.s = this.d.steps[this.i]; this.hpMax = 0; if (!this.s) return this.win(); const s = this.s; this.k = s.k; this.time = 0; this.limit = 0; this.count = 0; this.total = 0; this.target = null; this.prog = null; this.info = ''; this.warn = ''; this.line = null; this.rivals = []; this.items = []; this.color = 0xffd21f; this._it = null; this.dwell = 0; const P = G.car;
-    if (s.say) G.say(...s.say); if (s.tip) G.toast(s.tip, '', 5); if (s.load !== undefined) G.roofLoad(s.load); if (s.fragile) this.hp = this.hpMax = s.fragile; if (s.spill) { this.level = 1; this.ga = 0; this.pv = null; }
+    if (s.say) G.say(...s.say); if (s.tip) G.toast(PHONE && !G.padOn ? s.tip.replace('SPACE for the handbrake', 'DRIFT') : G.padOn ? s.tip.replace('SPACE', G.padNames()[0]) : s.tip, '', 5); if (s.load !== undefined) G.roofLoad(s.load); if (s.fragile) this.hp = this.hpMax = s.fragile; if (s.spill) { this.level = 1; this.ga = 0; this.pv = null; }
     const here = { ...snap(W, [P.x, P.z]) }; this['_' + s.k]?.(s, here); G.objective(s.tx); G.regps();
   }
   // ---- starting each kind of step

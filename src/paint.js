@@ -1,5 +1,5 @@
 // Paints one 256 m chunk of ground (lots, fields, paths, creeks...) to a canvas that becomes the terrain texture.
-import { hash } from './world.js'; import { walks } from './corridor.js'; import { ALL as STREETS } from './streets/index.js';
+import { hash } from './world.js'; import { lift } from './lift.js'; import { walks } from './corridor.js'; import { ALL as STREETS } from './streets/index.js';
 export const GROUND = '#789f47';
 const FILL = { wood: '#4f7a34', park: '#86b84a', golf: '#78ac44', fairway: '#96c855', green: '#b4ee72', bunker: '#f6e3a1', tee: '#a4e463', campus: '#8cb850', school: '#8cb84e', commercial: '#b9bf8a', parking: '#7d8087', field: '#6db048', baseball: '#72b44c', tennis: '#3f8f6b', basketball: '#c9774a', track: '#c8553d', playground: '#d99a55', pool: '#4fd3f0', plaza: '#dccfb8', cemetery: '#80ab52', sand: '#f1dfa4', dirt: '#c79a63', flowers: '#ffd21f', wetland: '#6d9b55', diamond: '#cf9a5f', meadow: '#a8b454' };
 const LINE = { service: '#85888e', driveway: '#cfcabd', blacktop: '#73757a', aisle: '#7d8087', alley: '#8b8c8e', sidewalk: '#dcd8cc', walkover: '#dcd8cc', crossing: null, path: '#c9a26b', greenway: '#9a9ca0', track: '#c0955c', steps: '#bdb6a6', creek: '#626b52', pedestrian: '#e0cfae' };
@@ -101,7 +101,7 @@ export class Painter {
       if (any) { g.save(); g.clip(box); g.strokeStyle = '#c6bfb1'; for (const n of ['service', 'driveway', 'blacktop', 'alley', 'aisle']) for (const i of L[n] || []) { g.lineWidth = Math.max(4.4, D.lw[i] / 10); g.beginPath(); for (let q = this.lv[i]; q < this.lv[i + 1]; q++) g[q === this.lv[i] ? 'moveTo' : 'lineTo'](D.lx[q] / 4, D.lz[q] / 4); g.stroke(); } g.restore(); } }
     for (const p of W.paved || []) { g.fillStyle = '#a0503f'; g.beginPath(); for (const [a, b] of p) g.lineTo(a, b); g.fill(); } // brick plazas from src/streets, so grass stays off them
     for (const [x, z, a] of pits) { g.save(); g.translate(x, z); g.rotate(a); g.fillStyle = '#8f8a80'; g.fillRect(-1.02, -1.02, 2.04, 2.04); g.fillStyle = '#5c4530'; g.fillRect(-.84, -.84, 1.68, 1.68); g.restore(); } // street trees downtown stand in square pits cut in the pavement
-    return cv.transferToImageBitmap();
+    return lift(cv);
   }
   // the ground at the foot of each tree: pine straw under pines, a mulch bed or bare worn soil and leaves where a tree stands in lawn, a darker rim against the trunk. Returns downtown's tree pits, drawn last
   _roots(g, c, X, Z) {

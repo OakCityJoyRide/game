@@ -1,5 +1,5 @@
 // Vector map of Raleigh, shared by the round minimap and the full-screen map.
-import { DISTRICTS } from './content.js';
+import { DISTRICTS } from './content.js'; import { PHONE } from './phone.js';
 const POLY = { park: '#a5da6d', wood: '#8cc46a', golf: '#9fd46a', campus: '#b6d98f', school: '#b9dc93', cemetery: '#a9cf8c', commercial: '#d9d2b6', field: '#97d067', plaza: '#e6dcc4', parking: '#c9c9c4' }, ROAD = [[7, 5, '#fff', '#b9ad8f'], [4, 8, '#fff', '#b9ad8f'], [3, 11, '#ffe9a3', '#c79a3c'], [2, 14, '#ffd766', '#b98524'], [1, 16, '#ffbe4d', '#a86a1d'], [0, 18, '#ff9e45', '#9a5316']];
 export class CityMap {
   constructor(W) { this.W = W; this.t = new Map(); this.S = 512; const D = W.D, np = D.pk.length, nr = D.pl.length, pr = new Uint32Array(np + 1), rv = new Uint32Array(nr + 1); for (let i = 0; i < np; i++) pr[i + 1] = pr[i] + D.pnr[i]; for (let i = 0; i < nr; i++) rv[i + 1] = rv[i] + D.pl[i];
@@ -11,7 +11,7 @@ export class CityMap {
     this.edge = new Path2D(); for (let i = 0; i < W.bdx.length; i++) this.edge[i ? 'lineTo' : 'moveTo'](W.bdx[i], W.bdz[i]); this.edge.closePath();
     this._base(); }
   _base() { // park and water fills are heavy, so bake them once
-    const W = this.W, k = this.bk = .25, c = this.bc = document.createElement('canvas'); c.width = W.W * k; c.height = W.H * k; const g = c.getContext('2d'); g.fillStyle = '#d9e3c0'; g.fillRect(0, 0, c.width, c.height); g.setTransform(k, 0, 0, k, -W.x0 * k, -W.z0 * k); g.fillStyle = '#e9efd6'; g.fill(this.edge); for (const f in this.big) { g.fillStyle = f; g.fill(this.big[f], 'evenodd'); } g.fillStyle = '#62bdf0'; g.fill(this.wat, 'evenodd'); g.strokeStyle = '#62bdf0'; g.lineWidth = 6; g.stroke(this.wat); this.big = null; }
+    const W = this.W, k = this.bk = PHONE ? .125 : .25, c = this.bc = document.createElement('canvas'); c.width = W.W * k; c.height = W.H * k; const g = c.getContext('2d'); g.fillStyle = '#d9e3c0'; g.fillRect(0, 0, c.width, c.height); g.setTransform(k, 0, 0, k, -W.x0 * k, -W.z0 * k); g.fillStyle = '#e9efd6'; g.fill(this.edge); for (const f in this.big) { g.fillStyle = f; g.fill(this.big[f], 'evenodd'); } g.fillStyle = '#62bdf0'; g.fill(this.wat, 'evenodd'); g.strokeStyle = '#62bdf0'; g.lineWidth = 6; g.stroke(this.wat); this.big = null; }
   _bld(t, i, j) { const W = this.W, p = t.b = new Path2D(), x = i * 512, z = j * 512, seen = new Set(); for (let a = x + 1; a < x + 512; a += 48) for (let b = z + 1; b < z + 512; b += 48) W.buildingsNear(a, b, (q) => { if (seen.has(q)) return; seen.add(q); let lx = 1e9, lz = 1e9; W.eachEdge(q, (x1, z1, x2, z2) => { if (x1 !== lx || z1 !== lz) p.moveTo(x1, z1); p.lineTo(x2, z2); lx = x2; lz = z2; }); }); }
   // cx,cz map centre; s px per metre; rot radians; w,h canvas px
   draw(g, cx, cz, s, rot, w, h, detail = true) {
