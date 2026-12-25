@@ -2,6 +2,7 @@
 import { M, W, K, BR, sg, coping, over, stone } from '../street_parts.js';
 import { FE, FS, FW, FN, foot, roof, house, porch, door } from './village_parts.js';
 import { put, face, diner, garage, block, chapter, flats, fence, nameWall, IRON } from './corridor_parts.js';
+import { vnet } from './g10_parts.js';
 export const CFG = { name: 'Greek Village Drive', ax: [1, 0], sides: ['N', 'S'], x0: -3930, x1: -3600, cov: 30 };
 const RED = 0x9a4636, TR = 0xe2d8c2;
 const F = (x, z, a, ...bays) => ({ at: [x, z, a], flat: 1, bays });
@@ -41,10 +42,10 @@ export const EXTRAS = [
   put(-3963, 1181, FW + .3, nameWall('GREEK VILLAGE', 6.4, { h: 1.3, piers: 1 }), [[-3.8, 3.8, 0]]), put(-3960, 1206, FW - .2, nameWall('GREEK VILLAGE', 5, { h: 1.1 }), [[-2.6, 2.6, 0]]),
   // twin-head lamps down the middle of Varsity Drive and round the oval
   ...[[-3870, 1133], [-3829, 1104], [-3790, 1090.5], [-3746, 1089], [-3716, 1094]].map(([x, z]) => put(x, z, FS, banner(0), .3)), ...[[-3905, 1196], [-3868, 1218], [-3823, 1234], [-3757, 1240.5], [-3716, 1231], [-3676, 1210]].map(([x, z]) => put(x, z, FS, banner(0), .3)),
-  // sand volleyball court on the green
-  put(-3754, 1200, FS + .15, (k, y, T) => { for (let i = -3; i < 3; i++) for (let j = -2; j < 2; j++) { const P = (u, z) => [u, T(u, z) + .09, z]; k.poly([P(i * 3, j * 2.5 + 2.5), P(i * 3 + 3, j * 2.5 + 2.5), P(i * 3 + 3, j * 2.5), P(i * 3, j * 2.5)], 0xe6d3a0, M.gravel); } for (const s of [-5, 5]) k.cyl(0, T(0, s) - .3, s, .08, .08, 2.8, W, 8); k.box(-.02, .02, y + 1.5, y + 2.4, -5, 5, 0xe8583a); }, [[-.1, .1, 5], [-.1, .1, -5]]),
+  // net of the sand volleyball court on the green
+  vnet(-3730.5, 1212, 1.67, { c: 0x55595c }),
 ];
 export const ROWS = [
   [43, 'S', -3780, -3745, 2.6, 7.5], [43, 'S', -3735, -3712, 2.6, 7.5], [43, 'S', -3705, -3685, 2.6, 7.5], [4, 'S', -3850, -3650, 90, 1.1], [6, 'N', -3840, -3720, 60, 2.6], [5, 'N', -3767, -3700, 60, 2.4], [36, 'S', -3770, -3770, 1, 6],
 ];
-export const CLEAR = [[-3667, 1209, 8], [-3694, 1227, 7], [-3725, 1238, 8], [-3760, 1244, 7], [-3867, 1107, 9], [-3963, 1181, 6], [-3960, 1206, 5], [-3754, 1200, 11], [-3969, 1062, 8]];
+export const CLEAR = [[-3667, 1209, 8], [-3694, 1227, 7], [-3725, 1238, 8], [-3760, 1244, 7], [-3867, 1107, 9], [-3963, 1181, 6], [-3960, 1206, 5], [-3732, 1213, 15], [-3969, 1062, 8]];

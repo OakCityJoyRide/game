@@ -5,6 +5,6 @@ export const PHONE = !!globalThis.OCJ?.phone;
 export const mark = (s) => { if (globalThis.OCJ?.test) try { localStorage.setItem('ocj-at', s); } catch { } };
 const gone = function () { this.array = null; };
 // a model that never changes: the graphics chip has its own copy, so the page drops its one once that is made
-export function shed(g, keep) { if (!PHONE) return; if (!g.boundingSphere) g.computeBoundingSphere(); /* asked for later, when sorting */ for (const a of Object.values(g.attributes)) if (!a.isInstancedBufferAttribute && a !== keep) a.onUpload(gone); if (g.index && g.index !== keep) g.index.onUpload(gone); }
+export function shed(g, keep) { if (!PHONE) return; if (!g.boundingSphere) g.computeBoundingSphere(); /* asked for later, when sorting */ for (const a of Object.values(g.attributes)) if (!a.isInstancedBufferAttribute && a !== keep) (a.data || a).onUpload(gone); if (g.index && g.index !== keep) g.index.onUpload(gone); }
 // the same for a picture
 export function shedPicture(t) { if (PHONE) t.onUpdate = () => { const im = t.image; t.onUpdate = null; if (im?.close) im.close(); else if (im?.getContext) im.width = im.height = 1; else if (im?.data) im.data = null; }; return t; }

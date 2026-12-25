@@ -7,6 +7,14 @@ function ears(P, n) {
   const cr = (a, b, c) => ((b[i1] - a[i1]) * (c[i2] - a[i2]) - (b[i2] - a[i2]) * (c[i1] - a[i1])) * sg; let bent = false; for (let i = 0; i < N && !bent; i++) { const a = P[i], b = P[(i + 1) % N], c = P[(i + 2) % N]; if (cr(a, b, c) < -1e-3 * (1 + Math.hypot(b[i1] - a[i1], b[i2] - a[i2]) * Math.hypot(c[i1] - b[i1], c[i2] - b[i2]))) bent = true; } if (!bent) return null;
   const R = P.map((_, i) => i), T = []; let guard = N * N; while (R.length > 3 && guard-- > 0) { let cut = false; for (let i = 0; i < R.length; i++) { const p = R[(i + R.length - 1) % R.length], q = R[i], r = R[(i + 1) % R.length], a = P[p], b = P[q], c = P[r], k = cr(a, b, c); if (k < -1e-9) continue; if (k > 1e-9 && R.some((j) => j !== p && j !== q && j !== r && cr(a, b, P[j]) >= 0 && cr(b, c, P[j]) >= 0 && cr(c, a, P[j]) >= 0 && Math.hypot(P[j][i1] - a[i1], P[j][i2] - a[i2]) > 1e-4 && Math.hypot(P[j][i1] - c[i1], P[j][i2] - c[i2]) > 1e-4)) continue; if (k > 1e-9) T.push(p, q, r); R.splice(i, 1); cut = true; break; } if (!cut) return null; } T.push(R[0], R[1], R[2]); return T;
 }
+// corner numbers in two bytes when the mesh is small enough
+export const short = (I, n) => n < 65536 && I instanceof Uint32Array ? new Uint16Array(I) : I;
+// what a finished mesh is sent and kept as: 32 bytes a vertex instead of 52. Normals in 4 bytes, colors in 4 (as square roots, so dark ones keep their steps), aW split into aU (metres, exact) and aZ (style, seed). M.blockMat and M.farSkyMat read it
+export function pack(d) {
+  if (!d?.aW) return d; const n = d.position.length / 3, N = new Int8Array(n * 4), C = new Uint8Array(n * 4), U = new Float32Array(n * 2), Z = new Uint16Array(n * 2), dn = d.normal, dc = d.color, w = d.aW;
+  for (let i = 0, a = 0, b = 0, c = 0; i < n; i++, a += 3, b += 4, c += 2) { for (let k = 0; k < 3; k++) { N[b + k] = Math.round(Math.max(-1, Math.min(1, dn[a + k])) * 127); C[b + k] = Math.round(Math.sqrt(Math.max(0, Math.min(1, dc[a + k]))) * 255); } U[c] = w[b]; U[c + 1] = w[b + 1]; Z[c] = w[b + 2]; Z[c + 1] = Math.round(w[b + 3] * 65535); }
+  d.normal = N; d.color = C; d.aU = U; d.aZ = Z; delete d.aW; d.index = short(d.index, n); return d;
+}
 const NRM = [0, 1, 0];
 export class Builder {
   constructor(cap = 4096) { this.n = 0; this.m = 0; this.P = new Float32Array(cap * 3); this.N = new Float32Array(cap * 3); this.C = new Float32Array(cap * 3); this.W = new Float32Array(cap * 4); this.I = new Uint32Array(cap * 2); this.ox = this.oy = this.oz = 0; this.c = 1; this.s = 0; this.style = 0; this.seed = 0; this.mat = 0; }

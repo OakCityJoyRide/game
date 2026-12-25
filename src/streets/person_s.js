@@ -51,7 +51,7 @@ finish(SPOTS);
 export const ROWS = [];
 export const EXTRAS = [
   ...hedge([[455.5, 1624.8], [466, 1625.2]], .9, .8), ...hedge([[451.5, 1643], [451, 1668]], .8, .8), ...hedge([[448.6, 1776.5], [448, 1794]], 1.3, 1), ...hedge([[449, 1775.6], [466, 1776.3]], 1.3, 1),
-  put(454.6, 1650, FW, (k, y) => { k.box(-1.5, 1.5, y - .5, y + .5, -.25, .25, DB, M.brick); k.box(-1.4, 1.4, y + .5, y + 1.7, -.12, .12, 0x24344e); k.sign(0, y + 1.1, 2.6, 1, { t: ['All Are Welcome', 'Sunday 11 AM'], fg: '#f4f1e8', font: 'sans', lit: .4 }, .14); }, [[-1.5, 1.5, 0]]),
+  put(454.6, 1650, FW, (k, y) => { k.box(-1.5, 1.5, y - .5, y + .5, -.25, .25, DB, M.brick); k.box(-1.4, 1.4, y + .5, y + 1.7, -.12, .12, 0x24344e); k.sign(0, y + 1.1, 2.6, 1, { t: ['All Are', 'Welcome'], fg: '#f4f1e8', font: 'sans', lit: .4 }, .14); }, [[-1.5, 1.5, 0]]),
   ...board([[448.6, 1842], [446.8, 1857]], 0xe9e6dc, 1.7), ...gwall([[419, 2446.5], [418.6, 2459]], .9, 0xb0a894, M.stone), ...gwall([[419.6, 2428], [419.2, 2444]], .5, 0xb0a894, M.stone),
   // Bragg Street Park: sign, small playground, swings, benches
   put(429, 2692, FN, (k, y) => { for (const u of [-1.5, 1.5]) k.box(u - .1, u + .1, y - .5, y + 2, -.1, .1, 0x7a5a3c, M.timber); k.box(-1.7, 1.7, y + .8, y + 1.9, -.08, .08, 0x2f5a3a); k.sign(0, y + 1.35, 3.2, .9, { t: ['Bragg Street', 'Park'], fg: '#fdf6e4', font: 'slab' }, .1); }, [[-1.5, 1.5, 0]]),

@@ -1,4 +1,4 @@
-// Wake Towne Drive and Fairview Road: the brick and cream apartments with white balconies, two hotels, the glass cart house on the grocery lot, and the painted shop row, blue-gabled brewery and long pale Fairview building by the tracks.
+// Wake Towne Drive and Fairview Road: the brick and cream apartments with white balconies, two hotels, and the painted shop row, blue-gabled brewery and long pale Fairview building by the tracks.
 import { M, W, K, SL, BR, bld, glassy, wins, dr, says, side, band, only, skirt, flat, OFF, cano, awn, pan, roll, low, mods, tin, ribbon, shed } from './nx5_parts.js';
 export const CFG = OFF('Wake Towne and Fairview (nx5)');
 const RB = 0x9a4f3b, CR = 0xe6dcc2, TN = 0xc7ab82;
@@ -13,8 +13,6 @@ export const SPOTS = [
     [side(1425.2, -3778.6, 12, 1.88), (k, q) => { k.box(-3.4, 3.4, low(q) - .5, q.top + 2.2, 0, 1, 0xb09f86, M.stone); k.box(-3.7, 3.7, q.top + 2.2, q.top + 2.6, -.4, 1.3, 0x4a4e53); k.glass(-2, 2, q.base + .1, q.base + 2.9, 1.04, 'lobby', q.base); k.glass(-1.1, 1.1, q.base + 4.4, q.top - 3, 1.04, 'win', q.base + 4); }, says('COMFORT INN', .5, -.6, 6, 1.2, { fg: '#ffffff', bg: '#c8872c', z: 1.12 }), cano(.02, .98, 3.4, 5.4, 0xeeeae0, { n: 2, t: .8, pc: 0xb09f86 })],
     [side(1445.4, -3808.3, 32, .31), says('COMFORT INN', .5, -1.1, 7.5, 1.1, { fg: '#c8872c' })], [side(1426.5, -3808.1, 27, -2.83), dr(.5, 0x4a4e53, { aw: 0x4a4e53 })],
   ]),
-  // cart house on the grocery lot: glass walls, red metal roof with dark edges
-  bld([1748, -3440], 3.4, 0x9a5a48, { m: M.brick, r: { c: 0xb23a30, rise: 1.5, hip: 0, m: M.seam, over: .8, wc: 0x3a3d42 }, all: [band(-.25, .3, 0x3a3d42, .3), only(9, (k, q) => glassy(.06, .94, Math.round(q.L / 2.4), { h: 2.7, k: 'lobby' })(k, q))] }),
   // Fairview Road shops by the tracks: lime front, white fronts under dark shed roofs, turquoise gable on brick
   bld([67, -1162], 4.4, 0xf0eee6, { m: M.stucco, rc: 0xe9e9e4, par: .5, hvac: 5, all: [skirt(0x9a6a55, M.brick, .9, .05)] }, [
     [side(27.2, -1176.3, 14, -1.58), pan(0, 1, null, null, 0x8cc63f, { m: M.brick, up: .8 }), glassy(.08, .5, 3, { h: 2.6, y: .8, f: W }), glassy(.62, .84, 2, { door: [0], h: 2.6, f: W })],
@@ -32,6 +30,6 @@ export const SPOTS = [
   bld([-27, -976], 5.6, 0xeceae4, { m: M.brick, rc: 0xf4f4f0, par: .3, hvac: 10, all: [skirt(0xc9c6bd, M.brick), band(-.15, .5, W, .7), only(8, (k, q) => { const m = Math.round(q.L / 7); for (let i = 0; i < m; i++) { const u = q.X((i + .5) / m), w = Math.min(2.4, q.L / m * .38); k.box(u - w - .1, u + w + .1, q.base + .8, q.base + 3.6, 0, .08, 0x2b2e33); k.glass(u - w, u + w, q.base + .9, q.base + 3.5, .1, 'win', q.base); for (const s of [-.33, .33]) k.box(u + s * w - .05, u + s * w + .05, q.base + .9, q.base + 3.5, .1, .16, 0x2b2e33); } })] }, [[side(-.1, -1004, 30, -.79), cano(.38, .62, 3.75, 2.4, W, { n: 2 }), dr(.5, 0x2b2e33), says('THE FAIRVIEW', .5, 4.55, 7, .7, { fg: '#2b2e33' })], [side(-1, -976.5, 18, .78), says('THE FAIRVIEW', .5, 4.4, 6, .6, { fg: '#2b2e33' })]]),
 ];
 export const NOPARK = [];
-export const CLEAR = [[1290, -3912, 8], [1412, -3768, 8], [1424, -3768, 7], [1290, -3965, 8], [20, -1190, 7], [40, -1192, 7], [60, -1192, 7], [90, -1194, 6], [127, -1196, 9], [115, -1192, 7], [125, -1204, 7], [140, -1200, 7], [20, -1020, 8], [15, -975, 8], [1740, -3460, 6]];
+export const CLEAR = [[1290, -3912, 8], [1412, -3768, 8], [1424, -3768, 7], [1290, -3965, 8], [20, -1190, 7], [40, -1192, 7], [60, -1192, 7], [90, -1194, 6], [127, -1196, 9], [115, -1192, 7], [125, -1204, 7], [140, -1200, 7], [20, -1020, 8], [15, -975, 8]];
 export const ROWS = [];
 export const EXTRAS = [];

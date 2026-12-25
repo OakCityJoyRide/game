@@ -79,7 +79,7 @@ export const EXTRAS = [
   guide(...P(2700, -14.4), HD(2700) + FW, ['Downtown', 'Rock Quarry Rd'], { w: 3.6, h: 1.6 }),
   at(2962, 13.6, FN, shelterB, 1.6),
   at(2700, -13.6, FS, shelterB, 1.6),
-  at(3300, 14, FN, monument(['Sunday Worship', '11 AM'], '#f4f1e6', '#2f4a3a', { w: 2.6, h: 1.1 }), [[-1.3, 1.3, 0]]),
+  at(3300, 14, FN, monument(['All Are', 'Welcome'], '#f4f1e6', '#2f4a3a', { w: 2.6, h: 1.1 }), [[-1.3, 1.3, 0]]),
   ...park(3344, 2106, 0, 4, FE, [0xb8bec2, 0x7a2a28, 0x2f4a6a, 0xe9e6dc]),
   ...[[2608, 23], [2742, 22], [2801, 20], [2862, 21]].flatMap(([x, d], i) => park(...P(x, d), HD(x), 1, HD(x) + FN, [[0x9aa4ac, 0x7a2a28, 0x2f4a6a, 0xe9e6dc][i]])),
   // Wilmington Street end: red shelter, brick piers with iron fence, a parked tour coach

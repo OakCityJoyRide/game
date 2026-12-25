@@ -1,9 +1,9 @@
 // Extras for Boylan Heights on top of the house kit (house_parts.js): paint colors the old mill-hill and bungalow streets wear, upper porches, tin roofs, and a few pieces shared by the street files. Not a street module, so it is NOT in index.js's ALL list.
-import { M, W } from '../street_parts.js'; import { PAL, ROOF, home, street } from './house_parts.js'; import { porch, bal, pane } from './person.js';
+import { M, W } from '../street_parts.js'; import { extend, PAL, ROOF, home, street } from './house_parts.js'; import { porch, bal, pane } from './person.js';
 export { home, street };
 const LP = M.lap, SG = M.shake;
-Object.assign(PAL, { pch: [0xe6ab82, LP], pk: [0xe0a7a2, LP], lb: [0xa7c4d6, LP], mb: [0x6f97bb, LP], db2: [0x355a8c, LP], nv: [0x33445a, LP], tl: [0x4b8088, LP], dg: [0x46604f, LP], mt: [0xb6d3bf, LP], sa: [0x98ab88, LP], pg: [0xd0dcc2, LP], vt: [0x7e85b8, LP], lv: [0xb7b4c6, LP], bn: [0x80614c, LP], pu: [0x7d7884, LP], os: [0xb06f3e, SG], rk: [0x92453a, SG], ws: [0xeeebe0, SG], jl: [0x7e3b36, LP], tr: [0xb0624a, M.brick], tq: [0xc4a184, M.brick], wk: [0xe9e6dc, M.brick], bk: [0x2c2e32, LP] });
-Object.assign(ROOF, { gt: [0x5c8168, M.seam], pr: [0xa8857a], dk: [0x4a5f52], rt: [0xa14f42, M.seam], br: [0x8c5d3e], nb: [0x3c4860] });
+extend(PAL, { pch: [0xe6ab82, LP], pk: [0xe0a7a2, LP], lb: [0xa7c4d6, LP], mb: [0x6f97bb, LP], db2: [0x355a8c, LP], nv: [0x33445a, LP], tl: [0x4b8088, LP], dg: [0x46604f, LP], mt: [0xb6d3bf, LP], sa: [0x98ab88, LP], pg: [0xd0dcc2, LP], vt: [0x7e85b8, LP], lv: [0xb7b4c6, LP], bn: [0x80614c, LP], pu: [0x7d7884, LP], os: [0xb06f3e, SG], rk: [0x92453a, SG], ws: [0xeeebe0, SG], jl: [0x7e3b36, LP], tr: [0xb0624a, M.brick], tq: [0xc4a184, M.brick], wk: [0xe9e6dc, M.brick], bk: [0x2c2e32, LP] });
+extend(ROOF, { gt: [0x5c8168, M.seam], pr: [0xa8857a], dk: [0x4a5f52], rt: [0xa14f42, M.seam], br: [0x8c5d3e], nb: [0x3c4860] });
 // a second porch: up2({ d }) stands on the first one, more({ a, b, fl: 0 }) puts another beside a tall portico. Places are shares of the front, like the house kit's
 const run = (k, e, o) => { const { a = -.5, b = .5, d = 2.3, up = 1, rise = .5, ...q } = o, T = e.C.T; porch(k, e, e.y, e.B, { u0: e.U(a), u1: e.U(b), d, fy: up, h: 2.4, post: 'sq', rise, step: up ? undefined : e.dr, ...q, z: e.zf }, { fh: 2.95, tr: T, rc: e.rc, rm: e.rm, fc: 0x9b4a38, fm: M.oldBrick }); };
 export const up2 = (o = {}) => (k, e) => run(k, e, o);

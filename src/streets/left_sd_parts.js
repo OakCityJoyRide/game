@@ -3,11 +3,11 @@
 //  shot shotgun, cot side-gable cottage, tri the same with a small middle gable, ell L-plan, pyr / hip hipped cottages, bun / cft bungalows, gi small postwar house, ran brick ranch, dup one-story duplex, sq foursquare
 //  ng / ns / nt newer two-story homes: gable front, side gable, twin gables; dbl / dbf stacked porches; mod / mof modern, flat roof and gable front; two two-story duplex
 // extras: dr2 place of a second front door; deck 1 rail round a flat roof; cup 1 small louvered cupola; sk c shingle color in the front gable; hoods 1 small gabled hood over each door
-import { M, W } from '../street_parts.js'; import { oak, oaks } from './oakwood_parts.js'; import { PAL, ROOF } from './house_parts.js'; import { gbl } from './person.js'; import { ward, gridW, seq, dr, sf, tx, wins, canopyD, louver, round, raked, cross, spire, crenel, rollup, LIME, CREAM, BLK, RED, GRY, CONC } from './southeast_parts.js';
+import { M, W } from '../street_parts.js'; import { oak, oaks } from './oakwood_parts.js'; import { extend, PAL, ROOF } from './house_parts.js'; import { gbl } from './person.js'; import { ward, gridW, seq, dr, sf, tx, wins, canopyD, louver, round, raked, cross, spire, crenel, rollup, LIME, CREAM, BLK, RED, GRY, CONC } from './southeast_parts.js';
 export { oaks, M, W, ward, gridW, seq, dr, sf, tx, wins, canopyD, louver, round, raked, cross, spire, crenel, rollup, LIME, CREAM, BLK, RED, GRY, CONC };
 const LP = M.lap, BK = M.brick, K = 0x24272c;
-Object.assign(PAL, { aq: [0xc3dcd6, LP], pb: [0xa9bac6, LP], pw: [0x7d8fc0, LP], tq: [0x2fa3b5, LP], oc: [0xc09a58, LP], gn: [0x3f6b56, LP], kg: [0x2f8f5a, LP], dk: [0x333c4a, LP], dg: [0x46544e, LP], rw: [0x9a4136, LP], bk2: [0x7c4a3a, BK], pbk: [0x8a93a0, BK], wv: [0xeceae2, LP], sf: [0x86c4ae, LP] });
-Object.assign(ROOF, { bm: [0x5c82a0, M.seam], mg: [0xa9cbb4, M.seam], dr: [0x35664a, M.shingle], tr: [0xa5503c, M.shingle] });
+extend(PAL, { aq: [0xc3dcd6, LP], pb: [0xa9bac6, LP], pw: [0x7d8fc0, LP], stq: [0x2fa3b5, LP], oc: [0xc09a58, LP], gn: [0x3f6b56, LP], kg: [0x2f8f5a, LP], dk: [0x333c4a, LP], sdg: [0x46544e, LP], rw: [0x9a4136, LP], bk2: [0x7c4a3a, BK], pbk: [0x8a93a0, BK], swv: [0xeceae2, LP], sf: [0x86c4ae, LP] });
+extend(ROOF, { bm: [0x5c82a0, M.seam], mg: [0xa9cbb4, M.seam], dr: [0x35664a, M.shingle], tr: [0xa5503c, M.shingle] });
 const sqp = { post: 'sq', br: undefined };
 export const TYPE = {
   shot: { s: 'gf', n: 2, pitch: .74, orn: 'dia', dr: -.22, p: { post: 'sq', br: undefined, d: 1.9 }, ch: '' }, cot: { s: 'tri', g: [], n: 3, p: { post: 'sq', br: undefined }, ch: '' }, tri: { s: 'tri', n: 3 }, ell: { s: 'ell' }, pyr: { s: 'pyr' }, hip: { s: 'pyr', g: [], d: undefined, pitch: .72, p: { post: 'sq' }, n: 2, pr: 1, dr: 0 },

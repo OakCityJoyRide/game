@@ -1,0 +1,46 @@
+// The largest low buildings that still had only a guessed look, part 2: South Hills and Crossroads by the Cary line, the cinema, the warehouses of Noblin Road and New Hope Road, the ReStore, and three schools.
+import { M, W, pan, glassy, ribbon, cano, says, roll, wins, dr } from './capital_parts.js'; import { OFF } from './c6_parts.js'; import { ware, docks } from './p9_edge.js'; import { menu, FN, FS, FE, FW } from './w7_parts.js'; import { bld, side, face, hood, ex, long, strip } from './p9_size.js';
+export const CFG = OFF('Large low buildings in their own materials'); export const ROWS = [];
+const BR = 0x9a5d47, GR = 0x5c6268, TN = 0xd8caae, CR = 0xe7dfcc;
+// store entrance under a front gable: raised wall, glass, gray roof
+const gate = (c, m, o = {}) => (k, q) => { const A = q.X(o.a ?? .04), B = q.X(o.b ?? .96), u = (A + B) / 2, w = B - A; pan(o.a ?? .04, o.b ?? .96, null, null, c, { m, d: 1.2, up: 1.6 })(k, q); glassy((o.a ?? .04) + .16 * w / q.L, (o.b ?? .96) - .16 * w / q.L, 5, { door: [2], h: 3.4, k: 'retail' })(k, q); k.gable(u, q.top + 1.6, w + .6, 5, Math.min(3.6, w * .26), 1.25, GR, c, { over: .3 }); if (o.t) says(o.t, ((o.a ?? .04) + (o.b ?? .96)) / 2, -.1, Math.min(w * .8, o.w ?? 9), 1.05, { fg: o.fg ?? '#f4efe2' })(k, q); };
+// shopfronts under a flat walk roof; posts to the ground
+const shops = (c = GR, o = {}) => (k, q) => { const n = Math.max(1, Math.round(q.L / 12)); for (let i = 0; i < n; i++) glassy((i + .1) / n, (i + .9) / n, 5, { door: [2], h: 2.8, k: 'retail' })(k, q); const m = Math.max(2, Math.round(q.L / 7)), A = q.X(0), B = q.X(1), s = (B - A) / m; for (let i = 0; i < m; i++) { const a = A + s * i, g = q.g(a + s / 2); k.box(a, a + s + .02, g + 3.35, g + 3.95, 0, 2.6, c); k.box(a + s / 2 - .14, a + s / 2 + .14, q.g(a + s / 2, 2.4) - .5, g + 3.35, 2.2, 2.48, o.p ?? CR); } };
+const blank = (c) => (k, q) => { const n = Math.max(1, Math.round(q.L / 9)); for (let i = 1; i < n; i++) { const u = q.X(i / n); k.box(u - .3, u + .3, q.g(u) - .8, q.top - .4, 0, .16, c, M.brick); } };
+const OW = 0xf0f0ea, GN = 0x2f6f62;
+export const SPOTS = [
+  // South Hills: brick stores with shopfronts on both long sides and gray gabled entrances
+  bld([-9042, 2650], 6.6, BR, { m: M.brick, hvac: 16, rc: 0xe6e6e2, par: .7, pc: TN, wide: 60, all: [strip(-.7, .8, .16, TN)] }, [
+    ...[[-8961.6, 2649.8, 29], [-9000.3, 2676.8, 38], [-9039.3, 2701, 30], [-9089.3, 2730.8, 60]].map(([x, z, L]) => [side(x, z, L, 1.02), shops()]), ...[[-9129.1, 2665.5, 61, -2.12], [-9082.7, 2633.8, 33, -2.12], [-9055.4, 2611.2, 37, -2.09]].map((s) => [side(...s), shops()]),
+    [side(-9056.6, 2713.1, 14, 1.03), gate(BR, M.brick, { t: 'GRAND ASIA MARKET', w: 10 })], [side(-8977.4, 2664.1, 13, 1.01), gate(BR, M.brick)], [side(-9021, 2690.6, 12, 1.03), gate(TN, M.stucco)], [side(-9027, 2538.8, 14, -2.13), gate(BR, M.brick)], [side(-9031.7, 2599.7, 15, -2.12), gate(BR, M.brick)], [side(-8937.5, 2583.8, 14, -.55), gate(BR, M.brick)],
+    [side(-8967.8, 2550.9, 75, -.55), blank(0x8c5340)], [side(-9003.1, 2528.7, 37, -2.13), blank(0x8c5340)]]),
+  // Crossroads: tan stucco stores around the lot, walk roof along the front, bare block with dock doors behind
+  bld([-8663, 3080], 8.1, TN, { m: M.stucco, hvac: 18, rc: 0xf4f4f0, par: .7, pc: 0xeee6d4, wide: 60, all: [strip(-.7, .8, .16, 0xeee6d4)] }, [
+    ...[[-8692.2, 3109.4, 67, 2.6], [-8718.8, 3057.5, 49, 2.63], [-8657.5, 3166.1, 26, 2.6], [-8654.6, 3206.7, 24, -2.9], [-8665, 3248.4, 33, -2.9]].map(([x, z, L, f]) => [side(x, z, L, f), shops(0x8fa0aa), ...(L > 40 ? [gate(0xcbb48e, M.stucco, { a: .36, b: .64 })] : [])]),
+    [side(-8666.5, 3144.6, 20, 2.6), gate(0xb98d6a, M.stucco)], [side(-8661.6, 3224.6, 14, -2.88), gate(BR, M.brick)], ...[[-8624, 3058.1, 51, -.54], [-8636.5, 3147.2, 40, -.54], [-8604.7, 3258.1, 76, .24], [-8627.1, 3197.7, 31, .24]].map((s) => [side(...s), docks(13)])]),
+  // cinema: cream walls, stepped yellow front with a marquee
+  bld([-8552, 3570], 9.7, CR, { m: M.stucco, hvac: 14, rc: 0xf2f2ee, par: .6, pc: 0xd6cbb2, wide: 40, all: [strip(-.6, .7, .14, 0xd6cbb2), strip(2.6, .5, .08, 0xc79a86)] }, [
+    [side(-8546.8, 3520.9, 35, -2.12), pan(.06, .94, null, null, 0xe6cf8a, { m: M.stucco, d: .5, up: .8 }), pan(.24, .76, null, null, 0xe2c26a, { m: M.stucco, d: 1.1, up: 2.6 }), pan(.4, .6, null, null, 0xf0dfae, { m: M.stucco, d: 1.7, up: 4.2 }), ...[.27, .34, .66, .73].map((f) => pan(f - .012, f + .012, 5.4, null, 0xb9705e, { d: 1.35, up: 2.9 })), glassy(.26, .74, 12, { door: [3, 5, 6, 8], h: 3.2, k: 'lobby' }), cano(.16, .84, 4.1, 5, 0x6c757c, { t: 1.1, n: 6 }), says('REGAL', .5, -.6, 7, 1.7, { fg: '#8c3a2c', z: 1.86 })],
+    [side(-8571.3, 3538.6, 25, -2.14), wins(5, .08, .7, { w: 1.5, h: 1.1, y: 1.3 }), pan(.78, .98, null, null, 0x7fa39a, { d: .3, up: .1 })]]),
+  // New Hope Road: long concrete warehouses, office glass at one end, trucks backed up along the east side
+  ware([6114, 1661], 10.4, 0xd2cdbf, 0x7d8387, [-3.07], [.07], { rc: 0x8f8a83, cc: 0x4b5a66, hvac: 6 }), ware([6122, 1486], 11.6, 0xdedad0, 0x4d6478, [1.56], [.01], { cc: 0x4d6478, hvac: 2 }), ware([6237, 1449], 9.7, 0xc9c3b4, 0x6d6257, [1.58], [0], { rc: 0x978d84, cc: 0x5f564d, hvac: 3 }),
+  // Noblin Road: tall white walls with green entrance canopies
+  ware([3963, -2030], 10.2, OW, 0x46524f, [-.85, -2.42], [2.29], { rc: 0xb9bdba, cc: GN, th: .5, hvac: 9 }), ware([3895, -2118], 8.8, OW, 0x46524f, [.09, 1.66], [-3.05], { rc: 0xb4b8b5, cc: GN, th: .5, hvac: 8 }), ware([3946, -1875], 6.4, 0xdcd9ce, 0x6f7a80, [-.84], [2.31], { rc: 0xe4e4e0, hvac: 6 }),
+  // Habitat ReStore: gray metal box, glass entrance under a green awning at the north corner
+  bld([3750, -2256], 7.8, 0xc6c3b8, { m: M.corrugated, hvac: 5, rc: 0xb9bdbb, par: .3, pc: 0x6f7a78, a: -2.09, wide: 50, all: [strip(-.4, .5, .12, 0x6f7a78), face(0, 1, null, 1.2, 0x9a5d47, { m: M.brick, d: .08 })] }, [[-2.09, glassy(.8, .96, 6, { door: [2, 3], h: 3, k: 'retail' }), cano(.77, .99, 3.5, 2.6, GN, { t: .9 }), says('ReStore', .6, -1.7, 9, 1.9, { fg: '#2f6f62' }), roll(2, .1, .3, { h: 3.4, w: 1.7 })], [1.05, roll(3, .2, .6, { h: 3.6, w: 1.8 }), dr(.72, 0x54585c)]]),
+  // white ribbed metal shop building on Tryon Road
+  bld([-5727, 4504], 5.6, 0xe4e7e8, { m: M.corrugated, hvac: 4, rc: 0xf4f4f2, par: .15, pc: 0x9aa2a6, a: 1.86, all: [strip(-.35, .4, .2, 0xb9c0c3)] }, [...[[-5742.3, 4528.6, 67], [-5793.6, 4520.3, 23], [-5818.3, 4511.2, 30]].map(([x, z, L]) => [side(x, z, L, 1.86), ...(L > 40 ? [glassy(.1, .2, 4, { door: [1], h: 2.8, k: 'retail', f: 0x33373b }), glassy(.45, .55, 4, { door: [1], h: 2.8, k: 'retail', f: 0x33373b }), glassy(.8, .9, 4, { door: [1], h: 2.8, k: 'retail', f: 0x33373b })] : [glassy(.35, .65, 4, { door: [1], h: 2.8, k: 'office', f: 0x33373b })]), cano(.02, .98, 3.1, 1.2, 0xc9cfd1, { t: .2 })])]),
+  // Cardinal Gibbons High School: red brick, cream bands, taller gym block
+  bld([-8010, -1377], 8.4, 0x9c5643, { m: M.brick, st: 2, cw: 4.2, fh: 4.2, hvac: 14, rc: 0xf2f2ee, par: .6, pc: TN, all: [strip(-.6, .8, .14, TN), strip(4, .35, .08, TN)] }, [[side(-8020.6, -1459.1, 78, .02), face(.3, .7, null, null, 0x9c5643, { m: M.brick, d: .3, up: 2 }), ribbon(.34, .66, 6.4, 1.1, { n: 14 })], [side(-8094.8, -1466.2, 84, -3.12), face(.35, .65, null, null, TN, { st: 5, cw: 2.4, fh: 4.2, d: .5, up: 1 }), cano(.38, .62, 3.8, 4, 0xe9e2d0, { n: 5 })]]),
+  // St. Timothy's School: brick with steep dark slate, and the brick gym
+  bld([-426, -5685], 8.2, 0x96553f, { m: M.brick, st: 13, cw: 2.5, fh: 3.9, hvac: 0, rc: 0xf2f2ee, par: 0, extra: ex(hood([-426, -5685], 4.6, 4.6, .5, 0x4a4d52)), all: [long(30, ...[.2, .5, .8].map((f) => (k, q) => { const u = q.X(f); face(f - 3.4 / q.L, f + 3.4 / q.L, null, 7.9, 0x96553f, { m: M.brick, st: 13, cw: 2.3, fh: 3.9, d: .5 })(k, q); k.gable(u, q.top - .2, 7.2, 5, 3.4, .55, 0x4a4d52, 0x96553f, { over: .2 }); }))] }),
+  bld([-440, -5732], 9.6, 0x96553f, { m: M.brick, hvac: 1, rc: 0xf4f4f0, par: .5, pc: TN, all: [strip(-.6, .7, .14, TN), long(12, ribbon(.1, .9, 6.4, 1.3))] }, [[.88, glassy(.4, .6, 4, { door: [1, 2], h: 2.8, k: 'lobby' }), cano(.35, .65, 3.2, 2, GR)]]),
+  // car dealer on Crossroads Boulevard: white panels, showroom glass along the front
+  bld([-8429, 3428], 6.6, 0xeceeee, { m: M.none, hvac: 4, rc: 0xdfe2e2, par: .6, pc: 0xeceeee, all: [strip(-1.1, 1.2, .16, 0x3a3f44)] }, [[side(-8454.2, 3435.3, 58, 2.42), glassy(.04, .6, 14, { door: [6], h: 4, k: 'retail' }), roll(3, .66, .96, { h: 3.4, w: 1.9, gl: 1 })], [side(-8458.6, 3398.3, 21, -.72), glassy(.08, .92, 7, { h: 4, k: 'retail' })], [side(-8438, 3411.6, 27, -2.3), glassy(.08, .92, 8, { h: 4, k: 'retail' })], [side(-8419.6, 3443.3, 42, .84), roll(5, .08, .92, { h: 3.4, w: 1.9 })]]),
+];
+// order boards at drive-through lanes that had none
+export const EXTRAS = [
+  menu(1560.4, -3497.5, FN, 0x2b2e31, { one: 1 }), menu(-4798, -2871.6, FN, 0x3a3e42), menu(-4848.4, -2905, FE, 0x2b2e31, { one: 1 }), menu(-4926.5, 2507.5, FS, 0x3a3e42), menu(-5190.6, -2884, FE, 0x3a3e42, { one: 1 }), menu(-4759.4, 527, FW, 0x3a3e42, { one: 1 }),
+  menu(-1727, -160, FN, 0x3a3e42), menu(2424, 3913, FN, 0x3a3e42), menu(-811, 190, FS, 0x3a3e42), menu(1683, -3259, -.6, 0x3a3e42), menu(1314.5, -2810, FE, 0x3a3e42, { one: 1 }),
+];
+export const PAINT = []; export const CLEAR = [];

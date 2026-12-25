@@ -2,3 +2,4 @@
 node_modules/
 game/game.js
 game/worker.js
+game/data/ready.bin

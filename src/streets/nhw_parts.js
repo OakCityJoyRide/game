@@ -8,7 +8,7 @@ export const O0 = [-244.5, -5249], G = (a, b) => [O0[0] + a * CA + b * SA, O0[1]
 export const SE = A, SW = A + Q, NW = A - 2 * Q, NE = A - Q;
 export const wa = (a, b, f) => [...G(a, b), f]; // a point on a wall and the way it faces
 export const gr = (k) => k.at(O0[0], O0[1], Math.atan2(-CA, SA)); // stand on the grid: +x is b, +z is a
-export const STONE = 0xe2dccd, CREAM = 0xeae2cd, WHT = 0xf3f1ea, TAUPE = 0xb3aca0, CHAR = 0x3a3d41, SLATE = 0x5f666c, BLK = 0x1f2124, GRY = 0xb9bdbd, PALE = 0xe6e3da;
+export const STONE = 0xeceae3, CREAM = 0xf3eddd, WHT = 0xfafbfb, TAUPE = 0xb3aca0, CHAR = 0x3a3d41, SLATE = 0x5f666c, BLK = 0x1f2124, GRY = 0xc9cfd1, PALE = 0xf2f1ec;
 export const crown = (c = W, s = 1) => [[-.28 * s, .3 * s, .45 * s, c], [-.55 * s, .27 * s, .27 * s, c], [-.8 * s, .16 * s, .12, c]];
 // one shopfront: name, width, height, wall colour. y = sign height above the walk, aw = awning colour, more = extra signs
 export const sh = (t, wd, h, c, o = {}) => { const { k = 'retail', f = K, n, door, H = 3.4, pc, tr, bk, fg = '#24272c', bg, edge, font = 'sans', sw, s = .75, y, x = .5, aw, awo, cc = W, cs = 1, more = [], pier = .45, ...r } = o; const sg0 = t && [t, x, y ?? (aw !== undefined ? H + 1 : H + .75), sw ?? Math.min(wd - .8, t.length * s * .62 + .4), s, { fg, font, ...(bg ? { bg, edge } : {}) }];

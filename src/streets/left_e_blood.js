@@ -7,14 +7,14 @@ import { office } from './village_parts.js';
 import { M, K, over, coping, floors } from '../street_parts.js';
 export const { CFG, SPOTS, ROWS, EXTRAS } = oaks('North Bloodworth Street', [0,1], [-180,645], [
   oak([718,-108], [711, -108, -3.09, 9.2], { s: 'cape', c: 'ob', rc: 'g', d: '', p: { eng: 1, post: 'rd' }, cc: 'ob' }),
-  oak([683,342], [679, 342, -3.07, 22.4], { s: 'cape', c: 'nv', rc: 'k', d: '', n: 3, sh: 0xf1ede2, dc: 0xe2b93c, e: 'none', ch: '' }),
+  oak([683,342], [679, 342, -3.07, 22.4], { s: 'cape', c: 'onv', rc: 'k', d: '', n: 3, sh: 0xf1ede2, dc: 0xe2b93c, e: 'none', ch: '' }),
   oak([662,632], [659, 632, -3.11, 14.5], { s: 'cape', c: 'w', rc: 'k', d: '', sh: 0, ch: '', e: 'none', n: 2, dr: .36, x: gar(-.14, 4.6, { nd: 1 }), yd: 0 }),
   oak([705,-168], [713, -166, 0.45, 7.5], { s: 'bun', c: 'gg', rc: 'g', p: { post: 'tn', a: -.5, b: .5 }, d: 'g1', g: [], cc: 'ob' }),
   oak([680,-163], [684, -162, 0.47, 28.7], { s: 'cape', c: 'w', rc: 'b', d: '', sh: 0, ch: '', e: 'none', n: 2, dr: .36, x: gar(-.14, 4.6, { nd: 1 }), yd: 0 }),
   oak([695,-155], [703, -154, 0.48, 8.6], { s: 'cft', c: 'cr', rc: 'l', p: { post: 'sq', a: -.5, b: .5 }, d: 'g1', g: [], cc: 'wb', lp: 1 }),
   oak([688,-143], [696, -139, 0.44, 5.4, -131.6, 0.84], { s: 'pyr', c: 'w', rc: 'b', p: { post: 'rd', a: -.5, b: .5 }, d: 'h1', g: [], y: 'p' }),
   oak([658,-132], [661, -130, 0.46, 29.1], { s: 'cape', c: 'g', rc: 'b', d: '', sh: 0, ch: '', e: 'none', n: 2, dr: .36, x: gar(-.14, 2.9, { nd: 1 }), yd: 0 }),
-  oak([681,-130], [684, -128, 0.47, 9], { s: 'bun', c: 'lb', rc: 'k', p: { post: 'sq' } }),
+  oak([681,-130], [684, -128, 0.47, 9], { s: 'bun', c: 'olb', rc: 'k', p: { post: 'sq' } }),
   oak([670,-117], [678, -113, 0.47, 5.9], { s: 'dut', c: 'g', rc: 'k', n: 3, p: { a: -.5, b: .5, post: 'sq' } }),
   oak([628,-98], [633, -95, 0.39, 34.3], { s: 'cape', c: 'g', rc: 'g', d: '', sh: 0, ch: '', e: 'none', n: 2, dr: .36, x: gar(-.14, 3.4, { nd: 1 }), yd: 0 }),
 ]);
@@ -24,7 +24,7 @@ export const EAST = oaks('North East Street', [0,1], [15,1050], [
   oak([767,70], [758, 70, -3.12, 6.2], { s: 'bun', c: 'gg', rc: 'k', d: 's.5', p: { eng: 1, post: 'sq' } }),
   oak([760,787], [756, 786, -3.1, 34.3], { s: 'cape', c: 'cr', rc: 'b', d: '', sh: 0, ch: '', e: 'none', n: 2, dr: .36, x: gar(-.14, 4.0, { nd: 1 }), yd: 0 }),
   oak([728,32], [735, 31, 0.03, 2.8, 31.5, 1], { s: 'bun', c: 'g', rc: 'g', d: 'h1', p: { eng: 1, post: 'sq' }, y: 'h' }),
-  oak([720,60], [728, 60, 0.05, 8.2], { s: 'pyr', c: 'nv', rc: 'k', d: '', g: [], p: { a: -.5, b: .5, post: 'sq' } }),
+  oak([720,60], [728, 60, 0.05, 8.2], { s: 'pyr', c: 'onv', rc: 'k', d: '', g: [], p: { a: -.5, b: .5, post: 'sq' } }),
   oak([715,76], [728, 75, 0.02, 8.3, 75.5, 1], { s: 'cft', c: 'yg', rc: 'g', fl: 2, orn: 'vent', p: { post: 'sq', g: [0, .5, 1.2, 'vent'] }, dc: 0x9c2f2a, y: 'k' }),
   oak([721,91], [727, 91, 0.05, 8.3, 91.8, 1.03], { s: 'col', c: 'mr', rc: 'n', n: 3, sh: 0, t: 0xe9dfc6, p: { a: -.5, b: .5, post: 'sq' }, y: 'r' }),
   oak([667,962], [671, 962, 0.06, 23.2], { s: 'cape', c: 'y', rc: 'b', d: '', sh: 0, ch: '', e: 'none', n: 2, dr: .36, x: gar(-.14, 3.8, { nd: 1 }), yd: 0 }),

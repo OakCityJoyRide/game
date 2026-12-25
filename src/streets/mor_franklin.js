@@ -2,7 +2,7 @@
 // Homes with a usable street photo are matched to it; the rest are picked from the kit by age, size and wall. No names, no house numbers.
 import { oak, oaks } from './oakwood_parts.js';
 export const { CFG, SPOTS, ROWS, EXTRAS } = oaks('East Franklin Street', [1,0], [600,1160], [
-  oak([638,-11], [642, -1, 1.62, 2.3, 637.4, 1], { s: 'pyr', c: 'pk', rc: 'g', g: [[.25, .4, 'dia', .8]], p: { a: -.5, b: .5, post: 'tn' }, y: 'h', r: 'side', pitch: .75 }),
+  oak([638,-11], [642, -1, 1.62, 2.3, 637.4, 1], { s: 'pyr', c: 'opk', rc: 'g', g: [[.25, .4, 'dia', .8]], p: { a: -.5, b: .5, post: 'tn' }, y: 'h', r: 'side', pitch: .75 }),
   oak([631,30], [631, 22, -1.53, 5.8, 632.7, 1], { s: 'pyr', c: 'cr', rc: 'g', g: [[-.25, .3, 'fan', .8]], p: { a: -.2, b: .4, post: 'tn' }, y: 'w' }),
   oak([695,-14], [693, -6, 1.59, 7.5, 694.6, 1], { s: 'ell2', c: 'w', rc: 'g', p: { post: 'tn', br: 'corner' }, y: 's' }),
   oak([683,26], [684, 21, -1.52, 3.6, 684.4, 1.03], { s: 'bun', c: 'sl', rc: 'k', d: 'g1', p: { eng: 1, post: 'sq' }, y: 's' }),
@@ -40,7 +40,7 @@ export const { CFG, SPOTS, ROWS, EXTRAS } = oaks('East Franklin Street', [1,0], 
   oak([727,-14], [729, -5, 1.61, 8.2], { s: 'geo', c: 'w', rc: 'k', r: 'flat', n: 3, sh: 0, e: 'flat', bl: 0, ch: '', t: 0x24272c, fl: 2, lp: 1 }),
   oak([939,-3], [939, 8, 1.63, 2.2, 938.5, 0.98], { s: 'cft', c: 'gg', rc: 's', orn: 'half', p: { post: 'sq' }, y: 'h' }),
   oak([955,1], [955, 9, 1.61, 2.1, 954.6, 0.97], { s: 'bun', c: 'ol', rc: 'k', d: 's.5', p: { eng: 1, post: 'rd' }, y: 'p', lp: 1 }),
-  oak([973,-2], [972, 9, 1.62, 2], { s: 'pyr', c: 'lb', rc: 's', p: { post: 'tn', br: 'lace' } }),
+  oak([973,-2], [972, 9, 1.62, 2], { s: 'pyr', c: 'olb', rc: 's', p: { post: 'tn', br: 'lace' } }),
   oak([989,-3], [987, 10, 1.61, 2], { s: 'cape', c: 'rb', rc: 'k', e: 'hood', d: 's.5' }),
   oak([1072,4], [1072, 13, 1.6, 3.2, 1071.6, 1], { s: 'tri2', c: 'mr', rc: 'h', p: { post: 'sq', br: 0 }, ch: '', y: 'i' }),
   oak([1088,7], [1087, 15, 1.58, 1.9, 1085.5, 1], { s: 'sq', c: 'bf2', rc: 'b', p: { post: 'rd' }, d: '', c2: 'bf2', y: 's', lp: 1 }),
@@ -48,5 +48,5 @@ export const { CFG, SPOTS, ROWS, EXTRAS } = oaks('East Franklin Street', [1,0], 
   oak([1105,9], [1103, 15, 1.6, 2], { s: 'dut', c: 'g', rc: 'k', e: 'ped', sh: 0 }),
   oak([1120,5], [1118, 13, 1.64, 5, 1117.3, 1], { s: 'tri2', c: 'cr', rc: 'k', p: { post: 'sq', br: 0 }, ch: '', y: 's' }),
   oak([1135,7], [1135, 14, 1.64, 4.7], { s: 'cape', c: 'w', rc: 'h', d: 'g2', p: { a: -.5, b: .5, post: 'sq' }, yd: 0 }),
-  oak([1149,10], [1149, 16, 1.61, 3.6, 1148.5, 1], { s: 'bun', c: 'lv', rc: 'g', d: '', p: { eng: 1, post: 'rd' }, y: 'k' }),
+  oak([1149,10], [1149, 16, 1.61, 3.6, 1148.5, 1], { s: 'bun', c: 'olv', rc: 'g', d: '', p: { eng: 1, post: 'rd' }, y: 'k' }),
 ], { ROWS: [[1, 'A', 610, 1150, 42, .9, {}]] });

@@ -1,0 +1,58 @@
+// Noticeable houses of the neighborhoods north of downtown, from street photos where the house can be seen and from county records (year, floors, walls) where trees hide it. Shapes, colors and porches only.
+import { OFF, home, upper, wall, M } from './c6_homes.js';
+export const CFG = OFF('Hoods north'), ROWS = [];
+export const SPOTS = [
+  // Mordecai's north end and Hi-Mount: Mordecai Drive, Wake Forest Road, Courtland Drive, Frank Street
+  home([927, -730], [920, -730, -3.11, 8.8], { s: 'col', c: 'gg', rc: 'd', ch: 'L', e: 'arch', n: 4 }),
+  home([1031, -915], [1034, -910, 0.98, 9.9], { s: 'sq', c: 'g', rc: 'k', p: {post: 'sq'} }),
+  home([899, -800], [908, -795, 0.51, 12.5], { s: 'cft', c: 'sl', fl: 1.5, rc: 'k', sh: 0, p: {post: 'sq'} }),
+  home([875, -735], [882, -732, 0.46, 9.3], { s: 'geo', c: 'cr', rc: 'k', sh: 0, ch: 'LR', e: 'ped' }),
+  home([865, -724], [872, -719, 0.47, 12.3], { s: 'cape', c: 'w', rc: 'g', d: 'g3', e: 'hood' }),
+  home([1006, -896], [1009, -891, 1.01, 6.6], { s: 'sq', c: 'c6nv', rc: 'k', d: '', p: {post: 'sq'} }),
+  home([1019, -903], [1021, -899, 1.03, 6.8], { s: 'col', c: 'g', rc: 'g', n: 3, sh: 0, p: {post: 'sq'} }),
+  home([838, -661], [845, -658, 0.47, 9], { s: 'col', c: 'c6yc', rc: 'g', n: 3, sh: 0, p: {post: 'sq'}, ch: 'R' }),
+  home([988, -887], [979, -882, 2.58, 7.8], { s: 'col', c: 'rb', rc: 'g', e: 'ped' }),
+  home([1151, -992], [1154, -983, 0.99, 15.6], { s: 'bun', c: 'st', rc: 'b', d: 'h1', p: {eng: 1, post: 'brick', pb: 'st'}, cc: 'st' }),
+  home([932, -862], [942, -857, 0.46, 14.7], { s: 'cft', c: 'w', rc: 'k', orn: 'vent', t: 0x2b2f33, p: {post: 'sq', a: -.5, b: .1} }),
+  home([898, -1069], [902, -1061, 1.05, 8.4], { s: 'ran', c: 'w', rc: 'b', dc: 0x3f7a4c, sh: 0x3f7a4c }),
+  home([657, -777], [664, -774, 0.46, 13.2], { s: 'bun', c: 'bb', rc: 'k', d: 'h1' }),
+  home([900, -834], [919, -839, 0.53, 26], { s: 'cape', c: 'rb', rc: 'g', d: 'g2' }),
+  home([918, -678], [918, -688, -1.52, 4.5], { s: 'ran', c: 'rb', rc: 'g', e: 'flat' }),
+  home([1096, -715], [1091, -715, -3.09, 3.9], { s: 'bun', c: 'ch', rc: 'g', d: '', p: {eng: 1, post: 'sq'} }),
+  home([1066, -714], [1070, -714, 0.02, 3], { s: 'bun', c: 'g', rc: 'k', p: {eng: 1, post: 'sq', rail: 1} }),
+  home([1146, -1049], [1141, -1053, -2.14, 10.5], { s: 'cape', c: 'wb', rc: 'k', d: '', sh: 0, ch: 'F-.3', dc: 0x1d1f22 }),
+  home([1117, -716], [1116, -703, 1.61, 3.4], { s: 'cft', c: 'w', fl: 1.5, rc: 'k', orn: 'arch', p: {post: 'rd'} }),
+  home([756, -747], [754, -743, 2.03, 8.5], { s: 'cft', c: 'gg', rc: 'k', orn: 'dia', p: {post: 'brick'} }),
+  home([943, -921], [953, -920, -0.57, 5.2], { s: 'bun', c: 'ob', rc: 'b', d: 'g1', p: {eng: 1, post: 'brick'} }),
+  home([1100, -796], [1093, -795, -3.1, 2.7], { s: 'sq', c: 'cr', rc: 'g', d: '', p: {post: 'sq'}, ch: 'R' }),
+  home([694, -848], [697, -856, -1.16, 3.6], { s: 'cft', c: 'cr', rc: 'g', orn: 'vent', ch: 'L', p: {post: 'sq', a: 0, b: .5} }),
+  // Roanoke Park and the Bickett Boulevard side of Five Points
+  home([-221, -1175], [-228, -1180, -2.46, 7.2], { s: 'bun', c: 'rb', r: 'hip', rc: 'g', d: 'h1', p: {post: 'brick'}, ch: 'L' }),
+  home([-224, -1162], [-231, -1167, -2.42, 13], { s: 'cft', c: 'g', fl: 2, rc: 'g', orn: 'pair', p: {post: 'sq'} }),
+  home([-305, -914], [-310, -910, 2.15, 4.6], { s: 'ran', c: 'gb', r: 'side', rc: 'g', e: 'ped', ch: 'F-.32', sh: 0 }),
+  home([-541, -747], [-541, -742, 1.49, 4.4], { s: 'col', c: 'cr', rc: 'k', e: 'hood', n: 3 }),
+  home([-199, -1095], [-204, -1093, 2.06, 2.5], { s: 'col', c: 'sw', rc: 'k', sh: 0, e: 'arch', n: 4, ch: 'L' }),
+  home([-163, -1078], [-166, -1072, 2.08, 3.1], { s: 'col', c: 'rb', rc: 'g', e: 'pil', n: 3 }),
+  home([-267, -887], [-272, -883, 2.21, 6.9], { s: 'ran', c: 'rb', rc: 'g', e: 'flat', sh: 0 }),
+  home([-298, -933], [-291, -929, 0.56, 9], { s: 'cape', c: 'cr', rc: 'k', d: 'g3', p: {post: 'rd'} }),
+  home([-240, -1025], [-236, -1022, 0.54, 8.1], { s: 'col', c: 'w', rc: 'g', n: 3, p: {post: 'sq', a: -.1, b: .5} }),
+  home([-424, -735], [-427, -742, -1.79, 4.8], { s: 'cft', c: 'c6yc', fl: 1.5, rc: 'k', orn: 'truss', p: {post: 'brick'} }),
+  home([-499, -759], [-497, -750, 1.36, 4], { s: 'col', c: 'w', rc: 'k', sh: 0, g: [[-.25, .45, 'vent', .8]], p: {post: 'sq', a: 0, b: .5} }),
+  home([-180, -1125], [-177, -1123, 0.5, 8.1], { s: 'cft', c: 'wb', fl: 1.5, rc: 'g', orn: 'vent', p: {post: 'sq'} }),
+  home([-471, -768], [-470, -759, 1.44, 7.6], { s: 'bun', c: 'g', rc: 'k', p: {eng: 1, post: 'brick'} }),
+  home([-458, -769], [-457, -761, 1.41, 6.8], { s: 'cft', c: 'cr', fl: 1.5, rc: 'g', orn: 'pair', p: {post: 'sq'} }),
+  home([-394, -742], [-395, -748, -1.76, 4.9], { s: 'bun', c: 'ch', rc: 'k', d: '', p: {eng: 1, post: 'brick'} }),
+  home([-442, -772], [-442, -763, 1.39, 6.6], { s: 'cft', c: 'br', fl: 1.5, rc: 'k', orn: 'truss', p: {post: 'brick', pb: 'st'} }),
+  home([-429, -773], [-427, -766, 1.41, 5.9], { s: 'col', c: 'ch', rc: 'd', n: 3, sh: 0, p: {post: 'sq'} }),
+  home([-406, -737], [-409, -746, -1.75, 4.2], { s: 'cft', c: 'br', rc: 'k', orn: 'tri', p: {post: 'brick'} }),
+  home([-231, -1037], [-224, -1034, 0.51, 4.4], { s: 'tud', c: 'rb', rc: 'b' }),
+  home([-225, -1050], [-218, -1047, 0.51, 5.5], { s: 'cape', c: 'rb', rc: 'g', d: '', g: [[.25, .4, 'vent', .9]], sh: 0, e: 'hood' }),
+  home([-458, -647], [-451, -647, 0.04, 4.6], { s: 'cft', c: 'c6yc', fl: 2, rc: 'k', t: 0x2b2f33, orn: 0, p: {post: 'sq', a: -.5, b: 0} }),
+];
+export const EXTRAS = [
+  // stone and brick walls along the sidewalk, with a gap for the walk
+  ...wall([[1174.4, -979.2], [1165.2, -973.2]], 0.8, 0xb0a68f, { m: M.stone, cap: 0xc9c2b0 }),
+  ...wall([[1159.4, -969.3], [1151.0, -963.8]], 0.8, 0xb0a68f, { m: M.stone, cap: 0xc9c2b0 }),
+  ...wall([[-171.5, -1118.3], [-174.6, -1112.6]], 0.5, 0x9a4e3a, { m: M.brick }),
+  ...wall([[-166.9, -1126.6], [-170.1, -1120.9]], 0.5, 0x9a4e3a, { m: M.brick }),
+];

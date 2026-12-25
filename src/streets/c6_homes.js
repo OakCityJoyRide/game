@@ -1,0 +1,6 @@
+// what the center neighborhoods add to the house kit: a few paint colors seen there, and a second porch on top of the first
+import { M, W, OFF } from './c6_parts.js'; import { wall } from './wfs_parts.js'; import { extend, home, PAL } from './house_parts.js';
+extend(PAL, { c6nv: [0x34486a, M.lap], c6yc: [0xf0e4b8, M.lap], c6pb: [0xb4c8d2, M.lap], c6bg: [0x8499a8, M.lap], c6tl: [0x3f8a84, M.lap], c6gn: [0x3f8a4c, M.lap], c6yb: [0xe6d77e, M.block] });
+export { home, OFF, wall, M };
+// upper porch: deck, posts and rail over the lower porch, under its own flat top
+export const upper = (k, { y, B, zf }) => { const a = B[0] + .3, b = B[1] - .3, h = y + 3.3, d = 2.2, n = Math.max(2, Math.round((b - a) / 3)); k.box(a, b, h, h + .16, zf, zf + d, 0xb9b3a6); for (let i = 0; i <= n; i++) { const u = a + .12 + (b - a - .24) * i / n; k.cyl(u, h + .16, zf + d - .15, .13, .11, 2.3, W, 8); } k.box(a - .15, b + .15, h + 2.46, h + 2.72, zf, zf + d + .2, W); k.box(a, b, h + .98, h + 1.05, zf + d - .19, zf + d - .11, W); k.box(a, b, h + .3, h + .36, zf + d - .19, zf + d - .11, W); const m = Math.round((b - a) / .4); for (let i = 1; i < m; i++) k.box(a + (b - a) * i / m - .02, a + (b - a) * i / m + .02, h + .36, h + .98, zf + d - .17, zf + d - .13, W); };

@@ -3,7 +3,7 @@ import * as L from './lines.js';
 const rnd = Math.random, LEAD = { campus: ['NC State University', 'Centennial Campus', 'Meredith College', 'Shaw University', "St. Augustine's", 'Vet School', 'University Park'], downtown: ['Downtown', 'State Government Complex', 'Glenwood South', 'Warehouse District', 'Moore Square', 'Village District', 'North Hills', 'Midtown', 'Seaboard'], park: ['Dorothea Dix Park', 'Pullen Park', 'Lake Johnson', 'Fred Fletcher Park', 'Kiwanis Park', 'Lions Park', 'Chavis Heights', 'Crabtree Creek', 'Walnut Creek', 'Museum of Art', 'Raulston Arboretum'], fair: ['State Fairgrounds'], arena: ['Stadium and Arena'] }, ZONE = {};
 for (const k in LEAD) for (const d of LEAD[k]) ZONE[d] = k;
 // how long Loretta waits before she may use the same kind of remark again
-const AGAIN = { crash: 22, off: 45, air: 30, fast: 50, water: 5, tree: 22, smash: 60, reverse: 90, idle: 80, loop: 200, night: 1, sunset: 1, rain: 1, busted: 1, chase: 1, escape: 1, stuck: 20, scooter: 1, honk: 90 };
+const AGAIN = { crash: 22, off: 45, air: 30, fast: 50, water: 5, pool: 25, tree: 22, smash: 60, reverse: 90, idle: 80, loop: 200, night: 1, sunset: 1, rain: 1, busted: 1, chase: 1, escape: 1, stuck: 20, scooter: 1, honk: 90 };
 export class Chatter {
   constructor(G) { this.G = G; this.t = 0; this.last = {}; this.wait = 40; this.think = 70; this.call = 150; this.ped = 3; this.car = 0; this.sm = 0; this.idle = 0; this.back = 0; this.ring = 0; }
   get level() { return this.G.save.set.chat ?? 2; }
@@ -13,7 +13,9 @@ export class Chatter {
   gps(k, sure) { const G = this.G, D = L.GPS[k]; if (!D || !this.level || G.state !== 'play' || G.quipT > 0 || this.t - (this.last[k] ?? -999) < AGAIN[k] * (this.level > 1 ? 1 : 2.5)) return; if (!sure && rnd() < .2) { this.last[k] = this.t - AGAIN[k] * .7; return; } this.last[k] = this.t; G.say('loretta', this.deal(k, D)); this.wait = Math.max(this.wait, 25); }
   bubble(list, key, x, y, z, ref, pitch = 1) { const t = this.deal(key, list); this.G.fx.say(t, x, y, z, ref); this.G.snd.talk?.(150 * pitch + rnd() * 120); }
   driver(kind, c) { if (!c || this.t < this.car || this.level < 1) return; this.car = this.t + (kind === 'close' ? 9 : 4); this.bubble(L.DRIVERS[kind], 'd_' + kind, c.x, c.y + 2.1, c.z, c); }
-  dive(x, y, z) { this.G.fx.say(this.deal('dive', L.DIVES), x, y, z); }
+  dive(x, y, z) { this.says(this.deal('dive', L.DIVES), x, y, z); }
+  // a bubble from anybody at all, geese included: with small talk off there are none
+  says(...a) { if (this.level) this.G.fx.say(...a); }
   zone() { const G = this.G; return ZONE[G.dist] || 'hood'; }
   smash() { if (++this.sm >= 9) { this.sm = 0; this.gps('smash', 1); } }
   // a street or a place she has something to say about

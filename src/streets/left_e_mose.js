@@ -14,7 +14,7 @@ export const { CFG, SPOTS, ROWS, EXTRAS } = oaks('Moseley Lane', [1,0], [800,100
   oak([814,955], [822, 955, 0.03, 12.2], { s: 'cft', c: 'tp', rc: 'k', fl: 2, orn: 'vent', p: { post: 'brick' }, ch: '' }),
   oak([815,939], [824, 939, 0.03, 8.8], { s: 'geo', c: 'wb', fl: 1, r: 'flat', rise: .1, rc: 'fw', t: 0x24272b, sh: 0, ch: '', n: 5, pr: 1, e: 'none', dr: .02, x: (k, e) => { const { B, R, zf, y } = e, m = B[0] + (B[1] - B[0]) * .46; k.box(B[0] - .2, m, R.y1 - .05, R.y1 + 2.7, zf - 6.5, zf + .9, 0x2c2f33, M.batten); k.box(B[0] - .3, m + .1, R.y1 + 2.7, R.y1 + 2.9, zf - 6.6, zf + 1, 0x1d1f22); k.glass(B[0] + .6, m - .8, R.y1 + .7, R.y1 + 2, zf + .92, "win", y); k.box(B[0] - .2, m, y - .1, R.y1 - .05, zf, zf + .07, 0x24272b); for (const u of [B[0], m - .2]) k.box(u, u + .2, y - 1.2, R.y1, zf + .7, zf + .9, 0x24272b); for (let i = 0; i < 6; i++) k.box(m + .4, B[1], y - .5 + i * .28, y - .32 + i * .28, zf + 2.4, zf + 2.46, 0x24272b); for (const u of [m + .5, B[1] - .1]) k.box(u - .05, u + .05, y - 1.4, y + 1.1, zf + 2.3, zf + 2.4, 0x24272b); } }),
   oak([861,921], [861, 929, 1.59, 1.4, 859.9, 1], { s: 'col', c: 'sl', rc: 'k', n: 4, sh: 0, p: { a: -.5, b: .5, post: 'sq' }, p2: 1, ch: '', y: 'k', yw: 12 }),
-  oak([983,930], [983, 934, 1.6, 1.3, 982.7, 1], { s: 'tri', c: 'mt', rc: 's', ch: '', p: { post: 'sq', br: 0 }, orn: 'vent', y: 'i' }),
+  oak([983,930], [983, 934, 1.6, 1.3, 982.7, 1], { s: 'tri', c: 'omt', rc: 's', ch: '', p: { post: 'sq', br: 0 }, orn: 'vent', y: 'i' }),
 ]);
 export const RAY = oaks('Ray Street', [0,1], [945,970], [
   oak([948,960], [945, 960, -3.12, 1.9], { s: 'cft', c: 'cr', rc: 'b', orn: 'vent', p: { a: -.5, b: .5, post: 'sq' }, ch: '' }),
@@ -29,7 +29,7 @@ export const LEON = oaks('Leonidas Court', [1,0], [925,1030], [
   oak([954,272], [953, 276, 1.64, 28.4], { s: 'cape', c: 'g', rc: 'b', d: '', sh: 0, ch: '', e: 'none', n: 2, dr: .36, x: gar(-.14, 4.3, { nd: 1 }), yd: 0 }),
   oak([962,316], [964, 305, 0.01, 3.6], { s: 'bun', c: 'tp', rc: 'k', ch: '', d: 'g1', p: { eng: 1, post: 'sq' }, lp: 1 }),
   oak([967,279], [970, 285, 0.98, 12.6, 978.9, 1.22], { s: 'tri', c: 'te', rc: 's', ch: '', p: { post: 'sq', br: 0 }, orn: 'vent', y: 's' }),
-  oak([986,281], [986, 289, 1.62, 7.5, 985.4, 1], { s: 'cft', c: 'lb', rc: 'b', ch: '', orn: 'tri', p: { post: 'sq' }, y: 'p' }),
+  oak([986,281], [986, 289, 1.62, 7.5, 985.4, 1], { s: 'cft', c: 'olb', rc: 'b', ch: '', orn: 'tri', p: { post: 'sq' }, y: 'p' }),
   oak([1013,290], [1014, 296, 1.63, 1.8, 1015.3, 1], { s: 'ell2', c: 'cr', rc: 'g', ch: '', p: { post: 'sq', br: 0 }, orn: 'vent', y: 'i' }),
 ]);
 export const LATHAM = oaks('Latham Way', [1,0], [945,1025], [

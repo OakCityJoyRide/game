@@ -59,7 +59,7 @@ export const MIMOSA = oaks('Mimosa Street', [1,0], [580,625], [
 export const POPLAR = oaks('Poplar Street', [1,0], [465,625], [
   oak([595,-521], [597, -524, -1.12, 4.8], { s: 'cape', c: 'sk', rc: 'g', d: '', r: 'front', gc: 'cr', n: 2, dr: 0, dc: 0x6d4a33, sh: 0, e: 'none', ch: '' }),
   oak([478,-624], [478, -612, 1.65, 6.3], { s: 'tud', c: 'st', rc: 'n', fl: 2, n: 3, g: [[-.3, .36, 'one', .6], [.3, .36, 'one', .6], [0, .3, 'one', .2]], t: 0xe2d8c0, dr: 0, ch: 'R' }),
-  oak([613,-511], [615, -516, -1.1, 4.3], { s: 'col', c: 'lb', rc: 'g', r: 'flat', rise: .2, n: 3, sh: 0, e: 'hood', ch: 'R', fc: 0x9b4a38, x: (k, e) => { const { B, R, zf } = e; for (const [a, b] of [[B[0], B[1]]]) for (let i = 0, n = Math.round((b - a) / .3); i <= n; i++) k.box(a + (b - a) * i / n - .02, a + (b - a) * i / n + .02, R.y1 + .2, R.y1 + 1.15, zf - .15, zf - .11, 0x24272b); k.box(B[0], B[1], R.y1 + 1.1, R.y1 + 1.17, zf - .17, zf - .09, 0x24272b); } }),
+  oak([613,-511], [615, -516, -1.1, 4.3], { s: 'col', c: 'olb', rc: 'g', r: 'flat', rise: .2, n: 3, sh: 0, e: 'hood', ch: 'R', fc: 0x9b4a38, x: (k, e) => { const { B, R, zf } = e; for (const [a, b] of [[B[0], B[1]]]) for (let i = 0, n = Math.round((b - a) / .3); i <= n; i++) k.box(a + (b - a) * i / n - .02, a + (b - a) * i / n + .02, R.y1 + .2, R.y1 + 1.15, zf - .15, zf - .11, 0x24272b); k.box(B[0], B[1], R.y1 + 1.1, R.y1 + 1.17, zf - .17, zf - .09, 0x24272b); } }),
 ]);
 export const WILLIAM = oaks('Old Williamson Road', [1,0], [95,135], [
   oak([110,-663], [109, -664, -2.52, 25.8], { s: 'cape', c: 'tn', rc: 'b', d: '', sh: 0, ch: '', e: 'none', n: 2, dr: .36, x: gar(-.14, 4.6, { nd: 1 }), yd: 0 }),

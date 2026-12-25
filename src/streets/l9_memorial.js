@@ -1,0 +1,32 @@
+// Memorial Auditorium (Martin Marietta Center) at the foot of Fayetteville Street: a broad porch of eight plain Doric columns standing on heavy stone blocks, dark glass behind them, a low pediment with small ornaments,
+// long two-story glass wings, and the halls behind under a sage green roof. Behind them three separate halls: tan brick to the west, stone with a fly tower in the middle, pale limestone to the east. From street photographs, the aerial and measured roof heights; plan from the map. The rear and the grounds are in l9_memrear.js.
+import { L9, M, OFF, turn, face, pediment, strip } from './l9_parts.js'; import { rear, prism, TB, LM } from './l9_memrear.js';
+export const CFG = OFF('Memorial Auditorium (l9)');
+const ST = 0xd9d1be, SD = 0xb9b09c, SL = 0xe6dfce, GRN = 0x8fa78d, WR = 0xe4e4df, DK = 0x2c3133, A = Math.atan2(-30.8, 1.4), Y1 = 5, Y2 = 13.4, Y3 = 15.8;
+// box roof with sloping green edges round a flat white top
+const rim = (t, u0, u1, z0, z1, y, rise, i, c = GRN) => { const { k } = t, a = t.y + y, b = a + rise, O = [[u0, z1], [u1, z1], [u1, z0], [u0, z0]], I = [[u0 + i, z1 - i], [u1 - i, z1 - i], [u1 - i, z0 + i], [u0 + i, z0 + i]]; for (let q = 0; q < 4; q++) { const r = (q + 1) & 3; k.poly([[O[q][0], a, O[q][1]], [O[r][0], a, O[r][1]], [I[r][0], b, I[r][1]], [I[q][0], b, I[q][1]]], c, M.seam); } k.poly(I.map(([u, z]) => [u, b, z]), WR); };
+// block by block: [u0, u1, z0, z1, height, color, material]
+const LOW = [[15.4, 58.7, -23.8, -15.6, 9.9, ST], [58.7, 70.7, -21.7, -11.8, 13.8, LM], [21.9, 34.2, -63.9, -23.8, 4.8, ST], [30.4, 34.2, -85.6, -63.9, 12.3, TB, M.brick], [36.8, 54.1, -91.6, -85.6, 12.7, TB, M.brick], // west
+  [-52.2, -15.4, -21.5, -15.15, 9.9, ST], [-63.5, -52.2, -21.5, -11.5, 13.8, LM], [-29.5, -22, -46, -21.5, 4.9, LM], [-53.6, -29.5, -46.1, -21.5, 15.1, LM], [-61.3, -53.6, -46, -21.5, 12, LM], [-56.2, -26.2, -59.4, -46, 19.4, LM], [-37.5, -29.5, -64.9, -59.3, 4.9, LM], // east
+  [-22.3, 22.6, -87.8, -64, 7.4, ST], [-19.9, 20.4, -96, -87.8, 7.4, ST]]; // stage wing
+const halls = (t) => { for (const [a, b, c, e, h, q, m = M.stucco] of LOW) { t.b(a, b, -14, h, c, e, q, m, WR); if (h > 9 && m !== M.brick) t.b(a - .12, b + .12, h - .5, h + .12, c - .12, e + .12, SL, 0, WR); }
+  prism(t, [[58.2, -21.7], [68.9, -23.9], [68.9, -42], [68.5, -51], [66.7, -60.8], [63.5, -73.6], [57, -73.6]], -14, 12.5, TB, M.brick, WR); prism(t, [[34.2, -21], [59.6, -21], [58.4, -60], [57, -85.8], [54.2, -88.6], [36.8, -88.6], [34.2, -80]], -14, 15.3, TB, M.brick, WR);
+  t.b(-22.2, 22.2, -9, 15.4, -64, -15.5, ST, M.stucco); t.b(-22.5, 22.5, 15.4, 16.2, -64.3, -15.3, SL); rim(t, -22.5, 22.5, -64.3, -15.3, 16.2, 5.4, 7.5);
+  t.b(-15.2, 17.2, 5, 20, -81.4, -68, ST, M.stucco); t.b(-15.6, 17.6, 20, 21, -81.8, -67.6, SL); rim(t, -15.6, 17.6, -81.8, -67.6, 21, 1.6, 5.5); t.b(-3.6, 5.6, 21.4, 26, -78, -71.4, 0x5f8f7c, M.seam, 0x7fa593); t.b(-3.9, 5.9, 26, 26.3, -78.3, -71.1, 0x7fa593);
+  rim(t, -22.6, 22.9, -88.1, -63.7, 7.4, 3.2, 7, 0xd5dcdc); rim(t, -20.2, 20.7, -96.3, -78, 7.4, 3.2, 7.4, 0xd5dcdc); };
+const porch = (t, far) => { const { k, y } = t, w = 15.4, D = 15.6;
+  t.b(-w - .1, w + .1, Y2, Y3 - .5, -D, 0, ST, M.stucco); t.b(-w - .35, w + .35, Y2 + .95, Y2 + 1.15, -D, .25, SL); t.b(-w - .7, w + .7, Y3 - .5, Y3, -D, .7, SL); pediment(t, -w, w, Y3, 3.1, .1, -D - 7, SD, SL, GRN, { o: .7, th: .5, m: M.seam });
+  const col = (u, z) => { if (far) { t.b(u - .8, u + .8, 0, Y2, z - .8, z + .8, ST); return; } t.b(u - 1.15, u + 1.15, -.6, Y1, z - 1.15, z + 1.15, ST, M.stucco, SL); t.b(u - 1.25, u + 1.25, -.6, .35, z - 1.25, z + 1.25, SD); for (let i = 1; i < 7; i++) { const v = .35 + i * .66; strip(t, u - 1.15, u + 1.15, v - .04, v + .04, z + 1.17, 0x9a917e); } k.cyl(u, y + Y1, z, .95, .78, Y2 - Y1 - .75, ST, 14); k.cyl(u, y + Y2 - .75, z, .8, 1.08, .35, SL, 14); t.b(u - 1.12, u + 1.12, Y2 - .4, Y2, z - 1.12, z + 1.12, SL); };
+  for (let i = 0; i < 8; i++) col(-w + 1.3 + i * (2 * w - 2.6) / 7, -1.3); for (const s of [-1, 1]) for (const z of [-5.4, -9.5]) col(s * (w - 1.3), z);
+  if (far) return; t.b(-w + 3.4, w - 3.4, -.5, Y2, -D, -5, DK); t.b(-w, w, -.6, .02, -D, .8, 0xbdb6a8, M.concrete);
+  // the glass room behind the columns
+  for (let f = 0; f < 3; f++) for (let i = 0; i < 12; i++) { const u = -12 + i * 2; k.glass(u, u + 2, y + f * 4.46 + .05, y + f * 4.46 + 4.46, -4.95, 'win', y + f * 4.46 - .1); } for (let i = 0; i <= 12; i++) t.b(-12.06 + i * 2, -11.94 + i * 2, 0, Y2, -4.95, -4.78, 0x585f60); for (const v of [2.6, 4.46, 8.92]) t.b(-12, 12, v - .07, v + .07, -4.95, -4.75, 0x585f60); for (const u of [-4, 0, 4]) for (const s of [-.5, .5]) k.quad(u + s - .42, u + s + .42, y + .1, y + 2.45, -4.72, 0x5b4a30); for (let i = 0; i < 5; i++) k.quad(-8.6 + i * 4, -7.4 + i * 4, y + Y2 - .75, y + Y2 - .55, -4.7, 0xffe2a8, 0, 31);
+  // small ornaments on the gable
+  for (const [u, v, s] of [[0, Y3 + 3.6, 1.25], [-w - .3, Y3 + .5, .8], [w + .3, Y3 + .5, .8]]) { t.b(u - .55 * s, u + .55 * s, v, v + .35 * s, -.2, .7, SL); k.poly([[u - .45 * s, y + v + .35 * s, .3], [u + .45 * s, y + v + .35 * s, .3], [u + .3 * s, y + v + 1.1 * s, .3], [u, y + v + 1.55 * s, .3], [u - .3 * s, y + v + 1.1 * s, .3]], SL); k.poly([[u + .45 * s, y + v + .35 * s, .28], [u - .45 * s, y + v + .35 * s, .28], [u - .3 * s, y + v + 1.1 * s, .28], [u, y + v + 1.55 * s, .28], [u + .3 * s, y + v + 1.1 * s, .28]], SL); } };
+const glass = (t, h) => { const { k, y } = t, n = Math.round(h * 2 / 2.1), s = h * 2 / n; t.b(-h, h, -.4, .3, 0, .3, SD); for (let i = 0; i < n; i++) { const u = -h + i * s; for (const [a, b] of [[.3, 4.5], [5, 9.1]]) { const q = (i * 7 + (a > 4 ? 3 : 0)) % 5; if (q === 1 || q === 4) k.glass(u, u + s, y + a, y + b, .1, 'win', y + a - .1); else k.quad(u, u + s, y + a, y + b, .1, q ? 0x41767a : 0x4c8588); } t.b(u - .05, u + .05, .3, 9.1, .08, .26, 0x4b5a5c); } t.b(-h, h, 4.5, 5, .05, 2.2, 0xc9d2d0); t.b(-h, h, 9.1, 10, 0, .9, WR); };
+const hall = L9([40, 2075], A, .1, ST, { m: M.stucco, rc: 0xe0e0da, fr: [40.5, 2038.1] }, (d) => {
+  turn(d, 40.5, 2038.1, A, (t) => { halls(t); porch(t); for (const u of [-24.5, 27.5]) { const z = -13.6; t.b(u - 1.9, u + 1.9, 3.1, 3.6, z, z + 4.6, 0x2f62a8); t.b(u - 1.9, u + 1.9, 2.75, 3.1, z + 4.5, z + 4.6, 0x274f88); for (const s of [-1.75, 1.75]) t.b(u + s - .06, u + s + .06, -4.5, 3.1, z + 4.4, z + 4.52, 0x8d979a); } });
+  face(d, 24.4, 2052.9, -18.9, 2051.1, glass); face(d, 92, 2055.6, 55.2, 2054, glass);
+  rear(d);
+}, (d) => { halls(d); porch(d, 1); });
+export const SPOTS = [hall];

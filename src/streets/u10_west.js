@@ -1,0 +1,29 @@
+// West side of campus from photographs: the tall slabs of Sullivan and Lee, the West Lot deck with its framed glass stair, Butler Communications, Administrative Services III and the brick wall on Sullivan Drive.
+import { M, bld, low, skirt, OFF, ed, win, rib, patch, lines, cap, vol, mech, wallP, open, top, xz, BK, DB, CC, WR } from './u10_parts.js';
+export const CFG = OFF('West campus (u10)'), ROWS = [];
+// brick piers with stacked bays between: dark sashes over gray-tan panels; ground floor of white concrete frames with dark screens
+const TN = 0xb3a68f, stack = (n, st, y0) => (k, q) => { if (q.L < 5) return; const c = Math.max(1, Math.round((q.L - 1.5) / st)), s = (q.L - 1.5) / c; for (let i = 0; i < c; i++) { const u = -q.L / 2 + .75 + s * (i + .5), w = s * .3, a = q.base + y0; k.quad(u - w, u + w, a, q.top - .5, .03, TN, M.concrete); for (let j = 0; j < n; j++) { const y = a + .95 + j * 3.02; if (y > q.top - 1.6) break; k.quad(u - w + .12, u + w - .12, y - .06, y + 1.66, .05, 0xe4e2da); k.glass(u - w + .2, u + w - .2, y, y + 1.6, .07, 'win', y - 1); k.quad(u - .05, u + .05, y, y + 1.6, .09, 0xe4e2da); k.quad(u - w + .2, u + w - .2, y + .78, y + .84, .09, 0xe4e2da); } } };
+const ground = (st) => (k, q) => { if (q.L < 5) return; const n = Math.max(1, Math.round(q.L / st)), y = Math.max(low(q) - .2, q.base - .5), t = q.base + 3.7; k.box(q.X(0) - .1, q.X(1) + .1, y - 1, t, 0, .06, 0x2c3033); k.box(q.X(0) - .15, q.X(1) + .15, t - .35, t + .25, 0, .3, 0xe6e3d9, M.concrete); for (let i = 0; i <= n; i++) k.box(q.X(i / n) - .22, q.X(i / n) + .22, y - 1, t, 0, .28, 0xe6e3d9, M.concrete); for (let i = 0; i < n; i++) k.box(q.X((i + .5) / n) - .05, q.X((i + .5) / n) + .05, y, t, .06, .12, 0x9a9f9f); };
+const slab = (at, h, n, st, extra) => bld(at, h, 0xa05945, { a: 0, rc: WR, par: .5, pc: 0xd9d0bd, blank: 1, hvac: 0, all: [ground(3.4), stack(n, st, 4), cap(0xd9d0bd, .5, .1)], extra });
+const lee = slab([-3419, 429], 28.9, 9, 5.2, (k, e) => mech(k, e, 1.99, [[-3432, 450, 9, 5, 3, 0xa05945], [-3408, 395, 9, 5, 3, 0xa05945], [-3422, 428, 3, 3, 1.4]]));
+const sul = slab([-3383, 338], 38.2, 11, 5.2, (k, e) => mech(k, e, .428, [[-3400, 332, 9, 5, 3, 0xa05945], [-3362, 349, 9, 5, 3, 0xa05945], [-3380, 340, 3, 3, 1.4]]));
+// ---- West Lot deck
+const DP = 0xd8d2c3, dk = (k, q) => { if (q.L < 30) return; open(4, 3.25, 9, { y: 1.35, h: 1.55, pc: DP })(k, q); };
+const bp = (a, b) => (k, q) => { k.box(q.X(a), q.X(b), q.base + 3.1, q.base + 12, 0, .3, BK, M.brick); k.box(q.X(a) - .1, q.X(b) + .1, q.base + 12, q.base + 12.3, 0, .36, CC); };
+const gl = (k, q) => { patch(0, 1, -.6, 13.2, 0x5f7076, 0, .05)(k, q); rib(.02, .98, .3, 12.6, { st: 1.7, r: 6, f: 0x9aa4a8, z: .08 })(k, q); };
+const west = bld([-3697, 545], 13.2, DP, { m: M.concrete, a: 0, rc: 0xcfcbbf, par: 1, blank: 1, hvac: 0, all: [dk], extra(k, e) {
+  const t = e.top + .02; top(k, t, [-3697, 545, .47], [[-28.4, 1, -44, 44], [-11.6, -1, -38, 40], [-11.4, 1, -38, 40], [7, -1, -38, 40], [7.2, 1, -38, 40], [28.4, -1, -44, 44]], [[-22, -11.5], [2, -11.5], [26, -11.5], [-22, 7.1], [2, 7.1], [26, 7.1]]);
+  // stair tower: its glass stands inside a thick white frame
+  k.at(-3739, 506, .47); const y = e.base; k.box(-9.4, 8, y + 13.2, y + 16, -4.6, 4.6, WR); k.box(-9.4, 8, y + 3, y + 13.2, 3.75, 4.6, WR); k.box(-9.4, -8.3, y + 3, y + 13.2, 2.6, 4.6, WR); k.box(-9.4, 2, y + 2.3, y + 3.3, -4.6, 4.6, WR); vol(k, e, [-3727, 509, .47, 7, 8], -.6, 15.4, BK, M.brick, { par: .3, pc: CC }); vol(k, e, [-3648, 537, .47, 6, 7], -2, 15.6, DP, M.concrete, { par: .3 }); vol(k, e, [-3667, 582, .47, 7, 6], -2, 15.6, DP, M.concrete, { par: .3 });
+} }, [[ed(-3748, 505, -3745, 499), gl], [ed(-3745, 499, -3729, 507), gl], [ed(-3733, 513, -3748, 505), gl], [ed(-3725, 498, -3643, 540), bp(.36, .56)], [ed(-3669, 592, -3752, 550), bp(.3, .62)], [ed(-3752, 550, -3733, 513), bp(.3, .7)], [ed(-3643, 540, -3669, 592), bp(.35, .6)]]);
+// ---- Butler Communications: orange brick, dark strips of glass with a second dark band under them
+const OR = 0xb5694b, bands = (k, q) => { if (q.L < 6) return; for (const y of [1.1, 5.1]) { rib(.05, .95, y, 1.75, { st: 1.6, f: 0x3a3532 })(k, q); patch(.05, .95, y - .75, y - .15, 0x5a4038, 0, .03)(k, q); } lines([4.1], 0x8d4c38, .12)(k, q); };
+const butler = bld([-3746, 660], 8.6, OR, { a: 0, rc: 0x4b5154, par: .7, pc: 0xd2c7b2, blank: 1, hvac: 0, all: [bands, cap(0xd2c7b2, .3, .1)], extra(k, e) {
+  mech(k, e, .47, [[-3734, 664, 3, 3, 1.5, WR], [-3729, 660, 3, 3, 1.5, WR]]); // sloped glass over the entry court
+  k.at(-3757, 648, .2); const t = e.base; k.poly([[-5.5, t + 8.8, 4], [5.5, t + 8.8, 4], [5.5, t + 4.4, -5], [-5.5, t + 4.4, -5]].reverse(), 0x7d9a9c); k.poly([[-5.5, t + 8.8, 4], [5.5, t + 8.8, 4], [5.5, t + 4.4, -5], [-5.5, t + 4.4, -5]], 0x7d9a9c); for (let i = 0; i <= 6; i++) k.bar([-5.5 + i * 11 / 6, t + 8.85, 4], [-5.5 + i * 11 / 6, t + 4.45, -5], .06, 0x3a3f42);
+} });
+const arbor = xz(-3791, 641, .2, (k, y, T) => { for (const u of [-6, -2, 2, 6]) for (const z of [-1.6, 1.6]) { const g = T(u, z); k.box(u - .4, u + .4, g - .5, y + 2.9, z - .4, z + .4, OR, M.brick); } for (const z of [-1.6, 1.6]) k.box(-7, 7, y + 2.9, y + 3.2, z - .12, z + .12, 0x5b4636, M.timber); for (let i = 0; i <= 18; i++) k.box(-6.8 + i * .755 - .05, -6.8 + i * .755 + .05, y + 3.2, y + 3.42, -2.5, 2.5, 0x6b5340, M.timber); }, [[-6.4, 6.4, 0]]);
+// ---- Administrative Services III
+const adm = bld([-3768, 383], 13.6, BK, { a: 0, rc: 0xa8a89c, par: .5, pc: CC, blank: 1, hvac: 0, all: [skirt(DB, M.brick, .4), (k, q) => { if (q.L > 9) win(4, 3.35, 4.2, 2.6, 1.5, 1, { f: 0x4a4038, m: 2, sill: 0xcabfa9 })(k, q); }, cap(CC, .5, .12)] }, [[ed(-3779, 351, -3740, 381), lines([3.4, 10.1], 0xcabfa9, .22)]]);
+export const SPOTS = [lee, sul, west, butler, adm];
+export const EXTRAS = [arbor, ...wallP([[-3749.2, 453], [-3744.8, 445], [-3741, 433], [-3734.5, 422.5], [-3728.4, 418]], 1.7, { cap: 0x8a4a38, w: .3 })];

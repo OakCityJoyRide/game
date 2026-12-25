@@ -4,8 +4,8 @@ import * as THREE from 'three'; import MEANS from './matmeans.json' with { type:
 const blank = (d) => { const t = new THREE.DataArrayTexture(new Uint8Array(d), 1, 1, d.length / 4); t.needsUpdate = true; return t; };
 export const U = { uTime: { value: 0 }, uNight: { value: 0 }, uWet: { value: new THREE.Vector2() }, uMask: { value: null }, uMaskT: { value: new THREE.Vector4() }, uAlb: { value: blank(Array(MEANS.length * 4).fill(128)) }, uNrm: { value: blank(Array(MEANS.length * 4).fill(128)) }, uMean: { value: MEANS.map((m) => new THREE.Vector4(...m)) }, uGlow: { value: new THREE.Texture() }, uGlowT: { value: new THREE.Vector4(0, 0, 1e-9, 0) }, uHead: { value: new THREE.Vector4(0, 0, 0, -1) }, uHeadY: { value: new THREE.Vector2(0, 0) }, uTree: { value: null }, uSunS: { value: new THREE.Vector2() }, CSM_cascades: { value: [new THREE.Vector2(), new THREE.Vector2(), new THREE.Vector2()] }, cameraNear: { value: .45 }, shadowFar: { value: 400 } };
 export async function loadTextures(aniso = 8) {
-  const get = async (n, srgb) => { const b = await createImageBitmap(await (await fetch('tex/' + n)).blob()), c = document.createElement('canvas'), w = PHONE ? b.width / 2 : b.width, N = b.height / b.width; c.width = w; c.height = w * N; const g = c.getContext('2d', { willReadFrequently: true }); for (let i = 0; i < N; i++) g.drawImage(b, 0, i * b.width, b.width, b.width, 0, i * w, w, w); b.close(); const d = g.getImageData(0, 0, w, w * N).data, t = shedPicture(new THREE.DataArrayTexture(new Uint8Array(d.buffer), w, w, N)); c.width = c.height = 1; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter; t.generateMipmaps = true; t.anisotropy = aniso; if (srgb) t.colorSpace = THREE.SRGBColorSpace; t.needsUpdate = true; return t; };
-  if (PHONE) { U.uAlb.value = await get('mat_a.jpg', true); return; } /* no bump maps there */ const [a, n] = await Promise.all([get('mat_a.jpg', true), get('mat_n.jpg')]); U.uAlb.value = a; U.uNrm.value = n;
+  const get = async (n, srgb) => { const b = await createImageBitmap(await (await fetch('tex/' + n)).blob()), c = document.createElement('canvas'), w = b.width, N = b.height / b.width; c.width = w; c.height = w * N; const g = c.getContext('2d', { willReadFrequently: true }); for (let i = 0; i < N; i++) g.drawImage(b, 0, i * b.width, b.width, b.width, 0, i * w, w, w); b.close(); const d = g.getImageData(0, 0, w, w * N).data, t = shedPicture(new THREE.DataArrayTexture(new Uint8Array(d.buffer), w, w, N)); c.width = c.height = 1; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter; t.generateMipmaps = true; t.anisotropy = aniso; if (srgb) t.colorSpace = THREE.SRGBColorSpace; t.needsUpdate = true; return t; };
+  if (PHONE) { U.uAlb.value = await get('mat_s.jpg', true); return; } /* the same at half size (tools/phone_tex.py), and no bump maps there */ const [a, n] = await Promise.all([get('mat_a.jpg', true), get('mat_n.jpg')]); U.uAlb.value = a; U.uNrm.value = n;
 }
 export const CASCADES = 3;
 export const NOISE = `float h21(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h21(i),h21(i+vec2(1,0)),f.x),mix(h21(i+vec2(0,1)),h21(i+vec2(1,1)),f.x),f.y);}`;
@@ -160,12 +160,12 @@ const FAC = `float lit=0.,gRo=.82,gMe=0.,gCC=1.; vec2 gN=vec2(0.); vec3 gEm=vec3
     else if(st<15.5){ if(hh<.4) R=vec4(.08,.92,.28,.80); else R=vec4(.27,.73,.38,.80); mu=vec2(hh<.4?3.:2.,1.); sh=hh<.4?0.:step(.4,sd); fcC=vec3(.95,.94,.90); }
     else if(st<16.5){ R=vec4(.24,.76,.18,.90); mu=vec2(2.,3.); fcC=vec3(.022,.023,.026); fw=.035; pr=.95; }
     else if(st<17.5){ R=vec4(.27,.73,.32,.84); mu=vec2(5.,6.); fcC=vec3(.13,.09,.06); }
-    else if(st<18.5){ R=vec4(.33,.67,.28,.86); mu=vec2(3.,4.); sh=1.; pr=1.; shC=sd<.45?vec3(.018,.03,.028):sd<.75?vec3(.02,.028,.05):vec3(.10,.012,.012); }
+    else if(st<18.5){ R=vec4(.33,.67,.28,.86); mu=vec2(3.,4.); sh=1.; pr=1.; shC=sd<.34?vec3(.018,.024,.024):sd<.43?vec3(.025,.075,.045):sd<.50?vec3(.07,.08,.085):sd<.70?vec3(.02,.028,.05):sd<.76?vec3(.09,.16,.22):sd<.91?vec3(.10,.012,.012):sd<.97?vec3(.085,.048,.03):vec3(.80,.78,.70); /* SHUT in houses.js picks among these */ }
     else { R=vec4(.04,.96,.10,.94); mu=vec2(2.,2.); fcC=vec3(.05,.05,.055); gm=.4; gc=vec3(.12,.24,.33); curt=0.; pr=1.; sill=0.; }
     #define BX(q,x0,x1,y0,y1) (clamp((q.x-(x0))/px.x+.5,0.,1.)*clamp(((x1)-q.x)/px.x+.5,0.,1.)*clamp((q.y-(y0))/px.y+.5,0.,1.)*clamp(((y1)-q.y)/px.y+.5,0.,1.))
     float has=step(hh,pr)*step(.01,1.-far*.0); vec3 vd=normalize(vViewPosition); vec3 tv=vec3(-dot(vd,vTv),dot(vd,vBv),max(.18,dot(vd,normal*faceDirection))); vec2 off=tv.xy/tv.z/3.4; vec2 fs=f-off*rec*(1.-far);
     if(sh>0.&&has>0.){ float w=(R.y-R.x)*.42; float s1=max(BX(f,R.x-fw-w,R.x-fw,R.z,R.w),BX(f,R.y+fw,R.y+fw+w,R.z,R.w)); base=mix(base,shC*(.75+.35*smoothstep(.3,.5,abs(fract(f.y*18.)-.5)*(1.-far)+.35*far)),s1); }
-    float fo=BX(f,R.x-fw,R.y+fw,R.z-fw,R.w+fw*1.6)*has,op=BX(f,R.x,R.y,R.z,R.w)*has; if(st>12.5&&st<13.5) fo=max(fo,BX(f,R.x-.10,R.y+.10,R.w+.02,R.w+.09)*has); if(sill>0.) { float sl=BX(f,R.x-fw*2.,R.y+fw*2.,R.z-fw*2.2,R.z-fw)*has; base=mix(base,fcC*.96,sl); base*=1.-.35*BX(f,R.x-fw*1.6,R.y+fw*1.6,R.z-fw*4.4,R.z-fw*2.2)*has*(1.-far); }
+    float fo=BX(f,R.x-fw,R.y+fw,R.z-fw,R.w+fw*1.6)*has,op=BX(f,R.x,R.y,R.z,R.w)*has; if(st>12.5&&st<13.5) fo=max(fo,BX(f,R.x-.10,R.y+.10,R.w+.02,R.w+.09)*has); if(sill>0.) { float sl=BX(f,R.x-fw*2.,R.y+fw*2.,R.z-fw*2.2,R.z-fw)*has; base=mix(base,fcC*.96,sl); base*=1.-.42*BX(f,R.x-fw*1.8,R.y+fw*1.8,R.z-fw*4.,R.z-fw*2.2)*smoothstep(R.z-fw*4.,R.z-fw*2.2,f.y)*has*(1.-far); }
     base=mix(base,fcC,fo);
     if(op>0.){ vec2 q=(fs-R.xz)/(R.yw-R.xz); float in_=BX(fs,R.x,R.y,R.z,R.w); vec2 g=abs(fract(q*mu)-.5)*(R.yw-R.xz)/mu,hf=(R.yw-R.xz)/mu*.5; if(st>16.5&&st<17.5){ vec2 r=vec2(q.x*3.+q.y*4.,q.x*3.-q.y*4.); g=abs(fract(r)-.5)*.08; hf=vec2(.04); } float bw=st>16.5&&st<17.5?.004:.013; float mt=max(clamp((g.x-hf.x+bw)/px.x+.5,0.,1.)*min(1.,2.*bw/px.x),clamp((g.y-hf.y+bw)/px.y+.5,0.,1.)*min(1.,2.*bw/px.y)); if(mu.x*mu.y<1.5) mt=0.; mt*=step(.1,fw+.2)*(1.-far*.7);
       vec3 gl=gc*(.8+.4*hh); if(st>8.5&&st<9.5) gl*=1.2;
@@ -197,7 +197,7 @@ const FAC = `float lit=0.,gRo=.82,gMe=0.,gCC=1.; vec2 gN=vec2(0.); vec3 gEm=vec3
 #endif
     vec3 av=k==4?vec3(.10,.05,.045):k==5?vec3(.13,.16,.18):vec3(.36,.29,.22); w=mix(w,av,far*.75); float rf=.5+.5*smoothstep(.3,3.2,c.y); base=mix(w*mix(.62,1.,uNight),vec3(.075,.11,.14)*(.7+.6*rf),(k==5?.35:.42*rf)*(1.-uNight*.6)); gEm+=w*(k==5?mix(.0,1.3,nt)*vec3(1.,.80,.52):vec3(mix(k==4?.22:.13,k==4?1.2:k==6?.55:.78,uNight))); gRo=.045; gMe=k==5?.35:.06; gN=vec2(0.); }
   diffuseColor.rgb=base; }`;
-const facOpts = (v, vm) => ({ v: 'attribute vec4 aW;varying vec4 vW;varying vec2 vMuv;varying vec3 vTv,vBv;' + v, vm: 'vW=aW;' + vm + `
+const facOpts = (v, vm, packed) => ({ v: (packed ? 'attribute vec2 aU,aZ;\n#define aW vec4(aU,aZ.x,aZ.y/65535.)\n' : 'attribute vec4 aW;') + 'varying vec4 vW;varying vec2 vMuv;varying vec3 vTv,vBv;' + v, vm: 'vW=aW;' + (packed ? 'vColor.rgb*=vColor.rgb;' : '') + vm + `
   { vec3 on=objectNormal; vec4 fp=vec4(transformed,1.);
   #ifdef USE_INSTANCING
    on=mat3(instanceMatrix)*on; fp=instanceMatrix*fp;
@@ -206,7 +206,7 @@ const facOpts = (v, vm) => ({ v: 'attribute vec4 aW;varying vec4 vW;varying vec2
   f: 'varying vec4 vW;varying vec2 vMuv;varying vec3 vTv,vBv;' + TEX + NOISE + SURF, fc: '', fr: '', fn: FAC + APPLYN + 'roughnessFactor=gRo;metalnessFactor=gMe;', fl: '',
   fe: 'totalEmissiveRadiance+=gEm+lit*uNight*mix(vec3(1.,.66,.26),vec3(1.,.84,.55),h21(floor(vW.xy)+vW.w))*1.5; { float s_=mod(vW.z+.25,32.); if(s_>30.75)totalEmissiveRadiance+=diffuseColor.rgb*(.35+uNight*2.6); }' });
 const DS = { vertexColors: true, side: THREE.DoubleSide };
-export const facadeMat = inject(std(DS), facOpts('', ''), 'fac');
+export const facadeMat = inject(std(DS), facOpts('', ''), 'fac'), blockMat = inject(std(DS), facOpts('', '', 1), 'facp'); // the same look; blockMat reads the packed meshes of whole blocks
 export const propMat = inject(std(DS), facOpts('attribute vec3 iTint;', 'if(aW.z>29.5&&aW.z<30.5)vColor.rgb=iTint;'), 'prop');
 const cf = facOpts('', ''); cf.fn += 'if(vW.z<.5||vW.z>29.5){roughnessFactor=.42;}'; cf.fl = 'material.clearcoat*=gCC*step(vW.z,.5);';
 export const carMat = inject(new THREE.MeshPhysicalMaterial({ ...DS, roughness: .42, metalness: 0, clearcoat: 1, clearcoatRoughness: .06 }), cf, 'car');
@@ -214,7 +214,7 @@ const pf = facOpts('attribute vec3 iTint;', 'if(aW.z>29.5&&aW.z<30.5)vColor.rgb=
 // far scenery hides itself wherever the detailed chunk is loaded
 const MASK = 'uniform sampler2D uMask;uniform vec4 uMaskT;', MASKF = 'if(texture2D(uMask,(vWp.xz-uMaskT.xy)*uMaskT.zw).r>.5)discard;';
 export const farGroundMat = inject(std({ vertexColors: true }), { f: MASK, fc: MASKF }, 'farg');
-const so = facOpts('', ''); so.f += MASK; so.fc = MASKF; export const farSkyMat = inject(std(DS), so, 'fars');
+const so = facOpts('', '', 1); so.f += MASK; so.fc = MASKF; export const farSkyMat = inject(std(DS), so, 'fars');
 // lamps on signal heads read the shared light cycle directly
 export const lampMat = inject(new THREE.MeshBasicMaterial({ color: 0xffffff }), { v: 'attribute vec3 iSig;varying vec3 vS;', vm: 'vS=iSig;', f: 'varying vec3 vS;', fc: `float p=mod(uTime+vS.x*7.3+vS.y*15.,30.); float s=p<11.5?0.:p<14.?1.:2.; float on=abs(s-(2.-vS.z))<.5?1.:0.; vec3 c=vS.z<.5?vec3(1.,.08,.05):vS.z<1.5?vec3(1.,.72,.05):vec3(.08,1.,.35); diffuseColor.rgb=mix(c*.06,c*2.4,on);` }, 'lamp');
 export function skyDome() {

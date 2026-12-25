@@ -1,8 +1,8 @@
 // Small pieces for Belvidere Park: metal awnings, fences and plants set out from a home's own front wall. Not a street module.
-import { M, W } from '../street_parts.js'; import { home, PAL, ROOF } from './house_parts.js'; import { picket, gwall } from './southeast_parts.js';
+import { M, W } from '../street_parts.js'; import { extend, home, PAL, ROOF } from './house_parts.js'; import { picket, gwall } from './southeast_parts.js';
 const LP = M.lap;
-Object.assign(PAL, { bvT: [0x2f6a70, LP], bvK: [0x33363b, LP], bvC: [0xf0e6c0, LP], bvN: [0x2f3f63, LP], bvH: [0xcfdce0, LP], bvB: [0xb4cde0, LP], bvZ: [0xefdf9e, LP], bvP: [0xc6cfc2, LP], bvG: [0x8fa2b4, LP], bvO: [0xd18b42, LP], bvA: [0xb5d6c8, LP], bvU: [0xbdb3bb, LP], bvM: [0xaadcbc, LP], bvQ: [0x66b3ad, LP], bvS: [0xaead92, LP], bvI: [0x4c3f86, LP], bvW: [0xdddcd4, LP], bvL: [0xdcc6dc, LP], bvD: [0x3f6ea8, LP], bvE: [0xb9b1a0, LP], bvJ: [0x3a5058, LP] });
-Object.assign(ROOF, { bvw: [0xe9ebe8, M.seam], bvg: [0x66756c], bvl: [0x93a29b], bvt: [0x94704e] });
+extend(PAL, { bvT: [0x2f6a70, LP], bvK: [0x33363b, LP], bvC: [0xf0e6c0, LP], bvN: [0x2f3f63, LP], bvH: [0xcfdce0, LP], bvB: [0xb4cde0, LP], bvZ: [0xefdf9e, LP], bvP: [0xc6cfc2, LP], bvG: [0x8fa2b4, LP], bvO: [0xd18b42, LP], bvA: [0xb5d6c8, LP], bvU: [0xbdb3bb, LP], bvM: [0xaadcbc, LP], bvQ: [0x66b3ad, LP], bvS: [0xaead92, LP], bvI: [0x4c3f86, LP], bvW: [0xdddcd4, LP], bvL: [0xdcc6dc, LP], bvD: [0x3f6ea8, LP], bvE: [0xb9b1a0, LP], bvJ: [0x3a5058, LP] });
+extend(ROOF, { bvw: [0xe9ebe8, M.seam], bvg: [0x66756c], bvl: [0x93a29b], bvt: [0x94704e] });
 // a home that stands low and simple unless told otherwise, plus o.fn: things in its yard, [kind, from, to, metres out from the wall, height or color]
 const COT = { s: 'col', fl: 1, n: 3, ch: '', pitch: .62 };
 const tint = (c, q) => [16, 8, 0].reduce((s, b) => s | Math.min(255, ((c >> b) & 255) * q) << b, 0);

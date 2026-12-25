@@ -10,7 +10,7 @@ export const { CFG, SPOTS, ROWS, EXTRAS } = oaks('Pell Street', [1,0], [540,645]
   oak([581,317], [581, 308, -1.54, 4.2, 581.6, 1], { s: 'gf', c: 'cr', rc: 'l', p: { post: 'sq', a: -.5, b: .5 }, orn: 'one', y: 's', lp: 1 }),
   oak([590,317], [591, 308, -1.54, 4.2], { s: 'cft', c: 'gg', rc: 'g', p: { post: 'tn', a: -.5, b: .5 }, orn: 'one', cc: 'rb' }),
   oak([625,313], [627, 307, -1.53, 1.4, 627.3, 1], { s: 'tri', c: 'g', rc: 'k', p: { a: -.4, b: .4, post: 'sq', n: 3 }, y: 'p' }),
-  oak([581,282], [583, 291, 1.63, 0.7], { s: 'bun', c: 'lb', rc: 'b', p: { post: 'tn' }, flip: 1, lp: 1 }),
+  oak([581,282], [583, 291, 1.63, 0.7], { s: 'bun', c: 'olb', rc: 'b', p: { post: 'tn' }, flip: 1, lp: 1 }),
   oak([597,282], [595, 291, 1.62, 0.7], { s: 'gf', c: 'pe', rc: 'k', p: { post: 'rd', a: -.5, b: .5 }, d: 'h1' }),
   oak([629,285], [629, 295, 1.6, 0], { s: 'tri2', c: 'w', rc: 'g', p: { post: 'sq' }, fy: .3 }),
 ]);

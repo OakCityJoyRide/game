@@ -32,7 +32,6 @@ export const MARYS = street('Saint Marys Street', [0, 1], [1040, 1090], [
 const tin = (o) => ({ m: M.seam, r: { hip: 0, c: 0xb9b4a6, wc: 0xc9bd9f, rise: 1.4, over: .25, m: M.seam }, ...o });
 export const BOYLAN = street('South Boylan Avenue', [0, 1], [1030, 1082], [
   // gray deck with metal louvers between the levels and a white panel corner
-  bldg([-859.3, 1057], 21, [0x33373b, M.concrete], (k, q) => { deckW(7, 0xb4b8b8, { s: 9, cc: 0xc9cccb })(k, q); if (q.L > 20) for (let f = 1; f < 7; f += 2) for (let v = 0; v < 4; v++) k.box(-q.L / 2 + 6, q.L / 2 - 1, q.base + f * 3 + 1.15 + v * .28, q.base + f * 3 + 1.27 + v * .28, .1, .26, 0x9aa1a5, M.seam); }, { hvac: 0, st: 8, feats: [[at(-832.4, 1055.1, 1), (k, q) => { k.box(q.L / 2 - 7, q.L / 2, q.base + 3, q.top + 1.6, 0, .5, 0xeef0ef); k.glass(q.L / 2 - 5.6, q.L / 2 - 1.4, q.base + 4, q.top + .4, .54, 'office', q.base); k.box(-7, 1, q.y - .1, q.y + 2.9, .24, .3, 0x15181b); k.box(-7.3, 1.3, q.y + 2.9, q.y + 3.5, .2, .5, 0xd6d9da); k.sign(-3, q.y + 3.2, 4, .42, { t: 'PARKING', fg: '#33383d', font: 'sans' }, .54); }], [at(-858.75, 1030.7, -89), (k, q) => { k.box(-q.L / 2, -q.L / 2 + 7, q.base + 3, q.top + 1.6, 0, .5, 0xeef0ef); }]] }),
 ], { sides: ['E', 'W'] });
 export const MORGAN = street('West Morgan Street', [1, 0], [-770, -535], [
   // garage below, stacked gray and white panels above

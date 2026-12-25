@@ -3,10 +3,10 @@
 //  ell / ell2 one or two storeys, front gable wing on one side and the porch in the corner beside it; flip: 1 puts the wing on the right
 //  tri / tri2 side gable with a small gable over the middle; pyr / pyr2 tall hipped roof with a porch on round columns; qa Queen Anne; emp Second Empire mansard; ita bracketed Italianate; gf / gf2 gable end to the street
 // extras: tw { a side -1 | 1, r radius, h height in storeys, cap 'pt' | 'mans' | 'flat', n sides, rise, c } corner turret or square tower; bk 1 brackets under the eaves; p2 [a, b] upper porch; bay [[place, storeys, width], ...] slant-sided bay windows; md n windows in the mansard; sun 1 sunburst in the front gable; fs 1 fish-scale upper storey; ac accent color of the porch frieze
-import { M, W } from '../street_parts.js'; import { hex } from '../builder.js'; import { home, street, PAL, ROOF } from './house_parts.js'; import { prism, ngon, pane, porch } from './person.js';
+import { M, W } from '../street_parts.js'; import { hex } from '../builder.js'; import { extend, home, street, PAL, ROOF } from './house_parts.js'; import { prism, ngon, pane, porch } from './person.js';
 const LP = M.lap, SK = M.shake;
-Object.assign(PAL, { pk: [0xe0a3a6, LP], pl: [0x6d5164, LP], mr: [0x7c3b42, LP], mt: [0xa9d3bd, LP], te: [0x568a8c, LP], gy: [0xe3ca80, LP], pe: [0xe3ab82, LP], or: [0xe0a868, LP], lb: [0x9dbfd4, LP], nv: [0x3d5068, LP], ol: [0x8b8c62, LP], bf2: [0xdccba0, LP], bw: [0x6e5848, LP], fg: [0x4f6a55, LP], lv: [0xb3a4c9, LP], sk: [0x5f97c4, LP], tc: [0xb5654a, LP], bkk: [0x2f3236, LP], sg: [0xa8b492, LP] });
-Object.assign(ROOF, { r: [0x8e3d33, M.seam], s: [0x565d66], w: [0xc9cccc, M.seam], h: [0x7f6a58] });
+extend(PAL, { opk: [0xe0a3a6, LP], pl: [0x6d5164, LP], mr: [0x7c3b42, LP], omt: [0xa9d3bd, LP], te: [0x568a8c, LP], gy: [0xe3ca80, LP], pe: [0xe3ab82, LP], or: [0xe0a868, LP], olb: [0x9dbfd4, LP], onv: [0x3d5068, LP], ol: [0x8b8c62, LP], bf2: [0xdccba0, LP], bw: [0x6e5848, LP], fg: [0x4f6a55, LP], olv: [0xb3a4c9, LP], sk: [0x5f97c4, LP], tc: [0xb5654a, LP], bkk: [0x2f3236, LP], sg: [0xa8b492, LP] });
+extend(ROOF, { r: [0x8e3d33, M.seam], s: [0x565d66], w: [0xc9cccc, M.seam], h: [0x7f6a58] });
 export const PLAN = {
   ell: { s: 'vic', fl: 1, r: 'side', n: 3, fh: 3.3, pitch: .84, g: [[-.28, .4, 'dia', 1.3]], p: { a: -.07, b: .5, post: 'tn', br: 'corner' }, dr: .1, ch: 'C.12' },
   ell2: { s: 'vic', fl: 2, r: 'side', n: 3, fh: 3.25, pitch: .8, g: [[-.28, .4, 'one', 1.3]], p: { a: -.07, b: .5, post: 'tn', br: 'corner' }, dr: .1, ch: 'C.12' },

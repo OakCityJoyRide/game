@@ -14,4 +14,4 @@ export const VISTAS = [
   [-2727, 1300, -2727, 1356, 12, 18], // Holy Name of Jesus Cathedral
 ];
 // mapped footprints that are not buildings on the ground: the glass museum bridge over Salisbury Street (drawn by the museum in buildings.js)
-export const GONE = [[-20, 852], [-5992, 1224] /* torn down for the wider Beltline */];
+export const GONE = [[-20, 852], [-5992, 1224] /* torn down for the wider Beltline */, [244, 643] /* Bath Building: a lawn now */, [632, 2990], [-1460, 1017], [-1533, 1025] /* bare slabs */, [-5259, -153], [-5214, -152] /* growing benches */];

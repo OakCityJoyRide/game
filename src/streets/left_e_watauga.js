@@ -4,7 +4,7 @@ import { oak, oaks } from './oakwood_parts.js';
 import { gar, mod, shed, both, town } from './left_e_parts.js';
 import { M } from '../street_parts.js';
 export const { CFG, SPOTS, ROWS, EXTRAS } = oaks('Watauga Street', [0,1], [-175,550], [
-  oak([1061,-146], [1057, -146, -3.1, 4.9], { s: 'ran', c: 'nv', rc: 'g', r: 'side', pitch: .5, n: 5, sh: 0, e: 'none', ch: 'R', cc: 'rb' }),
+  oak([1061,-146], [1057, -146, -3.1, 4.9], { s: 'ran', c: 'onv', rc: 'g', r: 'side', pitch: .5, n: 5, sh: 0, e: 'none', ch: 'R', cc: 'rb' }),
   oak([1064,-127], [1060, -124, 2.78, 9.3], { s: 'cape', c: 'g', rc: 'k', d: '', sh: 0, ch: '', e: 'none', n: 2, dr: .36, x: gar(-.14, 4.6, { nd: 1 }), yd: 0 }),
   oak([1060,-96], [1055, -96, -3.12, 4.8, -97.1, 1], { s: 'pyr', c: 'cr', rc: 'g', d: '', g: [], p: { a: -.5, b: .5, post: 'sq' }, y: 'p' }),
   oak([1060,-48], [1052, -49, -3.12, 4.8], { s: 'bun', c: 'w', rc: 'g', orn: 'truss', p: { post: 'brick' }, cc: 'ob' }),
@@ -30,9 +30,9 @@ export const HONEY = oaks('Honey Lane', [1,0], [945,1040], [
 ]);
 export const DART = oaks('Dart Lane', [1,0], [1390,1500], [
   oak([1475,820], [1477, 815, -1.51, 0], { s: 'geo', c: 'bv', rc: 'd', r: 'flat', rise: .1, n: 4, sh: 0, t: 0xf4f1e8, e: 'none', fy: .1, ch: '', x: both(shed(1.5, 0x3b3e42, 0x7f95a6), (k, e) => { const u = e.U(.1); k.quad(u - .9, u + .9, e.y + 2.8, e.R.y1, e.zf + .08, 0x9b6b43, M.wood); }) }),
-  oak([1404,790], [1399, 790, -3.07, 6.6], { s: 'tri', c: 'lv', rc: 'k', p: { post: 'tn', a: -.5, b: .5 }, orn: 'one' }),
+  oak([1404,790], [1399, 790, -3.07, 6.6], { s: 'tri', c: 'olv', rc: 'k', p: { post: 'tn', a: -.5, b: .5 }, orn: 'one' }),
   oak([1406,799], [1406, 802, 1.59, 0], { s: 'geo', c: 'sw', rc: 'fw', ch: '', orn: 'tri', p: { post: 'sq' }, c2: 'wdv', r: 'flat', rise: .1, n: 4, sh: 0, t: 0x24272b, e: 'none', fy: .1 }),
-  oak([1436,792], [1436, 800, 1.62, 0.8], { s: 'cft', c: 'mt', rc: 'g', ch: '', p: { post: 'sq', br: 0 }, orn: 'vent', fy: .3 }),
+  oak([1436,792], [1436, 800, 1.62, 0.8], { s: 'cft', c: 'omt', rc: 'g', ch: '', p: { post: 'sq', br: 0 }, orn: 'vent', fy: .3 }),
   oak([1450,793], [1451, 802, 1.59, 0], { s: 'gf', c: 'w', rc: 'k', ch: '', p: { post: 'sq', br: 0 }, orn: 'vent', fy: .3 }),
   oak([1480,802], [1480, 806, 1.6, 0], { s: 'tud', c: 'ob', rc: 'b', p: { post: 'rd' }, cc: 'ob', fy: .15 }),
 ]);
