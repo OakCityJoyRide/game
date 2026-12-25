@@ -1,4 +1,4 @@
-// The web page's front door: checks the browser, downloads the game with an honest progress bar, then starts it. FILES is filled in by tools/web.mjs
+// The web page's front door: shows the front page (landing.html) until Play is pressed, checks the browser, downloads the game with an honest progress bar, then starts it. FILES is filled in by tools/web.mjs
 (() => {
   const FILES = /*FILES*/[], PHONES = /*PHONES*/false, $ = (s) => document.querySelector(s), bar = $('#load .p i'), msg = $('#load span'), MB = (n) => (n / 1e6).toFixed(0);
   const say = (html, ...btns) => { $('#load .p').style.display = 'none'; msg.innerHTML = html; msg.style.cssText = 'max-width:min(560px,86vw);text-align:center;line-height:1.45;font-size:19px'; for (const [t, f] of btns) { const b = document.createElement('button'); b.textContent = t; b.onclick = f; b.style.marginTop = '14px'; msg.append(document.createElement('br'), b); } };
@@ -21,8 +21,15 @@
   const starting = () => { note(1); const ok = () => { note(0); o.disconnect(); removeEventListener('pagehide', ok); }, o = new MutationObserver(() => { if ($('#load').classList.contains('hide')) ok(); }); o.observe($('#load'), { attributes: true }); addEventListener('pagehide', ok); };
   // iPhones and iPads play the phone version. Android waits until somebody has tried it on a real one: only the test copy lets it in. A laptop with a touch screen has a mouse or trackpad first and is let through; an iPad calls itself a Mac
   const ua = navigator.userAgent, touch = /iPhone|iPod|iPad|Android/.test(ua) || matchMedia('(pointer: coarse)').matches || !matchMedia('(any-pointer: fine)').matches || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1), apple = /iPhone|iPod|iPad/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1), trailer = ['Watch the trailer', () => { location.href = 'https://www.youtube.com/watch?v=rq4ZCfqnNqM'; }];
-  if (!gl || typeof DecompressionStream === 'undefined') say('This game needs a newer browser with 3D graphics turned on. An up-to-date Chrome, Edge, Firefox or Safari works.');
-  else if (touch && !apple && !PHONES) say('Oak City Joyride plays on computers, iPhones and iPads. It is not ready for this device yet.', trailer);
-  else if (touch && !PHONES && died()) say('Last time, the game closed while it was starting. This device may not have enough memory for the whole city. Closing other apps and tabs can help.', ['Try again', () => { note(0); run(); }], trailer);
-  else run();
+  // why this device cannot start the game, or should think twice: the words, and the name of the button if there is one
+  const stop = !gl || typeof DecompressionStream === 'undefined' ? ['This game needs a newer browser with 3D graphics turned on. An up-to-date Chrome, Edge, Firefox or Safari works.']
+    : touch && !apple && !PHONES ? ['Oak City Joyride plays on computers, iPhones and iPads. It is not ready for this device yet.']
+    : touch && !PHONES && died() ? ['Last time, the game closed while it was starting. This device may not have enough memory for the whole city. Closing other apps and tabs can help.', 'Try again'] : null;
+  // the front page. #play in the address skips it, so a reload in the middle of the game does not land there, and so does opening the game from a phone's home screen
+  const land = $('#land'), home = navigator.standalone || matchMedia('(display-mode: standalone)').matches, play = $('#playnow');
+  if (!land || home || location.hash === '#play') { land?.remove(); if (!stop) run(); else say(stop[0], ...(stop[1] ? [[stop[1], () => { note(0); run(); }]] : []), ...(gl ? [trailer] : [])); return; }
+  let saved = false; try { saved = !!localStorage.getItem('oak-city-joyride'); } catch { }
+  if (stop) { const w = $('#land .why'); w.textContent = stop[0]; w.style.display = 'block'; }
+  if (stop && !stop[1]) return play.remove();
+  play.textContent = stop ? stop[1] : saved ? 'Keep driving' : 'Play now'; play.onclick = () => { note(0); history.replaceState(null, '', '#play'); land.remove(); run(); }; play.classList.add('first'); play.onblur = () => play.classList.remove('first'); play.focus({ preventScroll: true });
 })();

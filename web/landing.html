@@ -1,0 +1,66 @@
+<style>
+#land{position:fixed;inset:0;z-index:50;overflow:hidden auto;background:var(--sky);font-size:18px;line-height:1.45;-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+@media (display-mode:standalone){#land{display:none}}body:has(#play:target) #land{display:none}
+#land a{color:inherit}#land .in{width:min(1120px,100% - 40px);margin:0 auto}
+#land .hero{position:relative;min-height:max(100svh,560px);display:flex;align-items:center;background:#f2894a;border-bottom:6px solid var(--ink);overflow:hidden}
+#land .hero>.in,#land .top{z-index:5}#land .hero>.in{position:relative}#land .views,#land .v,#land .edge{position:absolute;inset:0;overflow:hidden}#land .views:after{content:"";position:absolute;inset:0;z-index:4;background:linear-gradient(90deg,rgba(20,24,45,.42),rgba(20,24,45,.22) 38%,transparent 58%)}#land .v{visibility:hidden}#land .v.on{visibility:visible}#land .bg{position:absolute;left:0;top:0;width:116%;height:100%;object-fit:cover;object-position:50% 50%;will-change:transform}#land .fly{position:absolute;left:54%;top:38%;width:36vw}#land .car{display:block;width:100%;height:auto}
+#land .rain{position:absolute;inset:-260px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='240'%3E%3Cg stroke='%23fff' stroke-width='1.6' stroke-linecap='round' opacity='.5'%3E%3Cpath d='M30 10l-15 40M96 50l-13 35M160 22l-15 40M60 120l-15 40M130 142l-13 35M20 190l-11 30M172 196l-13 34M92 206l-9 24'/%3E%3C/g%3E%3C/svg%3E");animation:rain .42s linear infinite}@keyframes rain{to{transform:translate(-90px,240px)}}
+#land .edge{visibility:hidden;background:var(--ink)}#land .edge.y{background:var(--but)}#land .at{position:absolute;right:26px;bottom:18px;z-index:5;font-size:clamp(17px,1.9vw,26px)}
+@media (prefers-reduced-motion:reduce){#land .rain{animation:none}}
+#land .top{position:absolute;top:0;left:0;right:0;display:flex;justify-content:flex-end;flex-wrap:wrap;gap:4px 24px;padding:18px 26px;font-size:18px}#land .top a{text-decoration:none;padding:6px 0}#land .top a:hover,#land .top a:focus{outline:none;color:var(--but)}
+#land .l{width:fit-content;font-size:min(11.5vw,150px,16.5vh);line-height:.84;margin-top:36px;letter-spacing:-3px;transform:rotate(-4deg);transform-origin:0 50%;font-weight:400;margin-bottom:28px}#land .l em{font-style:normal;color:var(--but)}
+#land .tag{font-size:clamp(19px,2.1vw,26px);line-height:1.25;margin-bottom:26px;max-width:23em}
+#land .tag b{display:block;font-weight:400;font-size:1.3em;line-height:1.12;color:var(--but);margin-bottom:.4em}#land .tag span{display:inline-block}#land .tag{text-wrap:balance}#land .go{display:flex;flex-wrap:wrap;align-items:center;gap:16px}#land .go button,#land .btn{display:inline-block;font-family:var(--f);font-size:20px;line-height:1.3;color:var(--ink);text-decoration:none;background:#fff;border:4px solid var(--ink);border-radius:16px;padding:12px 22px;box-shadow:0 5px 0 var(--ink);cursor:pointer}#land .btn:hover,#land .btn:focus{background:var(--but);outline:none;transform:translateY(2px);box-shadow:0 3px 0 var(--ink)}
+#land #playnow{font-size:clamp(32px,4vw,46px);padding:16px 44px 18px;border-width:6px;border-radius:24px;background:var(--but);box-shadow:0 9px 0 var(--ink)}#land #playnow:hover,#land #playnow:focus{background:#ffe470;transform:translateY(3px);box-shadow:0 6px 0 var(--ink)}#land #playnow:focus-visible:not(.first){outline:4px solid #fff;outline-offset:4px}
+#land .why{display:none;flex-basis:100%;max-width:520px;background:var(--cream);border:5px solid var(--ink);border-radius:20px;padding:14px 20px;box-shadow:0 6px 0 var(--ink)}
+#land .small{font-size:16px;margin-top:24px}
+#land section{padding:62px 0;border-bottom:6px solid var(--ink)}#land h2{font-size:clamp(30px,4vw,44px);line-height:1.08;font-weight:400;color:var(--tom);margin-bottom:14px}#land h3{font-size:22px;font-weight:400;margin-bottom:6px}
+#land p,#land li,#land figcaption{font-family:"Avenir Next",system-ui,sans-serif;font-weight:600}#land .lead{font-size:20px;max-width:44em}
+#land .c{background:var(--cream)}#land .g{background:#bff0c4}#land .b{background:#bfe4f7}
+#land .nums{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:30px 0 34px}#land .nums div{background:#fff;border:4px solid var(--ink);border-radius:18px;padding:14px 10px 12px;text-align:center;font-size:18px;line-height:1.2;box-shadow:0 5px 0 var(--ink)}#land .nums b{display:block;font-weight:400;font-size:clamp(34px,4.6vw,52px);line-height:1.05;color:var(--teal)}
+#land .pics{display:grid;grid-template-columns:1fr 1fr;gap:22px}#land figure:first-child{grid-column:1/-1}#land figure{background:#fff;border:4px solid var(--ink);border-radius:18px;overflow:hidden;box-shadow:0 5px 0 var(--ink)}#land figure img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-bottom:4px solid var(--ink);background:#bfe4f7}#land figcaption{padding:10px 14px 12px;font-size:16px;line-height:1.35}
+#land .two{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:22px 0}#land .two .dl b{font-size:30px}#land .two .dl{padding:18px}#land .two .dl span{font-family:"Avenir Next",system-ui,sans-serif;font-weight:600}#land ol{padding-left:22px}#land .box{background:#fff;border:4px solid var(--ink);border-radius:18px;padding:18px 22px}
+#land .row2{display:flex;flex-wrap:wrap;gap:16px;margin-top:20px}
+#land .cred{max-width:760px;user-select:text;-webkit-user-select:text;cursor:auto;font-size:15px;line-height:1.5}#land .cred p{margin-bottom:8px;overflow-wrap:anywhere}#land .cred h4{margin:18px 0 3px;font-weight:400;font-size:19px;color:var(--tom)}#land .cred summary{cursor:pointer}#land .cred pre{overflow:auto;max-height:300px}
+#land .last{border:0;padding-bottom:max(62px,env(safe-area-inset-bottom))}
+@media(max-width:820px){#land .pics{grid-template-columns:1fr 1fr;gap:14px}#land .nums{grid-template-columns:1fr 1fr}#land section{padding:44px 0}}
+@media(max-width:560px){#land .two,#land .pics{grid-template-columns:1fr}#land .top{justify-content:center;flex-wrap:nowrap;white-space:nowrap;font-size:min(16px,4.1vw);padding:10px 8px;gap:0 16px}}
+@media(max-aspect-ratio:4/5){#land .hero{align-items:stretch}#land .views:after{background:linear-gradient(rgba(20,24,45,.12),rgba(20,24,45,.38) 30%,rgba(20,24,45,.26) 45%,transparent 58%)}#land .fly{left:22vw;top:45%;width:56vw}#land .at{right:0;left:0;text-align:center;bottom:8px;font-size:15px}#land .hero .in{display:flex;flex-direction:column;padding:70px 0 40px}#land .l{margin:0 auto 28px;font-size:min(17vw,120px);margin-bottom:22px;transform-origin:50% 50%;text-align:center}#land .tag{text-align:center;margin:0 auto;font-size:clamp(17px,2.6vw,24px)}#land .go{margin-top:auto;flex-direction:column;flex-wrap:nowrap}#land .why{flex:none;font-size:16px;line-height:1.35;padding:10px 16px}#land .small{text-align:center;margin-top:18px}}
+@media(max-height:480px){#land .hero{min-height:100svh}#land .l{font-size:18vh;letter-spacing:-2px;margin:34px 0 10px}#land .tag{font-size:14px;line-height:1.2;max-width:26em;margin-bottom:10px}#land #playnow{font-size:28px;padding:7px 34px 9px}#land .go .btn{font-size:17px;padding:9px 18px}#land .small{font-size:14px;margin:12px 0 8px}#land .top{padding:6px 20px;font-size:16px}#land .fly{top:30%}#land .at{bottom:8px;font-size:15px}}
+</style>
+<i id="play"></i>
+<main id="land">
+<div class="hero"><div class="views">VIEWS<div class="edge"></div><div class="edge y"></div></div><p class="at ol" style="font-family:var(--f);font-weight:400">AT</p><nav class="top ol"><a href="https://www.youtube.com/watch?v=rq4ZCfqnNqM" target="_blank" rel="noopener">Trailer</a><a href="#download">Download</a><a href="#credits">Credits</a></nav><div class="in">
+<h1 class="l ol">OAK CITY<br><em>JOYRIDE</em></h1>
+<p class="tag ol" style="font-family:var(--f);font-weight:400"><b><span>The City of Oaks.</span> <span>Try not to hit them all.</span></b>We rebuilt Raleigh so faithfully that you could find your way home in it. Then we turned Dorton Arena into a launch ramp.</p>
+<div class="go"><div class="why"></div><button id="playnow">Play now</button><a class="btn" href="https://www.youtube.com/watch?v=rq4ZCfqnNqM" target="_blank" rel="noopener">Watch the trailer</a></div>
+<p class="small ol" style="font-family:var(--f);font-weight:400">Free. Nothing to install, no account, no ads.</p>
+</div></div>
+<section class="c"><div class="in">
+<h2>Every street inside the Beltline. Zero turn signals.</h2>
+<p class="lead">Cruise down Fayetteville Street. Take Hillsborough Street past the Belltower. Get chased through Glenwood South, loop the Beltline, cut across Pullen Park and finish at the fairgrounds, where Dorton Arena is waiting for you.</p>
+<p class="lead" style="margin-top:12px">The streets, the hills and the buildings are laid out like the real thing, right down to the stoplights and the oak trees. If you live here, go find your street.</p>
+<div class="nums"><div><b>NUM:missions</b>missions</div><div><b>NUM:postcards</b>postcards</div><div><b>NUM:vehicles</b>vehicles</div><div><b>1</b>bear</div></div>
+<div class="pics">
+<figure><img loading="lazy" width="1600" height="900" src="IMG:pic_capitol" alt="The State Capitol from the air, with Fayetteville Street and the downtown towers behind it"><figcaption>The State Capitol, with Fayetteville Street heading south past the towers.</figcaption></figure>
+<figure><img loading="lazy" width="1100" height="619" src="IMG:pic_chargrill" alt="The Char-Grill on Hillsborough Street"><figcaption>Char-Grill, parking lot and all.</figcaption></figure>
+<figure><img loading="lazy" width="1100" height="619" src="IMG:pic_dix" alt="The downtown skyline from above Dix Park"><figcaption>The whole skyline, from above Dix Park.</figcaption></figure>
+<figure><img loading="lazy" width="1100" height="619" src="IMG:pic_pullen" alt="Pullen Park seen across the lake"><figcaption>Pullen Park, from the pedal boats to the train tracks.</figcaption></figure>
+<figure><img loading="lazy" width="1100" height="619" src="IMG:pic_lake" alt="Lake Johnson and its boardwalk from the air"><figcaption>Lake Johnson, boardwalk included. Watch for geese.</figcaption></figure>
+</div></div></section>
+<section class="g" id="download"><div class="in">
+<h2>Get the app</h2>
+<p class="lead">The same game in its own window, so it looks a little less like you are playing at work. Also free. Use a keyboard or a game controller.</p>
+<div class="two"><a class="dl" href="https://github.com/OakCityJoyRide/game/releases/latest/download/Oak-City-Joyride-Mac.zip"><b>Mac</b><span>Apple silicon (M1 or newer)</span></a><a class="dl" href="https://github.com/OakCityJoyRide/game/releases/latest/download/Oak-City-Joyride-Windows.zip"><b>Windows</b><span>Windows 10 or 11, 64-bit</span></a></div>
+<p>This is a homemade game, so your computer has not heard of it and will ask if you are sure the first time.</p>
+<div class="two"><div class="box"><h3>First time on a Mac</h3><ol><li>Unzip it, drag the game to Applications and open it. Your Mac will say it cannot check it. Click Done.</li><li>Open System Settings, then Privacy &amp; Security, and scroll down.</li><li>Click Open Anyway next to Oak City Joyride.</li></ol></div><div class="box"><h3>First time on Windows</h3><ol><li>Right-click the zip, choose Extract All, and open Oak City Joyride in the new folder.</li><li>If a blue box appears, click More info, then Run anyway.</li></ol></div></div>
+<div class="box"><h3>On an iPhone or iPad</h3><p>Play it right here in the browser. To hide the browser bars on an iPhone, tap Share, then Add to Home Screen, and open it from there. Android is not ready yet.</p></div>
+<div class="row2"><a class="btn" href="https://github.com/OakCityJoyRide/game/releases/latest" target="_blank" rel="noopener">What's new in NUM:version</a></div>
+</div></section>
+<section class="b" id="source"><div class="in">
+<h2>Look under the hood</h2>
+<p class="lead">If you want to know how the acorn works, it is all on GitHub: the code, the map and everything else, open source under the MIT License.</p>
+<div class="row2"><a class="btn" href="https://github.com/OakCityJoyRide/game" target="_blank" rel="noopener">Source code on GitHub</a><a class="btn" href="https://www.youtube.com/@OakCityJoyride" target="_blank" rel="noopener">YouTube channel</a></div>
+</div></section>
+<section class="c last" id="credits"><div class="in"><h2>Credits</h2><div class="cred">CREDITS</div></div></section>
+<script src="JS:views"></script></main>
