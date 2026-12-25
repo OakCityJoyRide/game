@@ -69,6 +69,6 @@ export const hedge = (P, o = {}) => run(P, 3.2).map(([x, z, a, L]) => ({ xz: [x,
 // trees planted by hand: round shade tree, or a dark column of cypress
 export const tree = (k, u, y, z, h = 6) => k.tree(u, y, z, h);
 export const cypress = (k, u, y, z, h = 7) => { k.B.lathe(u, y - .2, z, [[.5, 0], [.85, h * .18], [.8, h * .5], [.45, h * .82], [.02, h]], hex(0x2f5f34), 8); };
-export const blooms = (k, T, L, C = [0xd9372c, 0xf0c12e, 0xe07aa0, 0xf4f1e8, 0x8a4bb0]) => L.forEach(([u, z, r = .5], i) => { const y = T(u, z); k.ball(u, y + r * .35, z, r, [0x4b8a3f, 0x3f7a3a][i & 1], .7); k.ball(u + .1, y + r * .7, z + .05, r * .62, C[i % C.length], .6); });
+export const blooms = (k, T, L, C = [0xd9372c, 0xf0c12e, 0xe07aa0, 0xf4f1e8, 0x8a4bb0]) => L.forEach(([u, z, r = .5], i) => { if (k.road?.(u, z, -r * .4)) return; const y = T(u, z); k.ball(u, y + r * .35, z, r, [0x4b8a3f, 0x3f7a3a][i & 1], .7); k.ball(u + .1, y + r * .7, z + .05, r * .62, C[i % C.length], .6); });
 // ---- painted stalls: a double or single row of parking marks from a to b, half depth d each side
 export const stalls = (a, b, d = 5.2, o = {}) => { const L = Math.hypot(b[0] - a[0], b[1] - a[1]), dx = (b[0] - a[0]) / L, dz = (b[1] - a[1]) / L, n = Math.floor(L / 2.75), R = []; for (let i = 0; i <= n; i++) { const v = i * 2.75, x = a[0] + dx * v, z = a[1] + dz * v, s0 = o.one ? 0 : -d; R.push([LINE, [[x + dz * -s0 * 1, z - dx * -s0], [x - dz * d, z + dx * d]], .12]); } if (!o.one) R.push([LINE, [a, b], .12]); return R; };

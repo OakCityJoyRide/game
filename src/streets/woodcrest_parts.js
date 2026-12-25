@@ -42,6 +42,6 @@ export const ran = (at, f, o) => ({ at, own: 1, h: 0, hvac: 0, yard: 0, f, o: {}
   else if (o.dr !== undefined) { k.box(du - 1.1, du + 1.1, yd - 1.6, yd, dz - .05, dz + 1.15, o.stc ?? 0x9b5a48, OL, 0xb9b3a6); steps(du, yd, dz + 1.15, 1.5); }
   if (o.ch !== undefined) { const P = part(U(o.ch)), top = Math.max(...lv.map((q) => q.R.y1 + q.R.r)); chimney(k, U(o.ch), (D + C) / 2 - .5, .95, .75, P.y + 2, top + .85, o.cc ?? 0x94503d); }
   for (const [u, c = 0x4f6b3c, r = .6] of o.sb || []) bush(k, e, u, zf + .5 + r + (inG(u)?.[2] || 0), r, c); for (const q of o.fe || []) fence(k, e, q);
-  if (o.lp && n > 5) { const u = du + 2.2, z = n - 2, Y = e.g(u, z); k.box(u - .06, u + .06, Y - .3, Y + 1.8, z - .06, z + .06, DK); k.ball(u, Y + 2, z, .2, 0xf6f0dc); }
+  if (o.lp && n > 5 && !k.road?.(du + 2.2, n - 2, -.5)) { const u = du + 2.2, z = n - 2, Y = e.g(u, z); k.box(u - .06, u + .06, Y - .3, Y + 1.8, z - .06, z + .06, DK); k.ball(u, Y + 2, z, .2, 0xf6f0dc); }
   o.x?.(k, { ...e, y, A, B, C, D, zf, U, R, n, rc, rm });
 } });

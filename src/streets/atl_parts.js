@@ -27,7 +27,7 @@ export const block = (P, h = 2, w = 1.1, o = {}) => { const S = walk(P, 3.2), ou
 export const bed = (k, T, a, b, m, c = 0x8a5a3c) => { const Q = (u, z) => [u, T(u, z) + .07, z]; for (const [z0, z1] of [[-m, 0], [0, m]]) k.poly([Q(a, z1), Q(b, z1), Q(b, z0), Q(a, z0)], c); };
 // big clipped dome on short stems
 export const dome = (x, z, r = 2.1) => xz(x, z, x % 3, (k, y) => { for (const s of [-1, 0, 1]) k.cyl(s * r * .3, y - .3, (s & 1) * .3, .1, .08, r * .55, 0x5a4a38, 5); k.ball(0, y + r * .95, 0, r, 0x4c8040, .82); }, .5);
-export const grass = (x, z, c = 0xb9b27a, r = .5) => xz(x, z, x % 3, (k, y) => { for (let i = 0; i < 6; i++) { const a = i * 1.047; k.poly([[0, y, 0], [Math.cos(a) * r - .06, y + r * 1.9, Math.sin(a) * r], [Math.cos(a) * r + .06, y + r * 1.9, Math.sin(a) * r]], c); k.poly([[0, y, 0], [Math.cos(a) * r + .06, y + r * 1.9, Math.sin(a) * r], [Math.cos(a) * r - .06, y + r * 1.9, Math.sin(a) * r]], c); } });
+export const grass = (x, z, c = 0xb9b27a, r = .5) => xz(x, z, x % 3, (k, y) => { if (k.road?.(0, 0, -r)) return; for (let i = 0; i < 6; i++) { const a = i * 1.047; k.poly([[0, y, 0], [Math.cos(a) * r - .06, y + r * 1.9, Math.sin(a) * r], [Math.cos(a) * r + .06, y + r * 1.9, Math.sin(a) * r]], c); k.poly([[0, y, 0], [Math.cos(a) * r + .06, y + r * 1.9, Math.sin(a) * r], [Math.cos(a) * r - .06, y + r * 1.9, Math.sin(a) * r]], c); } });
 export const bush = (x, z, r = .8, c = 0x4a7a3a) => xz(x, z, 0, (k, y) => shrub(k, 0, y - .1, 0, r, c));
 export const tree = (x, z, h = 6, w = .34) => xz(x, z, 0, (k, y) => k.tree(0, y, 0, h, w), .3);
 // steel box lying on the ground: shipping containers, generators, green utility boxes
