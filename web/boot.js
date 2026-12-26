@@ -27,7 +27,7 @@
     : touch && !PHONES && died() ? ['Last time, the game closed while it was starting. This device may not have enough memory for the whole city. Closing other apps and tabs can help.', 'Try again'] : null;
   // the front page. #play in the address skips it, so a reload in the middle of the game does not land there, and so does opening the game from a phone's home screen
   const land = $('#land'), home = navigator.standalone || matchMedia('(display-mode: standalone)').matches, play = $('#playnow');
-  if (!land || home || location.hash === '#play') { land?.remove(); if (!stop) run(); else say(stop[0], ...(stop[1] ? [[stop[1], () => { note(0); run(); }]] : []), ...(gl ? [trailer] : [])); return; }
+  if (!land || home || location.hash === '#play' || PHONES && location.hash === '#speed') { land?.remove(); if (!stop) run(); else say(stop[0], ...(stop[1] ? [[stop[1], () => { note(0); run(); }]] : []), ...(gl ? [trailer] : [])); return; }
   let saved = false; try { saved = !!localStorage.getItem('oak-city-joyride'); } catch { }
   if (stop) { const w = $('#land .why'); w.textContent = stop[0]; w.style.display = 'block'; }
   if (stop && !stop[1]) return play.remove();

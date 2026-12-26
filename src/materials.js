@@ -8,7 +8,10 @@ export async function loadTextures(aniso = 8) {
   if (PHONE) { U.uAlb.value = await get('mat_s.jpg', true); return; } /* the same at half size (tools/phone_tex.py), and no bump maps there */ const [a, n] = await Promise.all([get('mat_a.jpg', true), get('mat_n.jpg')]); U.uAlb.value = a; U.uNrm.value = n;
 }
 export const CASCADES = 3;
-export const NOISE = `float h21(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h21(i),h21(i+vec2(1,0)),f.x),mix(h21(i+vec2(0,1)),h21(i+vec2(1,1)),f.x),f.y);}`;
+// phones look the soft noise up in a small picture of the same random numbers, one look instead of sixteen multiplied-out hashes: roads and ground ask for it a dozen times a pixel
+const h21 = (x, y) => { const f = (v) => v - Math.floor(v); x = f(x * 123.34); y = f(y * 456.21); const d = x * (x + 45.32) + y * (y + 45.32); return f((x + d) * (y + d)); };
+if (PHONE) { const n = 256, d = new Uint16Array(n * n); for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) d[y * n + x] = THREE.DataUtils.toHalfFloat(h21(x, y)); const t = new THREE.DataTexture(d, n, n, THREE.RedFormat, THREE.HalfFloatType); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.minFilter = t.magFilter = THREE.LinearFilter; t.needsUpdate = true; U.uNoise = { value: t }; }
+export const NOISE = 'float h21(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}' + (PHONE ? 'uniform highp sampler2D uNoise;float vn(vec2 p){vec2 i=floor(p),f=p-i;return textureLod(uNoise,(i+f*f*(3.-2.*f)+.5)/256.,0.).r;}' : 'float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h21(i),h21(i+vec2(1,0)),f.x),mix(h21(i+vec2(0,1)),h21(i+vec2(1,1)),f.x),f.y);}');
 const TEX = `uniform lowp sampler2DArray uAlb;uniform lowp sampler2DArray uNrm;uniform vec4 uMean[${MEANS.length}];
   vec3 tAlb(int l,vec2 uv,vec2 dx,vec2 dy){return textureGrad(uAlb,vec3(uv,float(l)),dx,dy).rgb/max(uMean[l].rgb,vec3(.02));}
 #ifdef LQ
@@ -29,6 +32,8 @@ const POOL = `if(uWet.x>0.){ vec3 wn=inverseTransformDirection(normal,viewMatrix
     vec3 wv=normalize(mix(wn,up,max(pl,.55*wu))); normal=normalize((viewMatrix*vec4(wv,0.)).xyz); diffuseColor.rgb*=1.-wu*mix(.46,.62,pl); roughnessFactor=mix(roughnessFactor,mix(.36,.09,pl),wu); wetS=wu*mix(.42,.95,pl);
     if(uNight>.1){ vec3 rr=reflect(normalize(vWp-cameraPosition),wv); if(rr.y>.02){ vec2 gq=(wq+rr.xz/rr.y*min(6.5,rr.y*60.)-uGlowT.xy)*uGlowT.z; if(all(lessThan(abs(gq-.5),vec2(.49)))){ vec3 gg=texture2D(uGlow,gq).rgb; wetGlow=gg*gg*wu*(.10+.34*pl)*uNight*(1.-.7*rr.y); } } } } }`;
 // v/vm vertex head and body, vn normal stage; f head, fc colour, fr roughness+metal, fn normal, fl after BRDF setup, fe emissive
+// phones: a dull surface shows next to no shine, so it gets a fixed small share of the light in place of the full calculation. Glass, car paint, metal and wet streets keep the real one
+const PHYS = PHONE ? [['Direct', 'vec3 e_=saturate(dot(geometryNormal,directLight.direction))*directLight.color;reflectedLight.directDiffuse+=e_*BRDF_Lambert(material.diffuseContribution)*.96;reflectedLight.directSpecular+=e_*.007;'], ['IndirectDiffuse', 'reflectedLight.indirectDiffuse+=irradiance*BRDF_Lambert(material.diffuseContribution)*.955;'], ['IndirectSpecular', 'reflectedLight.indirectSpecular+=radiance*.04;']].reduce((s, [n, code]) => { const at = new RegExp(`void RE_${n}_Physical\\s*\\([^{]*\\{`); if (!at.test(s)) throw new Error('three.js changed: ' + n); return s.replace(at, (q) => q + `\nif(material.roughness>.62&&material.metalness<.01){${code}return;}\n`); }, THREE.ShaderChunk.lights_physical_pars_fragment) : null;
 export const inject = (m, { v = '', vm = '', vn = '', f = '', fc = '', fr = '', fn = '', fl = '', fe = '', fw = '' }, key, prev) => {
   m.defines = { ...(m.defines || {}), USE_CSM: 1, CSM_CASCADES: CASCADES, CSM_FADE: '' }; if (lq) m.defines.LQ = 1; if (!m.userData.own) ALLM.add(new WeakRef(m));
   m.onBeforeCompile = (s) => { Object.assign(s.uniforms, U);
@@ -38,6 +43,7 @@ export const inject = (m, { v = '', vm = '', vn = '', f = '', fc = '', fr = '', 
 #endif
  vWp=(modelMatrix*wp_).xyz;
 #include <project_vertex>`);
+    if (PHYS) s.fragmentShader = s.fragmentShader.replace('#include <lights_physical_pars_fragment>', () => PHYS);
     if (fw) s.fragmentShader = s.fragmentShader.replace('#include <dithering_fragment>', '#include <dithering_fragment>\ngl_FragColor.a=1.-wetS;'); /* how much of a mirror this is, for post.js */ s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nuniform float uTime,uNight;varying vec3 vWp;uniform sampler2D uGlow;uniform vec4 uGlowT,uHead;uniform vec2 uHeadY,uWet;float wetR,wetS=0.;vec3 wetGlow=vec3(0.);\n' + f).replace('#include <color_fragment>', '#include <color_fragment>\n' + fc).replace('#include <metalnessmap_fragment>', '#include <metalnessmap_fragment>\n' + fr).replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\nwetR=.22;\n' + fn + (fw || WET)).replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\n' + (fw ? 'if(uWet.x>0.) material.specularF90=1.-.62*wetS;\n' : '') + fl)
       .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance+=wetGlow;\n' + fe + `
   if(uNight>0.){ vec2 gq=(vWp.xz-uGlowT.xy)*uGlowT.z; if(all(lessThan(abs(gq-.5),vec2(.5)))){ float gh=vWp.y-uGlowT.w; vec3 gg=texture2D(uGlow,gq).rgb; vec3 gw=gg*gg*2.6; gw/=1.+.9*max(gw.r,max(gw.g,gw.b)); totalEmissiveRadiance+=diffuseColor.rgb*gw*(1.35-.55*max(diffuseColor.r,max(diffuseColor.g,diffuseColor.b)))*uNight*(1.-smoothstep(3.,13.,gh)); }

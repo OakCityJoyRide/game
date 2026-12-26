@@ -2,7 +2,7 @@
 
 # Oak City Joyride
 
-A free driving game set in Raleigh, North Carolina, at one-to-one scale. Real streets, real hills, 66 missions, 124 postcards, 14 vehicles, and a bear.
+A free driving game set in Raleigh, North Carolina, at one-to-one scale. Real streets, real hills, 73 missions, 124 postcards, 14 vehicles, and a bear.
 
 **Play in your browser: [oakcityjoyride.app](https://oakcityjoyride.app)**  ·  [Watch the trailer](https://www.youtube.com/watch?v=rq4ZCfqnNqM)
 
